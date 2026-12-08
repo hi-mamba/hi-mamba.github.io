@@ -1,0 +1,16 @@
+{
+  "name": "Home Restoration 3D · Cozy ASMR Cleaning",
+  "short_name": "Home Restore 3D",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e131a",
+  "theme_color": "#18202c",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # 🚀 Digital Innovation Studio - Crafting Tomorrow's Web Experience
 
-[![Website Status](https://img.shields.io/website?url=http%3A//yshushu.life&label=Website&style=for-the-badge)](http://yshushu.life)
+[![Website Status](https://img.shields.io/website?url=https%3A//hi-mamba.github.io&label=Website&style=for-the-badge)](https://hi-mamba.github.io)
 [![Chrome Extension](https://img.shields.io/badge/Chrome%20Extension-Smart%20Notes-brightgreen?style=for-the-badge&logo=googlechrome)](https://chromewebstore.google.com/detail/%E6%99%BA%E8%83%BD%E7%AC%94%E8%AE%B0%E5%8A%A9%E6%89%8B/koagmdbgenccmabaafpnfimepblcbpmc)
-[![Games Hub](https://img.shields.io/badge/Games-Hub%20Live-ff69b4?style=for-the-badge&logo=gamepad)](http://yshushu.life/games)
+[![Games Hub](https://img.shields.io/badge/Games-Hub%20Live-ff69b4?style=for-the-badge&logo=gamepad)](https://hi-mamba.github.io/games/)
 
 ---
 
@@ -54,7 +54,7 @@ Step into our carefully curated gaming universe where every click promises adven
 - 🌟 **Regular Updates** - Fresh content added weekly
 - 📱 **Cross-Platform** - Play seamlessly on any device
 
-[**🎮 Start Playing Now**](http://yshushu.life/games)
+[**🎮 Start Playing Now**](https://hi-mamba.github.io/games/)
 
 ---
 
@@ -73,7 +73,7 @@ Our upcoming blog platform will be more than just another content site. We're cr
 
 ## 🌐 Experience Our Digital Ecosystem
 
-### **Live Website:** [yshushu.life](http://yshushu.life)
+### **Live Website:** [hi-mamba.github.io](https://hi-mamba.github.io)
 
 Our main hub showcases the perfect blend of:
 - **🎨 Stunning Visual Design** - Modern aesthetics that capture attention
@@ -138,9 +138,9 @@ Your success is our success. We work closely with you, providing transparency, r
 Whether you need a cutting-edge website, a productivity-boosting Chrome extension, or an engaging game platform, we're here to make your vision reality.
 
 **Get in Touch:**
-- 🌐 **Website:** [yshushu.life](http://yshushu.life)
+- 🌐 **Website:** [hi-mamba.github.io](https://hi-mamba.github.io)
 - 💼 **GitHub:** [@hi-mamba](https://github.com/hi-mamba)
-- 🎮 **Games Hub:** [Play Now](http://yshushu.life/games)
+- 🎮 **Games Hub:** [Play Now](https://hi-mamba.github.io/games/)
 - 📱 **Chrome Extension:** [Install Today](https://chromewebstore.google.com/detail/%E6%99%BA%E8%83%BD%E7%AC%94%E8%AE%B0%E5%8A%A9%E6%89%8B/koagmdbgenccmabaafpnfimepblcbpmc)
 
 ---
