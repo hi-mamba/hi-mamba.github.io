@@ -4,12 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Cozy 3D ASMR Games · Play Free</title>
-  <meta name="description" content="Play 3 free 3D ASMR restoration, fridge organizing, and workshop repair web games directly in your browser." />
+  <meta name="description" content="Play 3 free 3D ASMR restoration, fridge organizing, and workshop repair web games in 13 languages." />
   <style>
     * { box-sizing: border-box; margin: 0; }
-    body { min-height: 100vh; font-family: -apple-system, "PingFang SC", "Segoe UI", sans-serif; background: radial-gradient(circle at top, #233044, #0f172a); color: #fff; display: flex; flex-direction: column; align-items: center; padding: 36px 18px; }
+    body { min-height: 100vh; font-family: -apple-system, "PingFang SC", "Segoe UI", sans-serif; background: radial-gradient(circle at top, #233044, #0f172a); color: #fff; display: flex; flex-direction: column; align-items: center; padding: 28px 18px; }
+    .bar { width: 100%; max-width: 860px; display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    select { background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 6px 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
     h1 { font-size: 28px; font-weight: 900; text-align: center; margin-bottom: 8px; }
-    .sub { color: #94a3b8; font-size: 14px; text-align: center; margin-bottom: 28px; }
+    .sub { color: #94a3b8; font-size: 14px; text-align: center; margin-bottom: 26px; }
     .grid { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #fff; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 22px; transition: transform .15s ease, border-color .15s ease; }
     .card:hover { transform: translateY(-4px); border-color: #f6ad55; }
@@ -17,34 +19,64 @@
     h2 { font-size: 20px; font-weight: 800; }
     p { font-size: 14px; color: #cbd5e1; flex: 1; }
     .cta { display: inline-block; text-align: center; background: linear-gradient(180deg, #68d391, #2f855a); padding: 11px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; }
-    footer { margin-top: 36px; font-size: 12px; color: #64748b; text-align: center; }
+    footer { margin-top: 32px; font-size: 12px; color: #64748b; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>✨ Cozy 3D ASMR Restoration Games</h1>
-  <div class="sub">68 Unique 3D Levels · Instant Browser Play · Mobile &amp; Desktop</div>
-  <main class="grid">
-    <a class="card" href="./home-restoration/">
-      <div class="badge">ASMR Scrub & Manor · 20 Levels</div>
-      <h2>Home Restoration 3D</h2>
-      <p>老宅翻新与解压清洗</p>
-      <span class="cta">Play Now →</span>
-    </a>
-
-    <a class="card" href="./dream-kitchen/">
-      <div class="badge">3D Grid Organize · 24 Levels</div>
-      <h2>Dream Kitchen 3D</h2>
-      <p>梦幻厨房与冰箱收纳</p>
-      <span class="cta">Play Now →</span>
-    </a>
-
-    <a class="card" href="./vintage-workshop/">
-      <div class="badge">Rust-to-Gold & Pipes · 24 Levels</div>
-      <h2>Vintage Workshop 3D</h2>
-      <p>复古工坊与管道抢修</p>
-      <span class="cta">Play Now →</span>
-    </a>
-  </main>
-  <footer>All games run 100% in-browser with local progress saves.</footer>
+  <div class="bar"><select id="lang" aria-label="Language"></select></div>
+  <h1 id="t-h1"></h1>
+  <div class="sub" id="t-sub"></div>
+  <main class="grid" id="grid"></main>
+  <footer id="t-foot"></footer>
+  <script>
+    const OPTS = [
+      ['en','EN'],['zh_CN','中文'],['es','ES'],['pt_BR','PT'],['fr','FR'],['de','DE'],
+      ['ja','日本語'],['ko','한국어'],['ru','RU'],['id','ID'],['hi','हिन्दी'],['ar','العربية'],['ur','اردو']
+    ];
+    const T = {
+      en:['✨ Cozy 3D ASMR Games','68 Unique 3D Levels · Instant Browser Play','Play Now →','100% browser play · Local saves',['Home Restoration 3D','20 Rooms · Scrub & Renovate'],['Dream Kitchen 3D','24 Levels · Fridge & Pantry Organize'],['Vintage Workshop 3D','24 Levels · Sand, Paint & Pipe Puzzle']],
+      zh_CN:['✨ 3D 解压翻新小游戏合集','68 个不重复 3D 关卡 · 点开即玩','立即试玩 →','纯浏览器运行 · 本地自动存档',['老宅翻新 3D','20 套房间 · 解压擦洗与客厅装修'],['梦幻厨房 3D','24 关 · 冰箱橱柜网格收纳与翻新'],['复古工坊 3D','24 关 · 豪车除锈喷漆与管道抢修']],
+      es:['✨ Juegos ASMR 3D','68 Niveles Únicos · Juega Gratis','Jugar →','100% en navegador · Guardado local',['Home Restoration 3D','20 Salas · Limpiar y Renovar'],['Dream Kitchen 3D','24 Niveles · Organizar Nevera'],['Vintage Workshop 3D','24 Niveles · Restaurar y Tuberías']],
+      pt_BR:['✨ Jogos ASMR 3D','68 Níveis Únicos · Jogue Grátis','Jogar →','100% no navegador · Salvo localmente',['Home Restoration 3D','20 Salas · Limpar e Reformar'],['Dream Kitchen 3D','24 Níveis · Organizar Geladeira'],['Vintage Workshop 3D','24 Níveis · Restaurar e Tubos']],
+      fr:['✨ Jeux ASMR 3D','68 Niveaux Uniques · Jouer Gratuit','Jouer →','100% navigateur · Sauvegarde locale',['Home Restoration 3D','20 Pièces · Nettoyer & Rénover'],['Dream Kitchen 3D','24 Niveaux · Rangement Frigo'],['Vintage Workshop 3D','24 Niveaux · Restaurer & Tuyaux']],
+      de:['✨ 3D ASMR Spiele','68 Einzigartige Level · Kostenlos','Spielen →','100% im Browser · Lokal gespeichert',['Home Restoration 3D','20 Räume · Putzen & Renovieren'],['Dream Kitchen 3D','24 Level · Kühlschrank Ordnen'],['Vintage Workshop 3D','24 Level · Sanieren & Rohre']],
+      ja:['✨ 3D ASMR お掃除＆収納ゲーム','全68ステージ · ブラウザで今すぐプレイ','プレイ →','ダウンロード不要 · 端末にセーブ',['Home Restoration 3D','20部屋 · お掃除＆洋館リフォーム'],['Dream Kitchen 3D','24面 · 冷蔵庫パズル＆キッチン改装'],['Vintage Workshop 3D','24面 · サビ落とし塗装＆配管パズル']],
+      ko:['✨ 3D ASMR 힐링 게임','68개 유니크 레벨 · 즉시 플레이','플레이 →','설치 없이 브라우저에서 바로 플레이',['Home Restoration 3D','20개 방 · 청소 & 대저택 리모델링'],['Dream Kitchen 3D','24레벨 · 냉장고 정리 & 주방 업글'],['Vintage Workshop 3D','24레벨 · 녹 제거 도색 & 파이프 퍼즐']],
+      ru:['✨ 3D ASMR Игры','68 Уникальных Уровней · Бесплатно','Играть →','Прямо в браузере · Локальные сохранения',['Home Restoration 3D','20 Комнат · Уборка и Ремонт'],['Dream Kitchen 3D','24 Уровня · Порядок на Кухне'],['Vintage Workshop 3D','24 Уровня · Реставрация и Трубы']],
+      id:['✨ Game ASMR 3D','68 Level Unik · Main Gratis','Main Sekarang →','Langsung di browser · Simpan lokal',['Home Restoration 3D','20 Ruangan · Bersihkan & Renovasi'],['Dream Kitchen 3D','24 Level · Rapikan Kulkas'],['Vintage Workshop 3D','24 Level · Restorasi & Pipa']],
+      hi:['✨ 3D ASMR गेम्स','68 अनोखे लेवल · मुफ्त खेलें','अभी खेलें →','सीधे ब्राउज़र में खेलें',['Home Restoration 3D','20 कमरे · सफाई और नवीनीकरण'],['Dream Kitchen 3D','24 लेवल · फ्रिज और किचन सजाएं'],['Vintage Workshop 3D','24 लेवल · जंग हटाएं और पाइप जोड़ें']],
+      ar:['✨ ألعاب ASMR ثلاثية الأبعاد','68 مستوى فريد · العب مجاناً','العب الآن ←','لعب فوري في المتصفح',['Home Restoration 3D','20 غرفة · تنظيف وتجديد القصر'],['Dream Kitchen 3D','24 مستوى · تنظيم الثلاجة والمطبخ'],['Vintage Workshop 3D','24 مستوى · ترميم وتوصيل الأنابيب']],
+      ur:['✨ 3D ASMR گیمز','68 منفرد لیولز · مفت کھیلیں','ابھی کھیلیں ←','براؤزر میں فوری کھیلیں',['Home Restoration 3D','20 کمرے · صفائی اور تزئین'],['Dream Kitchen 3D','24 لیولز · فریج اور کچن ترتیب'],['Vintage Workshop 3D','24 لیولز · مرمت اور پائپ پزل']]
+    };
+    const SLUGS = ['home-restoration','dream-kitchen','vintage-workshop'];
+    const sel = document.getElementById('lang');
+    OPTS.forEach(([c,l]) => { const o = document.createElement('option'); o.value = c; o.textContent = l; sel.appendChild(o); });
+    function norm(r) {
+      if (!r) return null;
+      const s = r.replace('-','_');
+      if (T[s]) return s;
+      const low = s.toLowerCase();
+      if (low.startsWith('zh')) return 'zh_CN';
+      if (low.startsWith('pt')) return 'pt_BR';
+      const b = low.split('_')[0];
+      return T[b] ? b : null;
+    }
+    let cur = norm(new URLSearchParams(location.search).get('lang')) || norm(localStorage.getItem('portal_lang')) || norm(navigator.language) || 'en';
+    function render() {
+      const d = T[cur] || T.en;
+      document.documentElement.lang = cur.replace('_','-');
+      document.documentElement.dir = (cur === 'ar' || cur === 'ur') ? 'rtl' : 'ltr';
+      sel.value = cur;
+      document.getElementById('t-h1').textContent = d[0];
+      document.getElementById('t-sub').textContent = d[1];
+      document.getElementById('t-foot').textContent = d[3];
+      document.getElementById('grid').innerHTML = SLUGS.map((slug, i) => {
+        const [title, desc] = d[4 + i];
+        return '<a class="card" href="./' + slug + '/?lang=' + cur + '"><div class="badge">' + desc + '</div><h2>' + title + '</h2><span class="cta">' + d[2] + '</span></a>';
+      }).join('');
+    }
+    sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem('portal_lang', cur); } catch {} render(); });
+    render();
+  </script>
 </body>
 </html>
