@@ -64,9 +64,11 @@
       padding: 5px 11px; border-radius: 999px;
       background: #fce4ee; color: #c4366b;
     }
-    .card:nth-child(2) .badge { background: #dcf7ec; color: #19805a; }
-    .card:nth-child(3) .badge { background: #dff1ff; color: #1e6fb3; }
-    .card:nth-child(4) .badge { background: #fef3c7; color: #b45309; }
+    .card:nth-child(1) .badge { background: #dbeafe; color: #1d4ed8; }
+    .card:nth-child(2) .badge { background: #fce4ee; color: #c4366b; }
+    .card:nth-child(3) .badge { background: #dcf7ec; color: #19805a; }
+    .card:nth-child(4) .badge { background: #dff1ff; color: #1e6fb3; }
+    .card:nth-child(5) .badge { background: #fef3c7; color: #b45309; }
     h2 { font-size: 20px; font-weight: 900; color: #2b2236; }
     .cta {
       margin-top: auto; display: inline-block; text-align: center; color: #fff;
@@ -94,21 +96,22 @@
       ['ja','日本語'],['ko','한국어'],['ru','RU'],['id','ID'],['hi','हिन्दी'],['ar','العربية'],['ur','اردو']
     ];
     const T = {
-      en:['✨ Cozy 3D ASMR Games','44 Handcrafted Unique 3D Levels · 4 Free Games','Play Now →','100% browser play · Local saves',['Home Restoration 3D','6 Crafts · Wall Paint, Tiles, Fireplace & Chandelier'],['Dream Kitchen 3D','10 Stations · Stove, Coffee, Sink & Fridge'],['Vintage Workshop 3D','12 Projects · TV, Radio, Car, Vinyl & Camera'],['Fruit Slice ASMR 3D','16 Handcrafted Fruits · Free-Angle 3D Slicing']],
-      zh_CN:['✨ 3D 解压翻新小游戏合集','44 个零循环独立 3D 关卡 · 4 款精品点开即玩','立即试玩 →','纯浏览器运行 · 本地自动存档',['老宅翻新 3D','6 大硬装 · 滚筒刷墙/铺瓷砖/砌壁炉/装吊灯'],['梦幻厨房 3D','10 大工位 · 煎牛排/咖啡拉花/洗碗/冰箱'],['复古工坊 3D','12 个项目 · 电视/收音机/玩具车/黑胶/相机'],['水果切切乐 3D','16 种精雕水果 · 手握切刀自由横竖斜切']],
-      es:['✨ Juegos ASMR 3D','44 Niveles Únicos · 4 Juegos Gratis','Jugar →','100% en navegador · Guardado local',['Home Restoration 3D','6 Capítulos · Limpieza 3D por Fases'],['Dream Kitchen 3D','10 Estaciones · Nevera, Cocina y Café'],['Vintage Workshop 3D','12 Proyectos · TV, Radio, Auto y Vinilo'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Libre Realista']],
-      pt_BR:['✨ Jogos ASMR 3D','44 Níveis Únicos · 4 Jogos Grátis','Jogar →','100% no navegador · Salvo localmente',['Home Restoration 3D','6 Capítulos · Limpeza 3D em Etapas'],['Dream Kitchen 3D','10 Estações · Geladeira, Fogão e Café'],['Vintage Workshop 3D','12 Projetos · TV, Rádio, Carro e Vinil'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Livre Realista']],
-      fr:['✨ Jeux ASMR 3D','44 Niveaux Uniques · 4 Jeux Gratuits','Jouer →','100% navigateur · Sauvegarde locale',['Home Restoration 3D','6 Chapitres · Nettoyage 3D Multi-Étapes'],['Dream Kitchen 3D','10 Postes · Frigo, Four, Café & Évier'],['Vintage Workshop 3D','12 Projets · TV, Radio, Auto & Vinyle'],['Fruit Slice ASMR 3D','16 Fruits 3D · Découpe Libre Réaliste']],
-      de:['✨ 3D ASMR Spiele','44 Einzigartige Level · 4 Kostenlose Spiele','Spielen →','100% im Browser · Lokal gespeichert',['Home Restoration 3D','6 Kapitel · Mehrstufige 3D-Reinigung'],['Dream Kitchen 3D','10 Stationen · Kühlschrank, Herd & Café'],['Vintage Workshop 3D','12 Projekte · TV, Radio, Auto & Vinyl'],['Fruit Slice ASMR 3D','16 Früchte 3D · Freies Schneiden']],
-      ja:['✨ 3D ASMR お掃除＆収納ゲーム','全44種の独立ステージ · ブラウザで即プレイ','プレイ →','ダウンロード不要 · 端末にセーブ',['Home Restoration 3D','6章 · 多段階3Dクリーニング'],['Dream Kitchen 3D','10テーマ · 冷蔵庫/コンロ/カフェ/シンク'],['Vintage Workshop 3D','12課題 · テレビ/ラジオ/車/レコード/カメラ'],['Fruit Slice ASMR 3D','16種の3Dフルーツ · 自由角度カット']],
-      ko:['✨ 3D ASMR 힐링 게임','44개 독립 3D 레벨 · 4종 무료 게임','플레이 →','설치 없이 브라우저에서 바로 플레이',['Home Restoration 3D','6개 챕터 · 다단계 3D 청소'],['Dream Kitchen 3D','10개 스테이션 · 냉장고/가스레인지/카페/싱크'],['Vintage Workshop 3D','12개 프로젝트 · TV/라디오/자동차/턴테이블'],['Fruit Slice ASMR 3D','16종 정교한 과일 · 자유 각도 썰기']],
-      ru:['✨ 3D ASMR Игры','44 Уникальных Уровня · 4 Игры Бесплатно','Играть →','Прямо в браузере · Локальные сохранения',['Home Restoration 3D','6 Глав · Многоэтапная 3D-Уборка'],['Dream Kitchen 3D','10 Станций · Холодильник, Плита и Кофе'],['Vintage Workshop 3D','12 Проектов · ТВ, Радио, Авто и Винил'],['Fruit Slice ASMR 3D','16 Фруктов 3D · Свободная Нарезка']],
-      id:['✨ Game ASMR 3D','44 Level Unik · 4 Game Gratis','Main Sekarang →','Langsung di browser · Simpan lokal',['Home Restoration 3D','6 Bab · Pembersihan 3D Bertahap'],['Dream Kitchen 3D','10 Stasiun · Kulkas, Kompor & Kopi'],['Vintage Workshop 3D','12 Proyek · TV, Radio, Mobil & Kamera'],['Fruit Slice ASMR 3D','16 Buah 3D · Potong Bebas Realistis']],
-      hi:['✨ 3D ASMR गेम्स','44 अनोखे 3D लेवल · 4 मुफ्त गेम्स','अभी खेलें →','सीधे ब्राउज़र में खेलें',['Home Restoration 3D','6 अध्याय · बहु-चरणीय 3D सफाई'],['Dream Kitchen 3D','10 स्टेशन · फ्रिज, स्टोव, कॉफी और सिंक'],['Vintage Workshop 3D','12 प्रोजेक्ट · टीवी, रेडियो, कार और कैमरा'],['Fruit Slice ASMR 3D','16 3D फल · फ्री-एंगल कटिंग']],
-      ar:['✨ ألعاب ASMR ثلاثية الأبعاد','44 مستوى فريد · 4 ألعاب مجانية','العب الآن ←','لعب فوري في المتصفح',['Home Restoration 3D','6 فصول · تنظيف 3D متعدد المراحل'],['Dream Kitchen 3D','10 محطات · ثلاجة وموقد ومقهى وحوض'],['Vintage Workshop 3D','12 مشروعاً · تلفاز وراديو وسيارة وكاميرا'],['Fruit Slice ASMR 3D','16 فاكهة 3D · تقطيع حر واقعي']],
-      ur:['✨ 3D ASMR گیمز','44 منفرد 3D لیولز · 4 مفت گیمز','ابھی کھیلیں ←','براؤزر میں فوری کھیلیں',['Home Restoration 3D','6 ابواب · مرحلہ وار 3D صفائی'],['Dream Kitchen 3D','10 اسٹیشنز · فریج، چولہا، کافی اور سنک'],['Vintage Workshop 3D','12 پروجیکٹس · ٹی وی، ریڈیو، کار اور کیمرہ'],['Fruit Slice ASMR 3D','16 3D پھل · آزادانہ کٹائی']]
+      en:['✨ Cozy 3D Puzzle & ASMR Games','49 Handcrafted Unique 3D Levels · 5 Free Games','Play Now →','100% browser play · Local saves',['🔥 Screw Jam 3D','NEW Flagship · 360° 3D Acrylic Unscrew & Physics'],['Home Restoration 3D','6 Crafts · Wall Paint, Tiles, Fireplace & Chandelier'],['Dream Kitchen 3D','10 Stations · Stove, Coffee, Sink & Fridge'],['Vintage Workshop 3D','12 Projects · TV, Radio, Car, Vinyl & Camera'],['Fruit Slice ASMR 3D','16 Handcrafted Fruits · Free-Angle 3D Slicing']],
+      zh_CN:['✨ 3D 策略解谜与解压小游戏合集','49 个零循环独立 3D 关卡 · 5 款精品点开即玩','立即试玩 →','纯浏览器运行 · 本地自动存档',['🔥 3D 拧螺丝大师','全新旗舰 · 360° 亚克力拆解 / 真物理落板 / 满盒连击'],['老宅翻新 3D','6 大硬装 · 滚筒刷墙/铺瓷砖/砌壁炉/装吊灯'],['梦幻厨房 3D','10 大工位 · 煎牛排/咖啡拉花/洗碗/冰箱'],['复古工坊 3D','12 个项目 · 电视/收音机/玩具车/黑胶/相机'],['水果切切乐 3D','16 种精雕水果 · 手握切刀自由横竖斜切']],
+      es:['✨ Juegos Puzzle y ASMR 3D','49 Niveles Únicos · 5 Juegos Gratis','Jugar →','100% en navegador · Guardado local',['🔥 Screw Jam 3D','NUEVO · Desatornilla Acrílico 3D con Física'],['Home Restoration 3D','6 Capítulos · Limpieza 3D por Fases'],['Dream Kitchen 3D','10 Estaciones · Nevera, Cocina y Café'],['Vintage Workshop 3D','12 Proyectos · TV, Radio, Auto y Vinilo'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Libre Realista']],
+      pt_BR:['✨ Jogos Puzzle e ASMR 3D','49 Níveis Únicos · 5 Jogos Grátis','Jogar →','100% no navegador · Salvo localmente',['🔥 Screw Jam 3D','NOVO · Parafusos e Placas Acrílicas 3D'],['Home Restoration 3D','6 Capítulos · Limpeza 3D em Etapas'],['Dream Kitchen 3D','10 Estações · Geladeira, Fogão e Café'],['Vintage Workshop 3D','12 Projetos · TV, Rádio, Carro e Vinil'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Livre Realista']],
+      fr:['✨ Jeux Puzzle & ASMR 3D','49 Niveaux Uniques · 5 Jeux Gratuits','Jouer →','100% navigateur · Sauvegarde locale',['🔥 Screw Jam 3D','NOUVEAU · Vissage 3D & Physique Acrylique'],['Home Restoration 3D','6 Chapitres · Nettoyage 3D Multi-Étapes'],['Dream Kitchen 3D','10 Postes · Frigo, Four, Café & Évier'],['Vintage Workshop 3D','12 Projets · TV, Radio, Auto & Vinyle'],['Fruit Slice ASMR 3D','16 Fruits 3D · Découpe Libre Réaliste']],
+      de:['✨ 3D Puzzle & ASMR Spiele','49 Einzigartige Level · 5 Kostenlose Spiele','Spielen →','100% im Browser · Lokal gespeichert',['🔥 Screw Jam 3D','NEU · 360° 3D-Schrauben & Acryl-Physik'],['Home Restoration 3D','6 Kapitel · Mehrstufige 3D-Reinigung'],['Dream Kitchen 3D','10 Stationen · Kühlschrank, Herd & Café'],['Vintage Workshop 3D','12 Projekte · TV, Radio, Auto & Vinyl'],['Fruit Slice ASMR 3D','16 Früchte 3D · Freies Schneiden']],
+      ja:['✨ 3D パズル＆ASMRゲーム','全49種の独立ステージ · ブラウザで即プレイ','プレイ →','ダウンロード不要 · 端末にセーブ',['🔥 Screw Jam 3D','新作主力 · 360° 3Dネジ外し＆物理パズル'],['Home Restoration 3D','6章 · 多段階3Dクリーニング'],['Dream Kitchen 3D','10テーマ · 冷蔵庫/コンロ/カフェ/シンク'],['Vintage Workshop 3D','12課題 · テレビ/ラジオ/車/レコード/カメラ'],['Fruit Slice ASMR 3D','16種の3Dフルーツ · 自由角度カット']],
+      ko:['✨ 3D 퍼즐 & ASMR 게임','49개 독립 3D 레벨 · 5종 무료 게임','플레이 →','설치 없이 브라우저에서 바로 플레이',['🔥 Screw Jam 3D','신작 대표 · 360° 3D 나사 풀기 물리 퍼즐'],['Home Restoration 3D','6개 챕터 · 다단계 3D 청소'],['Dream Kitchen 3D','10개 스테이션 · 냉장고/가스레인지/카페/싱크'],['Vintage Workshop 3D','12개 프로젝트 · TV/라디오/자동차/턴테이블'],['Fruit Slice ASMR 3D','16종 정교한 과일 · 자유 각도 썰기']],
+      ru:['✨ 3D Пазлы и ASMR Игры','49 Уникальных Уровней · 5 Игр Бесплатно','Играть →','Прямо в браузере · Локальные сохранения',['🔥 Screw Jam 3D','НОВИНКА · 360° 3D Разборка Болтов'],['Home Restoration 3D','6 Глав · Многоэтапная 3D-Уборка'],['Dream Kitchen 3D','10 Станций · Холодильник, Плита и Кофе'],['Vintage Workshop 3D','12 Проектов · ТВ, Радио, Авто и Винил'],['Fruit Slice ASMR 3D','16 Фруктов 3D · Свободная Нарезка']],
+      id:['✨ Game Puzzle & ASMR 3D','49 Level Unik · 5 Game Gratis','Main Sekarang →','Langsung di browser · Simpan lokal',['🔥 Screw Jam 3D','BARU · Puzzle Sekrup & Akrilik 3D 360°'],['Home Restoration 3D','6 Bab · Pembersihan 3D Bertahap'],['Dream Kitchen 3D','10 Stasiun · Kulkas, Kompor & Kopi'],['Vintage Workshop 3D','12 Proyek · TV, Radio, Mobil & Kamera'],['Fruit Slice ASMR 3D','16 Buah 3D · Potong Bebas Realistis']],
+      hi:['✨ 3D पज़ल और ASMR गेम्स','49 अनोखे 3D लेवल · 5 मुफ्त गेम्स','अभी खेलें →','सीधे ब्राउज़र में खेलें',['🔥 Screw Jam 3D','नया · 360° 3D स्क्रू पज़ल और फिजिक्स'],['Home Restoration 3D','6 अध्याय · बहु-चरणीय 3D सफाई'],['Dream Kitchen 3D','10 स्टेशन · फ्रिज, स्टोव, कॉफी और सिंक'],['Vintage Workshop 3D','12 प्रोजेक्ट · टीवी, रेडियो, कार और कैमरा'],['Fruit Slice ASMR 3D','16 3D फल · फ्री-एंगल कटिंग']],
+      ar:['✨ ألعاب الألغاز و ASMR ثلاثية الأبعاد','49 مستوى فريد · 5 ألعاب مجانية','العب الآن ←','لعب فوري في المتصفح',['🔥 Screw Jam 3D','جديد · فك البراغي والألواح 3D بفيزياء واقعية'],['Home Restoration 3D','6 فصول · تنظيف 3D متعدد المراحل'],['Dream Kitchen 3D','10 محطات · ثلاجة وموقد ومقهى وحوض'],['Vintage Workshop 3D','12 مشروعاً · تلفاز وراديو وسيارة وكاميرا'],['Fruit Slice ASMR 3D','16 فاكهة 3D · تقطيع حر واقعي']],
+      ur:['✨ 3D پزل اور ASMR گیمز','49 منفرد 3D لیولز · 5 مفت گیمز','ابھی کھیلیں ←','براؤزر میں فوری کھیلیں',['🔥 Screw Jam 3D','نیا · 360° 3D اسکریو پزل اور فزکس'],['Home Restoration 3D','6 ابواب · مرحلہ وار 3D صفائی'],['Dream Kitchen 3D','10 اسٹیشنز · فریج، چولہا، کافی اور سنک'],['Vintage Workshop 3D','12 پروجیکٹس · ٹی وی، ریڈیو، کار اور کیمرہ'],['Fruit Slice ASMR 3D','16 3D پھل · آزادانہ کٹائی']]
     };
-    const SLUGS = ['home-restoration','dream-kitchen','vintage-workshop','fruit-slice'];
+    const SLUGS = ['screw-jam','home-restoration','dream-kitchen','vintage-workshop','fruit-slice'];
+    const COVER_FILE = { 'screw-jam': 'screw-jam.png', 'home-restoration': 'home-restoration.jpg', 'dream-kitchen': 'dream-kitchen.jpg', 'vintage-workshop': 'vintage-workshop.jpg', 'fruit-slice': 'fruit-slice.jpg' };
     const sel = document.getElementById('lang');
     OPTS.forEach(([c,l]) => { const o = document.createElement('option'); o.value = c; o.textContent = l; sel.appendChild(o); });
     function norm(r) {
@@ -133,7 +136,7 @@
       document.getElementById('grid').innerHTML = SLUGS.map((slug, i) => {
         const [title, desc] = d[4 + i];
         return '<a class="card" href="./' + slug + '/?lang=' + cur + '">'
-          + '<div class="cover-wrap"><img class="cover" src="./covers/' + slug + '.jpg" alt="' + title + '" loading="lazy" /></div>'
+          + '<div class="cover-wrap"><img class="cover" src="./covers/' + COVER_FILE[slug] + '" alt="' + title + '" loading="lazy" /></div>'
           + '<div class="card-body"><div class="badge">' + desc + '</div><h2>' + title + '</h2><span class="cta">' + d[2] + '</span></div></a>';
       }).join('');
     }
