@@ -1,0 +1,12 @@
+{
+  "platforms": {
+    "playgama": { "enabled": true },
+    "crazy_games": { "enabled": true },
+    "poki": { "enabled": true },
+    "youtube": { "enabled": true },
+    "discord": { "enabled": false }
+  },
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60
+  }
+}
