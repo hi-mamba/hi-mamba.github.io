@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ember Cats</title>
+  <script type="module" crossorigin src="./assets/ember-dU08O658.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-vendor-DBJIbKu6.js">
+  <link rel="stylesheet" crossorigin href="./assets/ember-B8w3SrMo.css">
+</head>
+<body>
+<header id="top-bar">
+  <div class="bar">
+    <a id="home" href="../index.html"><svg viewBox="0 0 24 24"><path d="m2 10 10-8 10 8v11h-7v-8H9v8H2z"/></svg></a>
+    <div class="wordmark"><h1></h1><div id="where"></div></div>
+    <select class="lang-select" aria-label="Language"></select>
+    <button id="audio"></button>
+    <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button>
+  </div>
+  <section class="rail">
+    <div class="request">
+      <svg class="cat" viewBox="0 0 85 85" aria-hidden="true">
+        <path d="M9 38L6 7Q8 2 26 15Q42 9 58 15Q79 0 80 8L77 38Q92 76 43 78Q-4 76 9 38" fill="#f8a743" stroke="#56301f" stroke-width="4"/>
+        <path d="M11 12L23 20L12 26M74 12L62 20L73 26" fill="#f27956"/>
+        <path d="M25 16Q23 25 31 29L33 14M39 13Q43 40 47 13M54 15Q53 28 59 26L61 17" fill="#a95128"/>
+        <ellipse cx="43" cy="57" rx="31" ry="18" fill="#ffeec6"/>
+        <path d="M23 39Q27 32 32 39M54 39Q58 32 62 39M43 52Q35 61 32 53M43 52Q50 61 54 53" stroke="#562d26" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M37 47Q43 43 49 47L43 53Z" fill="#602d24"/>
+        <path d="M14 47h9M62 47h9" stroke="#f1785e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 29Q43 19 79 29" fill="none" stroke="#fff8dd" stroke-width="7"/>
+        <circle cx="43" cy="23" r="6" fill="#dc3e31"/>
+      </svg>
+      <div class="ticket"><div id="wish"></div><div><b>+150</b><small id="clock"></small></div></div>
+    </div>
+    <div class="timing"><b id="timer" dir="ltr"></b><div><progress max="1" value="0"></progress><output dir="ltr"></output></div></div>
+    <div class="points"><b id="score" dir="ltr"></b><small id="best"></small></div>
+  </section>
+</header>
+<main id="viewport-wrap"><div id="flash" hidden></div></main>
+<footer id="bottom-bar">
+  <div id="guidance" aria-live="polite"></div>
+  <nav>
+    <button id="undo"><i>↶</i><span></span><em>3</em></button>
+    <button id="grab"><i>✦</i><span></span><em>1</em></button>
+    <button id="extend"><i>+30</i><span></span><em>1</em></button>
+    <button id="lodge"><i>⌂</i><span></span><em>0</em></button>
+  </nav>
+</footer>
+<dialog>
+ <button id="close">×</button>
+ <h2></h2>
+ <div id="summary"></div>
+ <div id="building"></div>
+ <div class="pager"><button id="prevDay">‹</button><b id="day"></b><button id="nextDay">›</button></div>
+ <div id="levels" dir="ltr"></div>
+ <div id="buttons"><button id="reset"></button><button id="next"></button></div>
+</dialog>
+</body></html>

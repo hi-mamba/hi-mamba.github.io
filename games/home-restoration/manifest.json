@@ -1,6 +1,6 @@
 {
-  "name": "Home Restoration 3D · Cozy ASMR Cleaning",
-  "short_name": "Home Restore 3D",
+  "name": "Home Restoration · Cozy ASMR Cleaning",
+  "short_name": "Home Restore",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",

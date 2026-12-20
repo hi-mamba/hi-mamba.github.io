@@ -3,94 +3,113 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Cozy 3D ASMR Games · Play Free</title>
-  <meta name="description" content="Play 17 free 3D puzzle, restoration, kitchen and fruit slicing games in 13 languages." />
-  <style>
-    * { box-sizing: border-box; margin: 0; }
-    body {
-      min-height: 100vh;
-      font-family: -apple-system, "PingFang SC", "Segoe UI", "Nunito", sans-serif;
-      background: linear-gradient(155deg, #fde2eb 0%, #fff6ec 48%, #dff4ff 100%);
-      color: #2b2236;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 24px 18px 36px;
-    }
-    .bar { width: 100%; max-width: 960px; display: flex; justify-content: flex-end; margin-bottom: 10px; }
-    select {
-      background: rgba(255,255,255,0.92); color: #3a2d4a;
-      border: 2px solid #ffffff; border-radius: 999px;
-      padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(84,48,78,0.12);
-    }
-    h1 {
-      font-size: clamp(26px, 4vw, 34px); font-weight: 900; text-align: center;
-      margin-bottom: 6px; color: #2b2236; letter-spacing: -0.3px;
-      text-shadow: 0 2px 0 rgba(255,255,255,0.9);
-    }
-    .sub {
-      color: #6b5a7a; font-size: 14px; font-weight: 700; text-align: center;
-      margin-bottom: 26px; background: rgba(255,255,255,0.72);
-      padding: 6px 16px; border-radius: 999px; border: 1.5px solid #fff;
-      box-shadow: 0 3px 10px rgba(84,48,78,0.08);
-    }
-    .grid {
-      width: 100%; max-width: 960px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      display: flex; flex-direction: column; text-decoration: none; color: #2b2236;
-      background: rgba(255,255,255,0.96);
-      border: 3px solid #ffffff; border-radius: 26px; overflow: hidden;
-      box-shadow: 0 12px 28px rgba(88,52,88,0.14), 0 3px 0 rgba(255,255,255,0.9) inset;
-      transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: 0 20px 42px rgba(88,52,88,0.22);
-    }
-    .cover-wrap {
-      position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden;
-      background: #f5e6ee;
-    }
-    .cover {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform .3s ease;
-    }
-    .card:hover .cover { transform: scale(1.05); }
-    .card-body { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; flex: 1; }
-    .badge {
-      align-self: flex-start; font-size: 11.5px; font-weight: 800;
-      padding: 5px 11px; border-radius: 999px;
-      background: #fce4ee; color: #c4366b;
-    }
-    .card:nth-child(1) .badge { background: #dbeafe; color: #1d4ed8; }
-    .card:nth-child(2) .badge { background: #fce4ee; color: #c4366b; }
-    .card:nth-child(3) .badge { background: #dcf7ec; color: #19805a; }
-    .card:nth-child(4) .badge { background: #dff1ff; color: #1e6fb3; }
-    .card:nth-child(5) .badge { background: #fef3c7; color: #b45309; }
-    h2 { font-size: 20px; font-weight: 900; color: #2b2236; }
-    .cta {
-      margin-top: auto; display: inline-block; text-align: center; color: #fff;
-      background: linear-gradient(180deg, #9be638 0%, #38c958 100%);
-      border: 2px solid #ffffff;
-      box-shadow: 0 5px 0 #269c40, 0 8px 16px rgba(56,201,88,0.32);
-      padding: 11px 16px; border-radius: 16px; font-weight: 900; font-size: 15px;
-      text-shadow: 0 1.5px 0 rgba(0,0,0,0.18);
-      transition: transform .12s ease, box-shadow .12s ease;
-    }
-    .card:hover .cta { transform: translateY(-1px); box-shadow: 0 6px 0 #269c40, 0 10px 20px rgba(56,201,88,0.4); }
-    .card:active .cta { transform: translateY(2px); box-shadow: 0 2px 0 #269c40; }
-    .card:nth-child(n+9){order:-1}
-    .card:nth-child(n+9) .badge{background:#d8f4ee;color:#145f56}
-    footer { margin-top: 32px; font-size: 12.5px; font-weight: 700; color: #7e6d8e; text-align: center; }
-  </style>
-</head>
-<body>
-  <div class="bar"><select id="lang" aria-label="Language"></select></div>
-  <h1 id="t-h1"></h1>
-  <div class="sub" id="t-sub"></div>
-  <main class="grid" id="grid"></main>
+  <title>Cozy ASMR Games · Play Free</title>
+  <meta name="description" content="Play 18 free puzzle, restoration, kitchen and fruit slicing games in 13 languages." />
+  <style>* { box-sizing: border-box; margin: 0 }
+body {
+  min-height: 100vh;
+  font: 15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #272343;
+  background: radial-gradient(ellipse at 8% 0%,#eee9ff,transparent 520px),
+    radial-gradient(ellipse at 95% 0%,#ffece3,transparent 500px), #f8f8fc;
+}
+body > * { width: min(1080px, 92%); margin-inline: auto }
+header { display:flex; align-items:center; gap:16px; padding:38px 0 24px }
+.logo { width:60px; flex:none; filter: drop-shadow(0 5px 7px #5741b52b) }
+h1 { font-size:clamp(21px,3.1vw,31px); line-height:1.25; letter-spacing:-.5px; text-wrap:balance }
+#t-sub { font-size:14px; font-weight:550; margin-top:5px; color:#696382 }
+select,button { font:inherit; cursor:pointer; color:inherit }
+select {
+  margin-inline-start:auto; width:96px; flex:none; font-size:14px; font-weight:650;
+  background:#fffc; border:1px solid #e6dfef; border-radius:14px; padding:10px;
+}
+nav { display:flex; flex-wrap:wrap; gap:9px; padding-bottom:4px }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; line-height:1.25;
+  font-weight:650; background:#fffe; min-height:44px; padding:8px 16px; border:1px solid #e5e2ec;
+  border-radius:24px; color:#58536e; transition:background .15s,color .15s;
+}
+.icon { width:19px; height:19px; flex:none; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+button:hover { color:#5f38cb; border-color:#b6a3eb }
+button[aria-pressed=true] { background:#6443d8; border-color:transparent; color:white; box-shadow:0 4px 10px #6146d128 }
+:focus-visible { outline:3px solid #7956ec; outline-offset:4px }
+section { margin-top:28px }
+h2 { font-size:20px; font-weight:800; display:flex; align-items:center; gap:10px; margin-bottom:14px }
+h2 .icon { width:24px; height:24px; color:var(--accent) }
+h2 small { font-size:13px; color:#77708e; font-weight:650; padding:1px 8px; background:#ebe9f3; border-radius:8px }
+[data-category=food] { --accent:#d25c30 }
+[data-category=match] { --accent:#b04794 }
+[data-category=aim] { --accent:#3f6bc6 }
+[data-category=space] { --accent:#794ac6 }
+[data-category=logic] { --accent:#147f87 }
+[data-category=relax] { --accent:#268058 }
+.games { display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.card {
+  font:inherit; text-decoration:none; color:inherit; border:1px solid #eae8f1;
+  background:white; border-radius:21px; overflow:hidden; box-shadow:0 5px 16px #3024550b;
+  transition:transform .18s,box-shadow .18s;
+}
+.cover { display:block; width:100%; aspect-ratio:1.68; object-fit:cover }
+.card-body { display:flex; align-items:center; padding:15px 16px 18px; gap:12px }
+h3 { font-size:19px; line-height:1.28; margin-bottom:5px; overflow-wrap:anywhere }
+p { text-wrap:pretty; color:#706982; font-size:13px; overflow-wrap:anywhere }
+.play { height:40px; width:40px; margin-inline-start:auto; border-radius:50%; background:#eeeaff; color:#6443d8; display:grid; place-items:center; flex:none }
+.play svg { width:20px; height:20px; fill:currentColor }
+.card:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 10px 25px #4237781c }
+.card:is(:hover,:focus-visible) .play { background:#6443d8; color:white }
+footer { padding:32px 0; text-align:center; color:#726e88; font-size:13px }
+@media(max-width:960px){
+  .games { gap:12px }
+  .card-body { padding:12px; gap:6px }
+  h3 { font-size:17px }
+  .play { width:32px; height:32px }
+  button { font-size:14px; padding:8px 12px }
+}
+@media(max-width:720px){
+  header { padding:24px 0 18px; gap:10px }
+  .logo { width:44px }
+  select { width:75px; padding:9px 4px; font-size:13px }
+  #t-sub { font-size:12px; margin-top:4px }
+  nav { gap:7px }
+  button { padding:8px 11px; min-height:40px; font-size:13px; gap:4px }
+  button .icon { display:none }
+  :lang(zh) nav { display:grid; grid-template-columns:.8fr repeat(3,1fr) }
+  :lang(zh) nav button { padding:7px 2px; border-radius:13px }
+  :lang(zh) nav button:first-child { grid-row:span 2; flex-direction:column; gap:6px }
+  :lang(zh) nav button:first-child .icon { display:block }
+  section { margin-top:20px }
+  h2 { margin-bottom:10px; font-size:18px; gap:7px }
+  h2 .icon { width:21px }
+  .games { grid-template-columns:1fr; gap:10px }
+  .card { display:flex; padding:8px; align-items:center; border-radius:17px }
+  .cover { flex:none; width:32%; border-radius:11px; aspect-ratio:1.28 }
+  .card-body { padding:3px 3px 3px 12px; flex:1; gap:8px }
+  p { font-size:12px }
+}
+@media(max-width:380px){
+  .play { display:none }
+  .card-body { padding-inline:8px 2px }
+  .logo { width:36px }
+  h1 { font-size:18px }
+}
+@media(prefers-reduced-motion:reduce){
+  .card,button { transition:none }
+  .card:is(:hover,:focus-visible) { transform:none }
+}
+</style>
+  <header>
+    <svg aria-hidden="true" class="logo" viewBox="0 0 64 64">
+      <rect x="3" y="3" width="58" height="58" rx="19" fill="#6946dd"/>
+      <path d="M15 27Q17 19 25 21H39Q47 19 49 27L53 42Q53 51 45 47L38 40H26L19 47Q11 51 11 42Z" fill="#fff"/>
+      <path stroke="#6946dd" stroke-width="3.5" stroke-linecap="round" d="M19 31h9m-4.5-4.5v9"/>
+      <circle cx="38" cy="33" r="2.6" fill="#ee7576"/><circle cx="44" cy="28" r="2.6" fill="#6946dd"/>
+      <path d="M48 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffdf74"/>
+    </svg>
+    <div><h1 id="t-h1"></h1><div id="t-sub"></div></div>
+    <select id="lang" class="lang-select" aria-label="Language"></select>
+  </header>
+  <nav></nav>
+  <main id="grid"></main>
   <footer id="t-foot"></footer>
   <script>
     const OPTS = [
@@ -98,55 +117,141 @@
       ['ja','日本語'],['ko','한국어'],['ru','RU'],['id','ID'],['hi','हिन्दी'],['ar','العربية'],['ur','اردو']
     ];
     const T = {
-      en:['✨ Cozy 3D Puzzle & ASMR Games','152 Handcrafted Unique 3D Levels · 17 Free Games','Play Now →','100% browser play · Local saves',['🔥 Screw Jam 3D','NEW Flagship · 360° 3D Acrylic Unscrew & Physics'],['Home Restoration 3D','6 Crafts · Wall Paint, Tiles, Fireplace & Chandelier'],['Dream Kitchen 3D','10 Stations · Stove, Coffee, Sink & Fridge'],['Vintage Workshop 3D','12 Projects · TV, Radio, Car, Vinyl & Camera'],['Fruit Slice ASMR 3D','16 Handcrafted Fruits · Free-Angle 3D Slicing']],
-      zh_CN:['✨ 3D 策略解谜与解压小游戏合集','152 个 3D 关卡 · 17 款精品点开即玩','立即试玩 →','纯浏览器运行 · 本地自动存档',['🔥 3D 拧螺丝大师','全新旗舰 · 360° 亚克力拆解 / 真物理落板 / 满盒连击'],['老宅翻新 3D','6 大硬装 · 滚筒刷墙/铺瓷砖/砌壁炉/装吊灯'],['梦幻厨房 3D','10 大工位 · 煎牛排/咖啡拉花/洗碗/冰箱'],['复古工坊 3D','12 个项目 · 电视/收音机/玩具车/黑胶/相机'],['水果切切乐 3D','16 种精雕水果 · 手握切刀自由横竖斜切']],
-      es:['✨ Juegos Puzzle y ASMR 3D','152 Niveles Únicos · 17 Juegos Gratis','Jugar →','100% en navegador · Guardado local',['🔥 Screw Jam 3D','NUEVO · Desatornilla Acrílico 3D con Física'],['Home Restoration 3D','6 Capítulos · Limpieza 3D por Fases'],['Dream Kitchen 3D','10 Estaciones · Nevera, Cocina y Café'],['Vintage Workshop 3D','12 Proyectos · TV, Radio, Auto y Vinilo'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Libre Realista']],
-      pt_BR:['✨ Jogos Puzzle e ASMR 3D','152 Níveis Únicos · 17 Jogos Grátis','Jogar →','100% no navegador · Salvo localmente',['🔥 Screw Jam 3D','NOVO · Parafusos e Placas Acrílicas 3D'],['Home Restoration 3D','6 Capítulos · Limpeza 3D em Etapas'],['Dream Kitchen 3D','10 Estações · Geladeira, Fogão e Café'],['Vintage Workshop 3D','12 Projetos · TV, Rádio, Carro e Vinil'],['Fruit Slice ASMR 3D','16 Frutas 3D · Corte Livre Realista']],
-      fr:['✨ Jeux Puzzle & ASMR 3D','152 Niveaux Uniques · 17 Jeux Gratuits','Jouer →','100% navigateur · Sauvegarde locale',['🔥 Screw Jam 3D','NOUVEAU · Vissage 3D & Physique Acrylique'],['Home Restoration 3D','6 Chapitres · Nettoyage 3D Multi-Étapes'],['Dream Kitchen 3D','10 Postes · Frigo, Four, Café & Évier'],['Vintage Workshop 3D','12 Projets · TV, Radio, Auto & Vinyle'],['Fruit Slice ASMR 3D','16 Fruits 3D · Découpe Libre Réaliste']],
-      de:['✨ 3D Puzzle & ASMR Spiele','152 Einzigartige Level · 17 Kostenlose Spiele','Spielen →','100% im Browser · Lokal gespeichert',['🔥 Screw Jam 3D','NEU · 360° 3D-Schrauben & Acryl-Physik'],['Home Restoration 3D','6 Kapitel · Mehrstufige 3D-Reinigung'],['Dream Kitchen 3D','10 Stationen · Kühlschrank, Herd & Café'],['Vintage Workshop 3D','12 Projekte · TV, Radio, Auto & Vinyl'],['Fruit Slice ASMR 3D','16 Früchte 3D · Freies Schneiden']],
-      ja:['✨ 3D パズル＆ASMRゲーム','全152種の独立ステージ · ブラウザで即プレイ','プレイ →','ダウンロード不要 · 端末にセーブ',['🔥 Screw Jam 3D','新作主力 · 360° 3Dネジ外し＆物理パズル'],['Home Restoration 3D','6章 · 多段階3Dクリーニング'],['Dream Kitchen 3D','10テーマ · 冷蔵庫/コンロ/カフェ/シンク'],['Vintage Workshop 3D','12課題 · テレビ/ラジオ/車/レコード/カメラ'],['Fruit Slice ASMR 3D','16種の3Dフルーツ · 自由角度カット']],
-      ko:['✨ 3D 퍼즐 & ASMR 게임','152개 독립 3D 레벨 · 17종 무료 게임','플레이 →','설치 없이 브라우저에서 바로 플레이',['🔥 Screw Jam 3D','신작 대표 · 360° 3D 나사 풀기 물리 퍼즐'],['Home Restoration 3D','6개 챕터 · 다단계 3D 청소'],['Dream Kitchen 3D','10개 스테이션 · 냉장고/가스레인지/카페/싱크'],['Vintage Workshop 3D','12개 프로젝트 · TV/라디오/자동차/턴테이블'],['Fruit Slice ASMR 3D','16종 정교한 과일 · 자유 각도 썰기']],
-      ru:['✨ 3D Пазлы и ASMR Игры','152 Уникальных Уровней · 17 Игр Бесплатно','Играть →','Прямо в браузере · Локальные сохранения',['🔥 Screw Jam 3D','НОВИНКА · 360° 3D Разборка Болтов'],['Home Restoration 3D','6 Глав · Многоэтапная 3D-Уборка'],['Dream Kitchen 3D','10 Станций · Холодильник, Плита и Кофе'],['Vintage Workshop 3D','12 Проектов · ТВ, Радио, Авто и Винил'],['Fruit Slice ASMR 3D','16 Фруктов 3D · Свободная Нарезка']],
-      id:['✨ Game Puzzle & ASMR 3D','152 Level Unik · 17 Game Gratis','Main Sekarang →','Langsung di browser · Simpan lokal',['🔥 Screw Jam 3D','BARU · Puzzle Sekrup & Akrilik 3D 360°'],['Home Restoration 3D','6 Bab · Pembersihan 3D Bertahap'],['Dream Kitchen 3D','10 Stasiun · Kulkas, Kompor & Kopi'],['Vintage Workshop 3D','12 Proyek · TV, Radio, Mobil & Kamera'],['Fruit Slice ASMR 3D','16 Buah 3D · Potong Bebas Realistis']],
-      hi:['✨ 3D पज़ल और ASMR गेम्स','152 अनोखे 3D लेवल · 17 मुफ्त गेम्स','अभी खेलें →','सीधे ब्राउज़र में खेलें',['🔥 Screw Jam 3D','नया · 360° 3D स्क्रू पज़ल और फिजिक्स'],['Home Restoration 3D','6 अध्याय · बहु-चरणीय 3D सफाई'],['Dream Kitchen 3D','10 स्टेशन · फ्रिज, स्टोव, कॉफी और सिंक'],['Vintage Workshop 3D','12 प्रोजेक्ट · टीवी, रेडियो, कार और कैमरा'],['Fruit Slice ASMR 3D','16 3D फल · फ्री-एंगल कटिंग']],
-      ar:['✨ ألعاب الألغاز و ASMR ثلاثية الأبعاد','152 مستوى فريد · 17 ألعاب مجانية','العب الآن ←','لعب فوري في المتصفح',['🔥 Screw Jam 3D','جديد · فك البراغي والألواح 3D بفيزياء واقعية'],['Home Restoration 3D','6 فصول · تنظيف 3D متعدد المراحل'],['Dream Kitchen 3D','10 محطات · ثلاجة وموقد ومقهى وحوض'],['Vintage Workshop 3D','12 مشروعاً · تلفاز وراديو وسيارة وكاميرا'],['Fruit Slice ASMR 3D','16 فاكهة 3D · تقطيع حر واقعي']],
-      ur:['✨ 3D پزل اور ASMR گیمز','152 منفرد 3D لیولز · 17 مفت گیمز','ابھی کھیلیں ←','براؤزر میں فوری کھیلیں',['🔥 Screw Jam 3D','نیا · 360° 3D اسکریو پزل اور فزکس'],['Home Restoration 3D','6 ابواب · مرحلہ وار 3D صفائی'],['Dream Kitchen 3D','10 اسٹیشنز · فریج، چولہا، کافی اور سنک'],['Vintage Workshop 3D','12 پروجیکٹس · ٹی وی، ریڈیو، کار اور کیمرہ'],['Fruit Slice ASMR 3D','16 3D پھل · آزادانہ کٹائی']]
+      en:['Cozy Puzzle & ASMR Games','392 Levels · 18 Free Games','Play Now →','100% browser play · Local saves',['','NEW Flagship · 360° Acrylic Unscrew & Physics'],['Home Restoration','6 Crafts · Wall Paint, Tiles, Fireplace & Chandelier'],['Dream Kitchen','10 Stations · Stove, Coffee, Sink & Fridge'],['Vintage Workshop','12 Projects · TV, Radio, Car, Vinyl & Camera'],['Fruit Slice ASMR','16 Handcrafted Fruits · Free-Angle Slicing']],
+      zh_CN:['益智解压游戏馆','18 款游戏 · 392 关','立即试玩 →','纯浏览器运行 · 本地自动存档',['','转动模型，拧下同色螺丝，集满一盒'],['老宅翻新','刷墙、铺砖、砌壁炉，给老宅换新装'],['梦幻厨房','煎牛排、做咖啡、整理冰箱，打理自己的厨房'],['复古工坊','修理收音机、相机和老式唱片机'],['水果切切乐','自由挥刀，把 16 种水果切成喜欢的形状']],
+      es:['Juegos Puzzle y ASMR','392 Niveles Únicos · 18 Juegos Gratis','Jugar →','100% en navegador · Guardado local',['','NUEVO · Desatornilla Acrílico con Física'],['Home Restoration','6 Capítulos · Limpieza por Fases'],['Dream Kitchen','10 Estaciones · Nevera, Cocina y Café'],['Vintage Workshop','12 Proyectos · TV, Radio, Auto y Vinilo'],['Fruit Slice ASMR','16 Frutas · Corte Libre Realista']],
+      pt_BR:['Jogos Puzzle e ASMR','392 Níveis Únicos · 18 Jogos Grátis','Jogar →','100% no navegador · Salvo localmente',['','NOVO · Parafusos e Placas Acrílicas'],['Home Restoration','6 Capítulos · Limpeza em Etapas'],['Dream Kitchen','10 Estações · Geladeira, Fogão e Café'],['Vintage Workshop','12 Projetos · TV, Rádio, Carro e Vinil'],['Fruit Slice ASMR','16 Frutas · Corte Livre Realista']],
+      fr:['Jeux Puzzle & ASMR','392 Niveaux Uniques · 18 Jeux Gratuits','Jouer →','100% navigateur · Sauvegarde locale',['','NOUVEAU · Vissage & Physique Acrylique'],['Home Restoration','6 Chapitres · Nettoyage Multi-Étapes'],['Dream Kitchen','10 Postes · Frigo, Four, Café & Évier'],['Vintage Workshop','12 Projets · TV, Radio, Auto & Vinyle'],['Fruit Slice ASMR','16 Fruits · Découpe Libre Réaliste']],
+      de:['Puzzle & ASMR Spiele','392 Einzigartige Level · 18 Kostenlose Spiele','Spielen →','100% im Browser · Lokal gespeichert',['','NEU · 360° Schrauben & Acryl-Physik'],['Home Restoration','6 Kapitel · Mehrstufige Reinigung'],['Dream Kitchen','10 Stationen · Kühlschrank, Herd & Café'],['Vintage Workshop','12 Projekte · TV, Radio, Auto & Vinyl'],['Fruit Slice ASMR','16 Früchte · Freies Schneiden']],
+      ja:['パズル＆ASMRゲーム','全392種の独立ステージ · ブラウザで即プレイ','プレイ →','ダウンロード不要 · 端末にセーブ',['','新作主力 · 360°ネジ外し＆物理パズル'],['Home Restoration','6章 · 多段階クリーニング'],['Dream Kitchen','10テーマ · 冷蔵庫/コンロ/カフェ/シンク'],['Vintage Workshop','12課題 · テレビ/ラジオ/車/レコード/カメラ'],['Fruit Slice ASMR','16種のフルーツ · 自由角度カット']],
+      ko:['퍼즐 & ASMR 게임','392개 독립 레벨 · 18종 무료 게임','플레이 →','설치 없이 브라우저에서 바로 플레이',['','신작 대표 · 360° 나사 풀기 물리 퍼즐'],['Home Restoration','6개 챕터 · 다단계 청소'],['Dream Kitchen','10개 스테이션 · 냉장고/가스레인지/카페/싱크'],['Vintage Workshop','12개 프로젝트 · TV/라디오/자동차/턴테이블'],['Fruit Slice ASMR','16종 정교한 과일 · 자유 각도 썰기']],
+      ru:['Пазлы и ASMR Игры','392 Уникальных Уровней · 18 Игр Бесплатно','Играть →','Прямо в браузере · Локальные сохранения',['','НОВИНКА · 360° Разборка Болтов'],['Home Restoration','6 Глав · Многоэтапная Уборка'],['Dream Kitchen','10 Станций · Холодильник, Плита и Кофе'],['Vintage Workshop','12 Проектов · ТВ, Радио, Авто и Винил'],['Fruit Slice ASMR','16 Фруктов · Свободная Нарезка']],
+      id:['Game Puzzle & ASMR','392 Level Unik · 18 Game Gratis','Main Sekarang →','Langsung di browser · Simpan lokal',['','BARU · Puzzle Sekrup & Akrilik 360°'],['Home Restoration','6 Bab · Pembersihan Bertahap'],['Dream Kitchen','10 Stasiun · Kulkas, Kompor & Kopi'],['Vintage Workshop','12 Proyek · TV, Radio, Mobil & Kamera'],['Fruit Slice ASMR','16 Buah · Potong Bebas Realistis']],
+      hi:['पज़ल और ASMR गेम्स','392 अनोखे लेवल · 18 मुफ्त गेम्स','अभी खेलें →','सीधे ब्राउज़र में खेलें',['','नया · 360° स्क्रू पज़ल और फिजिक्स'],['Home Restoration','6 अध्याय · बहु-चरणीय सफाई'],['Dream Kitchen','10 स्टेशन · फ्रिज, स्टोव, कॉफी और सिंक'],['Vintage Workshop','12 प्रोजेक्ट · टीवी, रेडियो, कार और कैमरा'],['Fruit Slice ASMR','16 फल · फ्री-एंगल कटिंग']],
+      ar:['ألعاب الألغاز و ASMR','392 مستوى فريد · 18 ألعاب مجانية','العب الآن ←','لعب فوري في المتصفح',['','جديد · فك البراغي والألواح بفيزياء واقعية'],['Home Restoration','6 فصول · تنظيف متعدد المراحل'],['Dream Kitchen','10 محطات · ثلاجة وموقد ومقهى وحوض'],['Vintage Workshop','12 مشروعاً · تلفاز وراديو وسيارة وكاميرا'],['Fruit Slice ASMR','16 فاكهة · تقطيع حر واقعي']],
+      ur:['پزل اور ASMR گیمز','392 منفرد لیولز · 18 مفت گیمز','ابھی کھیلیں ←','براؤزر میں فوری کھیلیں',['','نیا · 360° اسکریو پزل اور فزکس'],['Home Restoration','6 ابواب · مرحلہ وار صفائی'],['Dream Kitchen','10 اسٹیشنز · فریج، چولہا، کافی اور سنک'],['Vintage Workshop','12 پروجیکٹس · ٹی وی، ریڈیو، کار اور کیمرہ'],['Fruit Slice ASMR','16 پھل · آزادانہ کٹائی']]
     };
-    const SLUGS = ["screw-jam","home-restoration","dream-kitchen","vintage-workshop","fruit-slice","bubble-bay","clay-studio","star-sling","prism-park","market-trios","petal-stack","exit-lane","six-gardens","fuse-isles","safe-trail","line-lodge","moon-cast"];
-    const MORE = {"en":[["Bubble Bay 3D","Connect 3 of one color. Break supports to drop clusters."],["Clay Studio 3D","Pick front pieces. Match 3 before all 5 slots fill."],["Star Sling 3D","Aim at a star and release. Bank shots off the rails."],["Prism Park 3D","Swap neighbors to match 3. Collect the target above. ✨ counts any."],["Night Market 3D","Move food into empty spots. Serve three identical items in one cubby."],["Petal Stack 3D","Pick uncovered tiles. Match 3 before all seven spaces fill."],["Exit Lane 3D","Slide cars lengthwise to guide the red car to the right exit."],["Six Gardens 3D","Pick a gap and a digit. Use 1–6 once per row, column and 2×3 box."],["Fuse Isles 3D","Swipe to merge equal numbers and reach the target above."],["Safe Trail 3D","Numbers count nearby mines. Switch to flags to mark them. Reveal all safe cells."],["Line Lodge 3D","Pick a piece and tap its top-left position. Fill rows or columns."],["Moon Cast 3D","Pull the moon down and left. Release to knock out the lanterns."]],"zh_CN":[["泡泡海湾 3D","同色连成 3 颗，打掉支点让整片落下"],["指尖陶坊 3D","点前排，集齐 3 件相同陶器。别塞满 5 格"],["星光弹射 3D","瞄准星星后松手，利用边墙反弹"],["晶彩花园 3D","交换相邻两块，连成三枚。收集上方目标，✨ 代表任意颜色"],["夜市拼盘 3D","把食物移到空位，同一小格摆齐三份就出餐"],["花笺叠影 3D","只点无遮挡的牌，凑三张消除，别占满七格"],["巷口出车 3D","沿车身方向拖动车辆，让红车到达右侧出口"],["六格数独 3D","先选空格再填数，每行、每列和每个 2×3 宫填入 1 到 6"],["浮岛合数 3D","滑动合并相同数字，达到上方目标"],["林间探雷 3D","数字代表周围雷数，点旗子切换标记，翻开所有安全格"],["积木小筑 3D","先选拼块，再点它的左上角落点，填满整行或整列"],["月灯弹弓 3D","从月亮向左下拉，松手击落所有灯笼"]],"es":[["Bahía de burbujas 3D","Une 3 del mismo color. Corta el soporte para hacerlas caer."],["Taller de barro 3D","Elige las de delante. Junta 3 antes de llenar 5 espacios."],["Tiro estelar 3D","Apunta a una estrella y suelta. Rebota en los bordes."],["Parque prisma 3D","Intercambia vecinos y une 3 del objetivo. ✨ acepta todos."],["Mercado nocturno 3D","Mueve comida a huecos. Junta tres iguales por estante."],["Pétalos 3D","Elige fichas libres. Une 3 antes de llenar 7 espacios."],["Calle de salida 3D","Desliza los coches a lo largo y saca el rojo por la derecha."],["Seis jardines 3D","Elige casilla y cifra. Del 1 al 6 en cada fila, columna y caja 2×3."],["Islas de sumas 3D","Desliza y combina iguales hasta llegar al número de arriba."],["Ruta segura 3D","Los números indican minas cercanas. Marca con banderas y abre las casillas seguras."],["Casa de bloques 3D","Elige pieza y toca su esquina superior izquierda. Llena filas o columnas."],["Luna y faroles 3D","Tira hacia abajo a la izquierda y suelta para derribar faroles."]],"pt_BR":[["Baía de bolhas 3D","Una 3 da mesma cor. Derrube os grupos soltos."],["Ateliê de argila 3D","Pegue as da frente. Junte 3 antes de encher 5 espaços."],["Tiro estelar 3D","Mire em uma estrela e solte. Use as bordas para rebater."],["Parque prisma 3D","Troque vizinhos e faça trios do alvo acima. ✨ vale qualquer cor."],["Feira noturna 3D","Mova para vagas e junte três comidas iguais por prateleira."],["Pétalas 3D","Pegue peças livres. Combine 3 antes de ocupar 7 espaços."],["Saída livre 3D","Deslize os carros no próprio eixo. Leve o vermelho à saída direita."],["Seis jardins 3D","Escolha casa e número. Use 1 a 6 em cada linha, coluna e bloco 2×3."],["Ilhas de somas 3D","Deslize e una números iguais até atingir o alvo."],["Trilha segura 3D","Números mostram minas próximas. Marque com bandeiras e abra as casas seguras."],["Casa de blocos 3D","Escolha a peça e toque no canto superior esquerdo. Preencha linhas ou colunas."],["Lua e lanternas 3D","Puxe para baixo e à esquerda. Solte para apagar as lanternas."]],"fr":[["Baie des bulles 3D","Relie 3 bulles de même couleur. Fais tomber les groupes isolés."],["Atelier de poterie 3D","Prends devant. Réunis 3 pièces avant de remplir les 5 cases."],["Tir stellaire 3D","Vise une étoile et relâche. Utilise les rebonds."],["Parc prisme 3D","Échange deux voisins et aligne 3 cibles. ✨ accepte tout."],["Marché de nuit 3D","Déplace vers un vide. Réunis trois plats identiques par case."],["Pétales 3D","Choisis les tuiles libres. Forme des trios avant de remplir les 7 places."],["Voie libre 3D","Fais glisser les voitures dans leur axe. Sors la rouge à droite."],["Six jardins 3D","Choisis une case puis un chiffre. De 1 à 6 par ligne, colonne et bloc 2×3."],["Îles fusion 3D","Glisse pour fusionner les nombres identiques et atteindre la cible."],["Sentier sûr 3D","Les chiffres comptent les mines voisines. Pose des drapeaux et ouvre les cases sûres."],["Chalet de blocs 3D","Choisis une pièce puis son coin supérieur gauche. Remplis lignes ou colonnes."],["Lune et lanternes 3D","Tire vers le bas à gauche et relâche pour éteindre les lanternes."]],"de":[["Blasenbucht 3D","Verbinde 3 gleichfarbige Kugeln. Löse hängende Gruppen."],["Töpferei 3D","Nimm vorne 3 gleiche Stücke, bevor alle 5 Plätze voll sind."],["Sternenschuss 3D","Auf einen Stern zielen und loslassen. Nutze die Bande."],["Prismenpark 3D","Nachbarn tauschen und 3 Ziele verbinden. ✨ zählt jede Farbe."],["Nachtmarkt 3D","Speisen auf freie Plätze legen. Drei gleiche je Fach servieren."],["Blütenstapel 3D","Freie Steine wählen. Dreier bilden, bevor 7 Plätze voll sind."],["Ausfahrt 3D","Autos längs verschieben. Das rote Auto muss rechts hinaus."],["Sechs Gärten 3D","Feld und Zahl wählen. 1–6 je Zeile, Spalte und 2×3-Block."],["Zahleninseln 3D","Gleiche Zahlen zusammenwischen und die Zielzahl erreichen."],["Sicherer Pfad 3D","Zahlen zählen Minen ringsum. Mit Flaggen markieren und sichere Felder öffnen."],["Klötzchenhaus 3D","Form wählen, dann links oben einsetzen. Reihen oder Spalten füllen."],["Mondlicht 3D","Den Mond nach links unten ziehen und loslassen. Triff alle Laternen."]],"ja":[["バブル湾 3D","同色を3つつなごう。支えを消すとまとめて落ちるよ。"],["手びねり工房 3D","手前から選び、5枠が埋まる前に同じ器を3つ集めよう。"],["星のショット 3D","星を狙って指を離そう。壁で反射するよ。"],["虹の庭 3D","隣同士を交換して3つそろえ、上の目標を集めよう。✨は全色。"],["夜市の屋台 3D","空きに移し、同じ棚に同じ料理を3個集めよう。"],["花の重なり 3D","隠れていない札を選び、7枠が埋まる前に3枚ずつ消そう。"],["路地の出口 3D","車を前後に動かし、赤い車を右の出口へ。"],["六つの庭 3D","空きマスと数字を選び、各行・列・2×3枠に1〜6を入れよう。"],["合体の島 3D","スワイプで同じ数字を合わせて目標を作ろう。"],["森の地雷探し 3D","数字は周囲の地雷数。旗で印を付け、安全なマスを全部開こう。"],["積み木の家 3D","ピースを選んで左上の位置をタップ。縦か横を埋めよう。"],["月の灯り 3D","月を左下へ引いて放し、灯りを全部落とそう。"]],"ko":[["버블 베이 3D","같은 색 3개를 이으세요. 지지대를 없애면 아래가 떨어져요."],["도자기 공방 3D","앞줄부터 고르고 5칸이 차기 전에 같은 도자기 3개를 모으세요."],["별빛 발사 3D","별을 조준하고 놓으세요. 벽에 튕길 수 있어요."],["무지개 정원 3D","이웃을 바꿔 3개를 맞추고 위 목표를 모으세요. ✨는 모든 색이에요."],["야시장 3D","빈 곳으로 옮겨 같은 칸에 같은 음식 3개를 모으세요."],["꽃잎 더미 3D","덮이지 않은 패를 골라 7칸이 차기 전에 3개씩 맞추세요."],["골목 탈출 3D","차를 앞뒤로 밀어 빨간 차를 오른쪽 출구로 보내세요."],["여섯 정원 3D","빈칸과 숫자를 골라 각 행, 열, 2×3 칸에 1~6을 넣으세요."],["숫자 섬 3D","밀어서 같은 수를 합치고 목표에 도달하세요."],["숲길 지뢰 3D","숫자는 주변 지뢰 수예요. 깃발로 표시하고 안전한 칸을 여세요."],["블록 하우스 3D","블록과 왼쪽 위 위치를 골라 행이나 열을 채우세요."],["달빛 발사 3D","달을 왼쪽 아래로 당겼다 놓아 등을 맞히세요."]],"ru":[["Бухта пузырей 3D","Соедини 3 одного цвета. Сбей опору, чтобы уронить группу."],["Гончарная 3D","Бери спереди. Собери 3 одинаковых, пока не занял 5 мест."],["Звёздный выстрел 3D","Прицелься в звезду и отпусти. Используй отскок от стен."],["Парк призм 3D","Меняй соседей, собери 3 цели в ряд. ✨ подходит любой цвет."],["Ночной рынок 3D","Ставь на пустые места. Собери три одинаковых блюда в отделении."],["Лепестки 3D","Бери открытые плитки. Собирай тройки, пока не занял 7 мест."],["Выезд 3D","Двигай машины вдоль. Выведи красную вправо."],["Шесть садов 3D","Выбери клетку и число. От 1 до 6 в каждой строке, столбце и блоке 2×3."],["Острова чисел 3D","Смахивай равные числа вместе до числа сверху."],["Тропа 3D","Числа показывают мины рядом. Ставь флажки и открывай безопасные клетки."],["Дом блоков 3D","Выбери блок и его левый верхний угол. Заполняй ряды и столбцы."],["Лунный свет 3D","Оттяни луну вниз влево и отпусти. Сбей все фонари."]],"id":[["Teluk Gelembung 3D","Gabungkan 3 warna sama. Lepas penyangga agar gugus jatuh."],["Studio Tanah Liat 3D","Ambil dari depan. Cocokkan 3 sebelum 5 slot penuh."],["Bidik Bintang 3D","Bidik bintang lalu lepaskan. Pantulkan di tepi."],["Taman Prisma 3D","Tukar tetangga dan jajarkan 3 sesuai sasaran. ✨ semua warna."],["Pasar Malam 3D","Pindah ke ruang kosong. Satukan tiga makanan sama per rak."],["Tumpukan Bunga 3D","Ambil ubin terbuka. Cocokkan 3 sebelum 7 slot penuh."],["Jalur Keluar 3D","Geser mobil maju mundur. Bawa mobil merah ke kanan."],["Enam Taman 3D","Pilih sel lalu angka. Isi 1–6 per baris, kolom dan kotak 2×3."],["Pulau Angka 3D","Geser untuk menyatukan angka sama hingga target."],["Jalur Aman 3D","Angka menunjukkan ranjau di dekatnya. Tandai dan buka sel aman."],["Rumah Balok 3D","Pilih balok dan ketuk sudut kiri atasnya. Isi baris atau kolom."],["Lampion Bulan 3D","Tarik bulan ke kiri bawah lalu lepas untuk mengenai lampion."]],"hi":[["बुलबुला खाड़ी 3D","एक रंग की 3 गेंदें जोड़ें। सहारा हटाकर गुच्छे गिराएँ।"],["मिट्टी की कला 3D","आगे से चुनें। 5 जगह भरने से पहले 3 एक जैसे बर्तन मिलाएँ।"],["तारों पर निशाना 3D","तारे पर निशाना लगाकर छोड़ें। दीवार से भी उछालें।"],["इंद्रधनुष बाग 3D","पड़ोसी बदलकर 3 मिलाएँ और ऊपर का लक्ष्य पाएँ। ✨ सभी रंग।"],["रात का बाज़ार 3D","खाली जगह में ले जाएँ। एक खाने में 3 समान व्यंजन रखें।"],["फूलों की परत 3D","खुली टाइल चुनें। 7 स्थान भरने से पहले 3 मिलाएँ।"],["गली का रास्ता 3D","गाड़ियाँ आगे पीछे खिसकाकर लाल गाड़ी दाएँ निकालें।"],["छह बगीचे 3D","खाली जगह और अंक चुनें। हर पंक्ति, स्तंभ और 2×3 खाने में 1–6 भरें।"],["अंक द्वीप 3D","समान अंक मिलाने के लिए स्वाइप करें और लक्ष्य पाएँ।"],["सुरक्षित राह 3D","अंक पास की बारूदी सुरंगें बताते हैं। झंडे लगाएँ और सुरक्षित खाने खोलें।"],["ब्लॉक घर 3D","टुकड़ा और उसका ऊपरी बायाँ कोना चुनें। पंक्ति या स्तंभ भरें।"],["चाँद की रोशनी 3D","चाँद को नीचे बाएँ खींचें और लालटेन गिराने के लिए छोड़ें।"]],"ar":[["خليج الفقاعات 3D","صِل 3 من اللون نفسه. أزل الدعامة لإسقاط المجموعة."],["ورشة الفخار 3D","اختر من الأمام. اجمع 3 متماثلة قبل امتلاء الخانات الخمس."],["قذف النجوم 3D","صوّب نحو نجمة ثم أفلت. استخدم الارتداد عن الجدران."],["حديقة الألوان 3D","بدّل المتجاورين وطابق 3 من الهدف. ✨ لكل الألوان."],["سوق الليل 3D","انقل إلى الفراغ واجمع ثلاثة أطباق متماثلة في كل رف."],["بتلات 3D","اختر القطع المكشوفة. طابق 3 قبل امتلاء 7 خانات."],["المخرج 3D","حرّك السيارات للأمام أو الخلف وأخرج الحمراء يمينًا."],["ست حدائق 3D","اختر الخانة والرقم. املأ كل صف وعمود ومربع 2×3 بالأرقام 1–6."],["جزر الأعداد 3D","اسحب لدمج الأعداد المتساوية وبلوغ الهدف."],["طريق آمن 3D","الأرقام لعدد الألغام المجاورة. ضع الأعلام وافتح الخانات الآمنة."],["بيت المكعبات 3D","اختر القطعة ثم زاويتها العليا اليسرى. أكمل الصفوف أو الأعمدة."],["ضوء القمر 3D","اسحب القمر لأسفل اليسار ثم أفلت لإسقاط الفوانيس."]],"ur":[["بلبلوں کی خلیج 3D","ایک رنگ کی 3 گیندیں ملائیں۔ سہارا ہٹا کر گچھے گرائیں۔"],["مٹی کا ہنر 3D","سامنے سے چنیں۔ 5 خانے بھرنے سے پہلے 3 ایک جیسے برتن ملائیں۔"],["ستاروں کا نشانہ 3D","ستارے کا نشانہ لے کر چھوڑیں۔ دیوار سے بھی اچھالیں۔"],["رنگوں کا باغ 3D","ساتھ والی دو چیزیں بدل کر 3 ملائیں۔ ✨ ہر رنگ کے لیے۔"],["رات کا بازار 3D","خالی جگہ پر لے جائیں۔ ایک خانے میں تین یکساں کھانے رکھیں۔"],["پھولوں کی تہہ 3D","کھلی ٹائلیں چنیں۔ 7 خانے بھرنے سے پہلے 3 ملائیں۔"],["گلی کا راستہ 3D","گاڑیاں آگے پیچھے کھسکائیں اور سرخ گاڑی دائیں نکالیں۔"],["چھ باغ 3D","خانہ اور عدد چنیں۔ ہر قطار، کالم اور 2×3 خانے میں 1 تا 6 رکھیں۔"],["اعداد کے جزیرے 3D","ایک جیسے اعداد ملانے کے لیے سوائپ کریں اور ہدف پائیں۔"],["محفوظ راستہ 3D","اعداد قریب کی بارودی سرنگیں بتاتے ہیں۔ جھنڈے لگائیں اور محفوظ خانے کھولیں۔"],["بلاکس کا گھر 3D","ٹکڑا چن کر اوپر بائیں کونے پر دبائیں۔ قطار یا کالم بھریں۔"],["چاند کی روشنی 3D","چاند کو نیچے بائیں کھینچ کر چھوڑیں اور لالٹینیں گرائیں۔"]]};
-    for(const code of Object.keys(T))T[code].push(...MORE[code]);
-    const COVER_FILE = { 'screw-jam': 'screw-jam.png', 'home-restoration': 'home-restoration.jpg', 'dream-kitchen': 'dream-kitchen.jpg', 'vintage-workshop': 'vintage-workshop.jpg', 'fruit-slice': 'fruit-slice.jpg', ...{"bubble-bay":"bubble-bay.jpg","clay-studio":"clay-studio.jpg","star-sling":"star-sling.jpg","prism-park":"prism-park.jpg","market-trios":"market-trios.jpg","petal-stack":"petal-stack.jpg","exit-lane":"exit-lane.jpg","six-gardens":"six-gardens.jpg","fuse-isles":"fuse-isles.jpg","safe-trail":"safe-trail.jpg","line-lodge":"line-lodge.jpg","moon-cast":"moon-cast.jpg"} };
+    const SLUGS = ["screw-jam","home-restoration","dream-kitchen","vintage-workshop","fruit-slice","bubble-bay","clay-studio","star-sling","prism-park","market-trios","petal-stack","exit-lane","six-gardens","fuse-isles","safe-trail","line-lodge","moon-cast","ember-skewers"];
+    const MORE = {"en":[["Bubble Bay","Connect 3 of one color. Break supports to drop clusters."],["Clay Studio","Pick front pieces. Match 3 before all 5 slots fill."],["Star Sling","Aim at a star and release. Bank shots off the rails."],["Prism Park","Swap neighbors to match 3. Collect the target above. ✨ counts any."],["Night Market","Move food into empty spots. Serve three identical items in one cubby."],["Petal Stack","Pick uncovered tiles. Match 3 before all seven spaces fill."],["Exit Lane","Slide cars lengthwise to guide the red car to the right exit."],["Six Gardens","Pick a gap and a digit. Use 1–6 once per row, column and 2×3 box."],["Fuse Isles","Swipe to merge equal numbers and reach the target above."],["Safe Trail","Numbers count nearby mines. Switch to flags to mark them. Reveal all safe cells."],["Line Lodge","Pick a piece and tap its top-left position. Fill rows or columns."],["Moon Cast","Pull the moon down and left. Release to knock out the lanterns."]],"zh_CN":[["泡泡海湾","同色连成 3 颗，打掉支点让整片落下"],["指尖陶坊","点前排，集齐 3 件相同陶器。别塞满 5 格"],["星光弹射","瞄准星星后松手，利用边墙反弹"],["晶彩花园","交换相邻两块，连成三枚。收集上方目标，✨ 代表任意颜色"],["夜市拼盘","把食物移到空位，同一小格摆齐三份就出餐"],["花笺叠影","只点无遮挡的牌，凑三张消除，别占满七格"],["巷口出车","沿车身方向拖动车辆，让红车到达右侧出口"],["六格数独","先选空格再填数，每行、每列和每个 2×3 宫填入 1 到 6"],["浮岛合数","滑动合并相同数字，达到上方目标"],["林间探雷","数字代表周围雷数，点旗子切换标记，翻开所有安全格"],["积木小筑","先选拼块，再点它的左上角落点，填满整行或整列"],["月灯弹弓","从月亮向左下拉，松手击落所有灯笼"]],"es":[["Bahía de burbujas","Une 3 del mismo color. Corta el soporte para hacerlas caer."],["Taller de barro","Elige las de delante. Junta 3 antes de llenar 5 espacios."],["Tiro estelar","Apunta a una estrella y suelta. Rebota en los bordes."],["Parque prisma","Intercambia vecinos y une 3 del objetivo. ✨ acepta todos."],["Mercado nocturno","Mueve comida a huecos. Junta tres iguales por estante."],["Pétalos","Elige fichas libres. Une 3 antes de llenar 7 espacios."],["Calle de salida","Desliza los coches a lo largo y saca el rojo por la derecha."],["Seis jardines","Elige casilla y cifra. Del 1 al 6 en cada fila, columna y caja 2×3."],["Islas de sumas","Desliza y combina iguales hasta llegar al número de arriba."],["Ruta segura","Los números indican minas cercanas. Marca con banderas y abre las casillas seguras."],["Casa de bloques","Elige pieza y toca su esquina superior izquierda. Llena filas o columnas."],["Luna y faroles","Tira hacia abajo a la izquierda y suelta para derribar faroles."]],"pt_BR":[["Baía de bolhas","Una 3 da mesma cor. Derrube os grupos soltos."],["Ateliê de argila","Pegue as da frente. Junte 3 antes de encher 5 espaços."],["Tiro estelar","Mire em uma estrela e solte. Use as bordas para rebater."],["Parque prisma","Troque vizinhos e faça trios do alvo acima. ✨ vale qualquer cor."],["Feira noturna","Mova para vagas e junte três comidas iguais por prateleira."],["Pétalas","Pegue peças livres. Combine 3 antes de ocupar 7 espaços."],["Saída livre","Deslize os carros no próprio eixo. Leve o vermelho à saída direita."],["Seis jardins","Escolha casa e número. Use 1 a 6 em cada linha, coluna e bloco 2×3."],["Ilhas de somas","Deslize e una números iguais até atingir o alvo."],["Trilha segura","Números mostram minas próximas. Marque com bandeiras e abra as casas seguras."],["Casa de blocos","Escolha a peça e toque no canto superior esquerdo. Preencha linhas ou colunas."],["Lua e lanternas","Puxe para baixo e à esquerda. Solte para apagar as lanternas."]],"fr":[["Baie des bulles","Relie 3 bulles de même couleur. Fais tomber les groupes isolés."],["Atelier de poterie","Prends devant. Réunis 3 pièces avant de remplir les 5 cases."],["Tir stellaire","Vise une étoile et relâche. Utilise les rebonds."],["Parc prisme","Échange deux voisins et aligne 3 cibles. ✨ accepte tout."],["Marché de nuit","Déplace vers un vide. Réunis trois plats identiques par case."],["Pétales","Choisis les tuiles libres. Forme des trios avant de remplir les 7 places."],["Voie libre","Fais glisser les voitures dans leur axe. Sors la rouge à droite."],["Six jardins","Choisis une case puis un chiffre. De 1 à 6 par ligne, colonne et bloc 2×3."],["Îles fusion","Glisse pour fusionner les nombres identiques et atteindre la cible."],["Sentier sûr","Les chiffres comptent les mines voisines. Pose des drapeaux et ouvre les cases sûres."],["Chalet de blocs","Choisis une pièce puis son coin supérieur gauche. Remplis lignes ou colonnes."],["Lune et lanternes","Tire vers le bas à gauche et relâche pour éteindre les lanternes."]],"de":[["Blasenbucht","Verbinde 3 gleichfarbige Kugeln. Löse hängende Gruppen."],["Töpferei","Nimm vorne 3 gleiche Stücke, bevor alle 5 Plätze voll sind."],["Sternenschuss","Auf einen Stern zielen und loslassen. Nutze die Bande."],["Prismenpark","Nachbarn tauschen und 3 Ziele verbinden. ✨ zählt jede Farbe."],["Nachtmarkt","Speisen auf freie Plätze legen. Drei gleiche je Fach servieren."],["Blütenstapel","Freie Steine wählen. Dreier bilden, bevor 7 Plätze voll sind."],["Ausfahrt","Autos längs verschieben. Das rote Auto muss rechts hinaus."],["Sechs Gärten","Feld und Zahl wählen. 1–6 je Zeile, Spalte und 2×3-Block."],["Zahleninseln","Gleiche Zahlen zusammenwischen und die Zielzahl erreichen."],["Sicherer Pfad","Zahlen zählen Minen ringsum. Mit Flaggen markieren und sichere Felder öffnen."],["Klötzchenhaus","Form wählen, dann links oben einsetzen. Reihen oder Spalten füllen."],["Mondlicht","Den Mond nach links unten ziehen und loslassen. Triff alle Laternen."]],"ja":[["バブル湾","同色を3つつなごう。支えを消すとまとめて落ちるよ。"],["手びねり工房","手前から選び、5枠が埋まる前に同じ器を3つ集めよう。"],["星のショット","星を狙って指を離そう。壁で反射するよ。"],["虹の庭","隣同士を交換して3つそろえ、上の目標を集めよう。✨は全色。"],["夜市の屋台","空きに移し、同じ棚に同じ料理を3個集めよう。"],["花の重なり","隠れていない札を選び、7枠が埋まる前に3枚ずつ消そう。"],["路地の出口","車を前後に動かし、赤い車を右の出口へ。"],["六つの庭","空きマスと数字を選び、各行・列・2×3枠に1〜6を入れよう。"],["合体の島","スワイプで同じ数字を合わせて目標を作ろう。"],["森の地雷探し","数字は周囲の地雷数。旗で印を付け、安全なマスを全部開こう。"],["積み木の家","ピースを選んで左上の位置をタップ。縦か横を埋めよう。"],["月の灯り","月を左下へ引いて放し、灯りを全部落とそう。"]],"ko":[["버블 베이","같은 색 3개를 이으세요. 지지대를 없애면 아래가 떨어져요."],["도자기 공방","앞줄부터 고르고 5칸이 차기 전에 같은 도자기 3개를 모으세요."],["별빛 발사","별을 조준하고 놓으세요. 벽에 튕길 수 있어요."],["무지개 정원","이웃을 바꿔 3개를 맞추고 위 목표를 모으세요. ✨는 모든 색이에요."],["야시장","빈 곳으로 옮겨 같은 칸에 같은 음식 3개를 모으세요."],["꽃잎 더미","덮이지 않은 패를 골라 7칸이 차기 전에 3개씩 맞추세요."],["골목 탈출","차를 앞뒤로 밀어 빨간 차를 오른쪽 출구로 보내세요."],["여섯 정원","빈칸과 숫자를 골라 각 행, 열, 2×3 칸에 1~6을 넣으세요."],["숫자 섬","밀어서 같은 수를 합치고 목표에 도달하세요."],["숲길 지뢰","숫자는 주변 지뢰 수예요. 깃발로 표시하고 안전한 칸을 여세요."],["블록 하우스","블록과 왼쪽 위 위치를 골라 행이나 열을 채우세요."],["달빛 발사","달을 왼쪽 아래로 당겼다 놓아 등을 맞히세요."]],"ru":[["Бухта пузырей","Соедини 3 одного цвета. Сбей опору, чтобы уронить группу."],["Гончарная","Бери спереди. Собери 3 одинаковых, пока не занял 5 мест."],["Звёздный выстрел","Прицелься в звезду и отпусти. Используй отскок от стен."],["Парк призм","Меняй соседей, собери 3 цели в ряд. ✨ подходит любой цвет."],["Ночной рынок","Ставь на пустые места. Собери три одинаковых блюда в отделении."],["Лепестки","Бери открытые плитки. Собирай тройки, пока не занял 7 мест."],["Выезд","Двигай машины вдоль. Выведи красную вправо."],["Шесть садов","Выбери клетку и число. От 1 до 6 в каждой строке, столбце и блоке 2×3."],["Острова чисел","Смахивай равные числа вместе до числа сверху."],["Тропа","Числа показывают мины рядом. Ставь флажки и открывай безопасные клетки."],["Дом блоков","Выбери блок и его левый верхний угол. Заполняй ряды и столбцы."],["Лунный свет","Оттяни луну вниз влево и отпусти. Сбей все фонари."]],"id":[["Teluk Gelembung","Gabungkan 3 warna sama. Lepas penyangga agar gugus jatuh."],["Studio Tanah Liat","Ambil dari depan. Cocokkan 3 sebelum 5 slot penuh."],["Bidik Bintang","Bidik bintang lalu lepaskan. Pantulkan di tepi."],["Taman Prisma","Tukar tetangga dan jajarkan 3 sesuai sasaran. ✨ semua warna."],["Pasar Malam","Pindah ke ruang kosong. Satukan tiga makanan sama per rak."],["Tumpukan Bunga","Ambil ubin terbuka. Cocokkan 3 sebelum 7 slot penuh."],["Jalur Keluar","Geser mobil maju mundur. Bawa mobil merah ke kanan."],["Enam Taman","Pilih sel lalu angka. Isi 1–6 per baris, kolom dan kotak 2×3."],["Pulau Angka","Geser untuk menyatukan angka sama hingga target."],["Jalur Aman","Angka menunjukkan ranjau di dekatnya. Tandai dan buka sel aman."],["Rumah Balok","Pilih balok dan ketuk sudut kiri atasnya. Isi baris atau kolom."],["Lampion Bulan","Tarik bulan ke kiri bawah lalu lepas untuk mengenai lampion."]],"hi":[["बुलबुला खाड़ी","एक रंग की 3 गेंदें जोड़ें। सहारा हटाकर गुच्छे गिराएँ।"],["मिट्टी की कला","आगे से चुनें। 5 जगह भरने से पहले 3 एक जैसे बर्तन मिलाएँ।"],["तारों पर निशाना","तारे पर निशाना लगाकर छोड़ें। दीवार से भी उछालें।"],["इंद्रधनुष बाग","पड़ोसी बदलकर 3 मिलाएँ और ऊपर का लक्ष्य पाएँ। ✨ सभी रंग।"],["रात का बाज़ार","खाली जगह में ले जाएँ। एक खाने में 3 समान व्यंजन रखें।"],["फूलों की परत","खुली टाइल चुनें। 7 स्थान भरने से पहले 3 मिलाएँ।"],["गली का रास्ता","गाड़ियाँ आगे पीछे खिसकाकर लाल गाड़ी दाएँ निकालें।"],["छह बगीचे","खाली जगह और अंक चुनें। हर पंक्ति, स्तंभ और 2×3 खाने में 1–6 भरें।"],["अंक द्वीप","समान अंक मिलाने के लिए स्वाइप करें और लक्ष्य पाएँ।"],["सुरक्षित राह","अंक पास की बारूदी सुरंगें बताते हैं। झंडे लगाएँ और सुरक्षित खाने खोलें।"],["ब्लॉक घर","टुकड़ा और उसका ऊपरी बायाँ कोना चुनें। पंक्ति या स्तंभ भरें।"],["चाँद की रोशनी","चाँद को नीचे बाएँ खींचें और लालटेन गिराने के लिए छोड़ें।"]],"ar":[["خليج الفقاعات","صِل 3 من اللون نفسه. أزل الدعامة لإسقاط المجموعة."],["ورشة الفخار","اختر من الأمام. اجمع 3 متماثلة قبل امتلاء الخانات الخمس."],["قذف النجوم","صوّب نحو نجمة ثم أفلت. استخدم الارتداد عن الجدران."],["حديقة الألوان","بدّل المتجاورين وطابق 3 من الهدف. ✨ لكل الألوان."],["سوق الليل","انقل إلى الفراغ واجمع ثلاثة أطباق متماثلة في كل رف."],["بتلات","اختر القطع المكشوفة. طابق 3 قبل امتلاء 7 خانات."],["المخرج","حرّك السيارات للأمام أو الخلف وأخرج الحمراء يمينًا."],["ست حدائق","اختر الخانة والرقم. املأ كل صف وعمود ومربع 2×3 بالأرقام 1–6."],["جزر الأعداد","اسحب لدمج الأعداد المتساوية وبلوغ الهدف."],["طريق آمن","الأرقام لعدد الألغام المجاورة. ضع الأعلام وافتح الخانات الآمنة."],["بيت المكعبات","اختر القطعة ثم زاويتها العليا اليسرى. أكمل الصفوف أو الأعمدة."],["ضوء القمر","اسحب القمر لأسفل اليسار ثم أفلت لإسقاط الفوانيس."]],"ur":[["بلبلوں کی خلیج","ایک رنگ کی 3 گیندیں ملائیں۔ سہارا ہٹا کر گچھے گرائیں۔"],["مٹی کا ہنر","سامنے سے چنیں۔ 5 خانے بھرنے سے پہلے 3 ایک جیسے برتن ملائیں۔"],["ستاروں کا نشانہ","ستارے کا نشانہ لے کر چھوڑیں۔ دیوار سے بھی اچھالیں۔"],["رنگوں کا باغ","ساتھ والی دو چیزیں بدل کر 3 ملائیں۔ ✨ ہر رنگ کے لیے۔"],["رات کا بازار","خالی جگہ پر لے جائیں۔ ایک خانے میں تین یکساں کھانے رکھیں۔"],["پھولوں کی تہہ","کھلی ٹائلیں چنیں۔ 7 خانے بھرنے سے پہلے 3 ملائیں۔"],["گلی کا راستہ","گاڑیاں آگے پیچھے کھسکائیں اور سرخ گاڑی دائیں نکالیں۔"],["چھ باغ","خانہ اور عدد چنیں۔ ہر قطار، کالم اور 2×3 خانے میں 1 تا 6 رکھیں۔"],["اعداد کے جزیرے","ایک جیسے اعداد ملانے کے لیے سوائپ کریں اور ہدف پائیں۔"],["محفوظ راستہ","اعداد قریب کی بارودی سرنگیں بتاتے ہیں۔ جھنڈے لگائیں اور محفوظ خانے کھولیں۔"],["بلاکس کا گھر","ٹکڑا چن کر اوپر بائیں کونے پر دبائیں۔ قطار یا کالم بھریں۔"],["چاند کی روشنی","چاند کو نیچے بائیں کھینچ کر چھوڑیں اور لالٹینیں گرائیں۔"]]};
+    const EMBER = {"zh_CN":["炭火猫屋","拖动烤串，同炉凑齐三串。传送带上的也能拿。"],"en":["Ember Cats","Drag 3 alike onto one grill. Grab skewers from the belt too."],"es":["Asador gatuno","Junta 3 iguales en la parrilla. También puedes tomar de la cinta."],"fr":["Le chat grill","Glisse 3 brochettes identiques sur un gril. Prends-en sur le tapis."],"pt_BR":["Gato na brasa","Arraste 3 iguais para uma grelha. Pegue espetos da esteira."],"de":["Katzengrill","Ziehe 3 gleiche Spieße auf einen Grill. Nutze auch das Band."],"ja":["炭火ねこ屋","同じ串を一台に3本そろえよう。ベルトからも取れるよ。"],"ko":["고양이 숯불집","같은 꼬치 3개를 한 석쇠에 놓으세요. 벨트에서도 가져오세요."],"ru":["Кот и гриль","Собери 3 одинаковых шампура на гриле. Бери и с ленты."],"id":["Kedai Kucing","Tarik 3 sate sama ke satu panggangan. Ambil juga dari ban berjalan."],"hi":["बिल्ली का ढाबा","एक ग्रिल पर 3 समान सीख रखें। बेल्ट से भी ले सकते हैं।"],"ar":["مشوى القطط","اسحب 3 أسياخ متماثلة إلى شواية واحدة. خذ من السير أيضًا."],"ur":["بلی کا ڈھابا","ایک گرل پر 3 یکساں سیخیں رکھیں۔ بیلٹ سے بھی لیں۔"]};
+    const SCREW = {"en":"Screw Workshop","zh_CN":"螺丝工坊","es":"Taller de tornillos","pt_BR":"Oficina de parafusos","fr":"Atelier des vis","de":"Schraubenwerkstatt","ja":"ねじ工房","ko":"나사 공방","ru":"Мастерская винтов","id":"Bengkel Sekrup","hi":"पेच कार्यशाला","ar":"ورشة البراغي","ur":"پیچ ورکشاپ"};
+    for(const code of Object.keys(T)){
+      T[code][4][0]=SCREW[code];
+      T[code].push(...MORE[code],EMBER[code]);
+    }
+    const COVER_FILE = { 'ember-skewers':'ember-skewers.jpg', 'screw-jam': 'screw-jam.png', 'home-restoration': 'home-restoration.jpg', 'dream-kitchen': 'dream-kitchen.jpg', 'vintage-workshop': 'vintage-workshop.jpg', 'fruit-slice': 'fruit-slice.jpg', ...{"bubble-bay":"bubble-bay.jpg","clay-studio":"clay-studio.jpg","star-sling":"star-sling.jpg","prism-park":"prism-park.jpg","market-trios":"market-trios.jpg","petal-stack":"petal-stack.jpg","exit-lane":"exit-lane.jpg","six-gardens":"six-gardens.jpg","fuse-isles":"fuse-isles.jpg","safe-trail":"safe-trail.jpg","line-lodge":"line-lodge.jpg","moon-cast":"moon-cast.jpg"} };
     const sel = document.getElementById('lang');
     OPTS.forEach(([c,l]) => { const o = document.createElement('option'); o.value = c; o.textContent = l; sel.appendChild(o); });
     function norm(r) {
       if (!r) return null;
       const s = r.replace('-','_');
-      if (T[s]) return s;
+      if (Object.prototype.hasOwnProperty.call(T,s)) return s;
       const low = s.toLowerCase();
       if (low.startsWith('zh')) return 'zh_CN';
       if (low.startsWith('pt')) return 'pt_BR';
       const b = low.split('_')[0];
-      return T[b] ? b : null;
+      return Object.prototype.hasOwnProperty.call(T,b) ? b : null;
     }
     function savedLanguage(){try{return norm(localStorage.getItem('portal_lang'))}catch{return null}}
     let cur = norm(new URLSearchParams(location.search).get('lang')) || savedLanguage() || norm(navigator.language) || 'en';
-    function render() {
-      const d = T[cur] || T.en;
-      document.documentElement.lang = cur.replace('_','-');
-      document.documentElement.dir = (cur === 'ar' || cur === 'ur') ? 'rtl' : 'ltr';
-      sel.value = cur;
-      document.getElementById('t-h1').textContent = d[0];
-      document.getElementById('t-sub').textContent = d[1];
-      document.getElementById('t-foot').textContent = d[3];
-      document.getElementById('grid').innerHTML = SLUGS.map((slug, i) => {
-        const [title, desc] = d[4 + i];
-        return '<a class="card" href="./' + slug + '/?lang=' + cur + '">'
-          + '<div class="cover-wrap"><img class="cover" src="./covers/' + COVER_FILE[slug] + '" alt="' + title + '" loading="lazy" /></div>'
-          + '<div class="card-body"><div class="badge">' + desc + '</div><h2>' + title + '</h2><span class="cta">' + d[2] + '</span></div></a>';
-      }).join('');
+    const groups = {"food":["ember-skewers","market-trios","dream-kitchen"],"match":["prism-park","petal-stack","clay-studio"],"aim":["bubble-bay","moon-cast","star-sling"],"space":["screw-jam","exit-lane","line-lodge"],"logic":["six-gardens","safe-trail","fuse-isles"],"relax":["home-restoration","vintage-workshop","fruit-slice"]};
+    const groupLabels = {"zh_CN":["全部","美食整理","三消配对","瞄准弹射","空间解谜","逻辑推理","休闲解压"],"en":["All","Food sorting","Matching","Aim & shoot","Spatial puzzles","Logic","Relax"],"es":["Todos","Comida","Combinar","Puntería","Espacio","Lógica","Relajación"],"pt_BR":["Todos","Comida","Combinar","Pontaria","Espaço","Lógica","Relaxar"],"fr":["Tous","Cuisine","Associations","Tir","Espace","Logique","Détente"],"de":["Alle","Küche","Kombinieren","Zielen","Raumrätsel","Logik","Entspannung"],"ja":["すべて","料理と整理","マッチパズル","狙い撃ち","空間パズル","論理パズル","リラックス"],"ko":["전체","음식 정리","매칭","조준 사격","공간 퍼즐","논리","힐링"],"ru":["Все","Кухня","Совпадения","Стрельба","Пространство","Логика","Отдых"],"id":["Semua","Makanan","Mencocokkan","Bidik","Puzzle ruang","Logika","Santai"],"hi":["सभी","खाना सजाएँ","मिलान","निशाना","स्थानिक पहेलियाँ","तर्क","सुकून"],"ar":["الكل","ترتيب الطعام","المطابقة","التصويب","ألغاز مكانية","المنطق","الاسترخاء"],"ur":["سبھی","کھانے کی ترتیب","ملاپ","نشانہ","مکانی پہیلیاں","منطق","آرام"]};
+    // The build embeds the localized catalog and category lists before this script.
+const icons = {
+  all: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  food: '<path d="M2 11h20q-1 9-10 9T2 11m6 10h8M7 3c-3 3 3 3 0 5m5-6c-3 3 3 3 0 6m5-5c-3 3 3 3 0 5"/>',
+  match: '<path d="m2 9 5-6h10l5 6-10 12ZM2 9h20M10 3 8 9l4 12 4-12-2-6"/>',
+  aim: '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.5"/><path d="m11 13 7-7m0 0V3l3-2v3l2 1-3 2Z"/>',
+  space: '<path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M8 5l9 5"/>',
+  logic: '<path d="M8 16c0-2-3-3-3-7a7 7 0 1 1 14 0c0 4-3 5-3 7Zm1 3h6m-5 3h4m-2-6v-5l-2-2m2 2 2-2"/>',
+  relax: '<path d="M4 17C0 3 16 7 21 2c1 16-7 22-17 15Zm-2 5 13-12"/>',
+};
+const icon = key => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';
+const keys = ['all', ...Object.keys(groups)];
+const filters = document.querySelector('nav');
+const grid = document.getElementById('grid');
+const url = new URL(location.href);
+let current = url.searchParams.get('category');
+if (!current) {
+  try { current=sessionStorage.getItem('portal_category'); } catch {}
+}
+if (!keys.includes(current)) current='all';
+
+function syncUrl() {
+  url.searchParams.set('lang',cur);
+  url.searchParams.set('category',current);
+  try { history.replaceState(history.state,'',url); } catch {}
+  try { sessionStorage.setItem('portal_category',current); } catch {}
+}
+
+function showCategory() {
+  for(const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter===current));
+  }
+  for(const section of grid.children) {
+    section.hidden=current!=='all' && current!==section.dataset.category;
+  }
+}
+
+function render() {
+  const d=T[cur];
+  const names=groupLabels[cur];
+  document.documentElement.lang=cur.replace('_','-');
+  document.documentElement.dir=['ar','ur'].includes(cur)?'rtl':'ltr';
+  sel.value=cur;
+  document.title=document.getElementById('t-h1').textContent=d[0];
+  document.getElementById('t-sub').textContent=d[1];
+  document.getElementById('t-foot').textContent=d[3];
+  filters.replaceChildren();
+  grid.replaceChildren();
+  for (const [index,key] of keys.entries()) {
+    const button=document.createElement('button');
+    button.dataset.filter=key;
+    button.innerHTML=icon(key);
+    button.append(names[index]);
+    button.setAttribute('aria-controls','grid');
+    button.onclick=()=>{ current=key; showCategory(); syncUrl(); };
+    filters.append(button);
+    if (key==='all') continue;
+    const section=document.createElement('section');
+    section.dataset.category=key;
+    const heading=document.createElement('h2');
+    heading.id='group-'+key;
+    heading.innerHTML=icon(key);
+    heading.append(names[index]);
+    const count=document.createElement('small');
+    count.textContent=groups[key].length;
+    heading.append(count);
+    section.setAttribute('aria-labelledby',heading.id);
+    const cards=document.createElement('div');
+    cards.className='games';
+    for(const slug of groups[key]) {
+      const [title,desc]=d[4+SLUGS.indexOf(slug)];
+      const card=document.createElement('a');
+      card.className='card';
+      card.href='./'+slug+'/?lang='+cur;
+      card.innerHTML='<img class="cover" loading="lazy" alt=""><div class="card-body"><div><h3></h3><p></p></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5Q6 2 9 4L20 11Q22 12 20 13L9 20Q6 22 6 19Z"/></svg></span></div>';
+      card.querySelector('img').src='./covers/'+COVER_FILE[slug];
+      card.querySelector('h3').textContent=title;
+      card.querySelector('p').textContent=desc;
+      card.title=d[2]+' '+title;
+      card.addEventListener('click',syncUrl);
+      cards.append(card);
     }
-    sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem('portal_lang', cur); } catch {} render(); });
-    render();
+    section.append(heading,cards);
+    grid.append(section);
+  }
+  showCategory();
+}
+sel.addEventListener('change',()=>{
+  cur=sel.value;
+  try { localStorage.setItem('portal_lang',cur); } catch {}
+  render();
+  syncUrl();
+});
+render();
+if (url.searchParams.has('category')) syncUrl();
+
   </script>
 </body>
 </html>

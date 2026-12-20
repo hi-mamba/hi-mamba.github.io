@@ -1,6 +1,6 @@
 {
-  "name": "Vintage Workshop 3D · Rust-to-Gold & Pipe Rescue",
-  "short_name": "Workshop 3D",
+  "name": "Vintage Workshop · Rust-to-Gold & Pipe Rescue",
+  "short_name": "Workshop",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
