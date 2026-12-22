@@ -111,6 +111,37 @@ background:linear-gradient(110deg,#392970,#6246b9);color:#faf7ff;padding:13px 20
   #town b{font-size:14px}
   #daily{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:7px 12px}
 }
+.pinned-card {
+  display:grid; grid-template-columns:1.15fr 1fr; align-items:center; text-decoration:none; color:inherit;
+  background:linear-gradient(135deg,#ffffff 0%,#fff9f2 100%); border:1.5px solid #eadcc9; border-radius:24px;
+  overflow:hidden; box-shadow:0 10px 28px #4a321914; transition:transform .18s,box-shadow .18s;
+}
+.pinned-card:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 16px 36px #4a321924 }
+.pinned-cover { display:block; width:100%; height:100%; aspect-ratio:1.68; object-fit:cover }
+.pinned-body { padding:22px 26px; display:flex; flex-direction:column; gap:10px; align-items:flex-start }
+.pin-tag {
+  display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800;
+  color:#b45309; background:#fef3c7; padding:4px 11px; border-radius:999px;
+}
+.pinned-body h3 { font-size:clamp(21px,2.4vw,26px); margin:0 }
+.pinned-body p { font-size:14px; line-height:1.55; color:#575366 }
+.pin-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px }
+.pin-chip {
+  display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:750;
+  padding:3px 9px; border-radius:9px; background:#f6f3ec; color:#334155; border:1px solid #e6dfd1;
+}
+.pin-dot { width:9px; height:9px; border-radius:50%; display:inline-block }
+.pin-cta {
+  margin-top:6px; display:inline-flex; align-items:center; gap:8px; padding:10px 20px;
+  border-radius:999px; background:#c86428; color:#fff; font-weight:800; font-size:14px;
+  box-shadow:0 5px 14px #c8642838; transition:background .15s;
+}
+.pinned-card:is(:hover,:focus-visible) .pin-cta { background:#af531c }
+@media(max-width:720px){
+  .pinned-card { grid-template-columns:1fr; border-radius:19px }
+  .pinned-body { padding:14px 16px 16px; gap:7px }
+  .pinned-body p { font-size:13px }
+}
 </style>
   <header>
     <svg aria-hidden="true" class="logo" viewBox="0 0 64 64">
@@ -151,24 +182,24 @@ background:linear-gradient(110deg,#392970,#6246b9);color:#faf7ff;padding:13px 20
     const MORE = {"en":[["Bubble Bay","Connect 3 of one color. Break supports to drop clusters."],["Clay Studio","Pick front pieces. Match 3 before all 5 slots fill."],["Star Sling","Aim at a star and release. Bank shots off the rails."],["Prism Park","Swap neighbors to match 3. Collect the target above. ✨ counts any."],["Night Market","Move food into empty spots. Serve three identical items in one cubby."],["Petal Stack","Pick uncovered tiles. Match 3 before all seven spaces fill."],["Exit Lane","Slide cars lengthwise to guide the red car to the right exit."],["Six Gardens","Pick a gap and a digit. Use 1–6 once per row, column and 2×3 box."],["Fuse Isles","Swipe to merge equal numbers and reach the target above."],["Safe Trail","Numbers count nearby mines. Switch to flags to mark them. Reveal all safe cells."],["Line Lodge","Pick a piece and tap its top-left position. Fill rows or columns."],["Moon Cast","Pull the moon down and left. Release to knock out the lanterns."]],"zh_CN":[["泡泡海湾","同色连成 3 颗，打掉支点让整片落下"],["指尖陶坊","点前排，集齐 3 件相同陶器。别塞满 5 格"],["星光弹射","瞄准星星后松手，利用边墙反弹"],["晶彩花园","交换相邻两块，连成三枚。收集上方目标，✨ 代表任意颜色"],["夜市拼盘","把食物移到空位，同一小格摆齐三份就出餐"],["花笺叠影","只点无遮挡的牌，凑三张消除，别占满七格"],["巷口出车","沿车身方向拖动车辆，让红车到达右侧出口"],["六格数独","先选空格再填数，每行、每列和每个 2×3 宫填入 1 到 6"],["浮岛合数","滑动合并相同数字，达到上方目标"],["林间探雷","数字代表周围雷数，点旗子切换标记，翻开所有安全格"],["积木小筑","先选拼块，再点它的左上角落点，填满整行或整列"],["月灯弹弓","从月亮向左下拉，松手击落所有灯笼"]],"es":[["Bahía de burbujas","Une 3 del mismo color. Corta el soporte para hacerlas caer."],["Taller de barro","Elige las de delante. Junta 3 antes de llenar 5 espacios."],["Tiro estelar","Apunta a una estrella y suelta. Rebota en los bordes."],["Parque prisma","Intercambia vecinos y une 3 del objetivo. ✨ acepta todos."],["Mercado nocturno","Mueve comida a huecos. Junta tres iguales por estante."],["Pétalos","Elige fichas libres. Une 3 antes de llenar 7 espacios."],["Calle de salida","Desliza los coches a lo largo y saca el rojo por la derecha."],["Seis jardines","Elige casilla y cifra. Del 1 al 6 en cada fila, columna y caja 2×3."],["Islas de sumas","Desliza y combina iguales hasta llegar al número de arriba."],["Ruta segura","Los números indican minas cercanas. Marca con banderas y abre las casillas seguras."],["Casa de bloques","Elige pieza y toca su esquina superior izquierda. Llena filas o columnas."],["Luna y faroles","Tira hacia abajo a la izquierda y suelta para derribar faroles."]],"pt_BR":[["Baía de bolhas","Una 3 da mesma cor. Derrube os grupos soltos."],["Ateliê de argila","Pegue as da frente. Junte 3 antes de encher 5 espaços."],["Tiro estelar","Mire em uma estrela e solte. Use as bordas para rebater."],["Parque prisma","Troque vizinhos e faça trios do alvo acima. ✨ vale qualquer cor."],["Feira noturna","Mova para vagas e junte três comidas iguais por prateleira."],["Pétalas","Pegue peças livres. Combine 3 antes de ocupar 7 espaços."],["Saída livre","Deslize os carros no próprio eixo. Leve o vermelho à saída direita."],["Seis jardins","Escolha casa e número. Use 1 a 6 em cada linha, coluna e bloco 2×3."],["Ilhas de somas","Deslize e una números iguais até atingir o alvo."],["Trilha segura","Números mostram minas próximas. Marque com bandeiras e abra as casas seguras."],["Casa de blocos","Escolha a peça e toque no canto superior esquerdo. Preencha linhas ou colunas."],["Lua e lanternas","Puxe para baixo e à esquerda. Solte para apagar as lanternas."]],"fr":[["Baie des bulles","Relie 3 bulles de même couleur. Fais tomber les groupes isolés."],["Atelier de poterie","Prends devant. Réunis 3 pièces avant de remplir les 5 cases."],["Tir stellaire","Vise une étoile et relâche. Utilise les rebonds."],["Parc prisme","Échange deux voisins et aligne 3 cibles. ✨ accepte tout."],["Marché de nuit","Déplace vers un vide. Réunis trois plats identiques par case."],["Pétales","Choisis les tuiles libres. Forme des trios avant de remplir les 7 places."],["Voie libre","Fais glisser les voitures dans leur axe. Sors la rouge à droite."],["Six jardins","Choisis une case puis un chiffre. De 1 à 6 par ligne, colonne et bloc 2×3."],["Îles fusion","Glisse pour fusionner les nombres identiques et atteindre la cible."],["Sentier sûr","Les chiffres comptent les mines voisines. Pose des drapeaux et ouvre les cases sûres."],["Chalet de blocs","Choisis une pièce puis son coin supérieur gauche. Remplis lignes ou colonnes."],["Lune et lanternes","Tire vers le bas à gauche et relâche pour éteindre les lanternes."]],"de":[["Blasenbucht","Verbinde 3 gleichfarbige Kugeln. Löse hängende Gruppen."],["Töpferei","Nimm vorne 3 gleiche Stücke, bevor alle 5 Plätze voll sind."],["Sternenschuss","Auf einen Stern zielen und loslassen. Nutze die Bande."],["Prismenpark","Nachbarn tauschen und 3 Ziele verbinden. ✨ zählt jede Farbe."],["Nachtmarkt","Speisen auf freie Plätze legen. Drei gleiche je Fach servieren."],["Blütenstapel","Freie Steine wählen. Dreier bilden, bevor 7 Plätze voll sind."],["Ausfahrt","Autos längs verschieben. Das rote Auto muss rechts hinaus."],["Sechs Gärten","Feld und Zahl wählen. 1–6 je Zeile, Spalte und 2×3-Block."],["Zahleninseln","Gleiche Zahlen zusammenwischen und die Zielzahl erreichen."],["Sicherer Pfad","Zahlen zählen Minen ringsum. Mit Flaggen markieren und sichere Felder öffnen."],["Klötzchenhaus","Form wählen, dann links oben einsetzen. Reihen oder Spalten füllen."],["Mondlicht","Den Mond nach links unten ziehen und loslassen. Triff alle Laternen."]],"ja":[["バブル湾","同色を3つつなごう。支えを消すとまとめて落ちるよ。"],["手びねり工房","手前から選び、5枠が埋まる前に同じ器を3つ集めよう。"],["星のショット","星を狙って指を離そう。壁で反射するよ。"],["虹の庭","隣同士を交換して3つそろえ、上の目標を集めよう。✨は全色。"],["夜市の屋台","空きに移し、同じ棚に同じ料理を3個集めよう。"],["花の重なり","隠れていない札を選び、7枠が埋まる前に3枚ずつ消そう。"],["路地の出口","車を前後に動かし、赤い車を右の出口へ。"],["六つの庭","空きマスと数字を選び、各行・列・2×3枠に1〜6を入れよう。"],["合体の島","スワイプで同じ数字を合わせて目標を作ろう。"],["森の地雷探し","数字は周囲の地雷数。旗で印を付け、安全なマスを全部開こう。"],["積み木の家","ピースを選んで左上の位置をタップ。縦か横を埋めよう。"],["月の灯り","月を左下へ引いて放し、灯りを全部落とそう。"]],"ko":[["버블 베이","같은 색 3개를 이으세요. 지지대를 없애면 아래가 떨어져요."],["도자기 공방","앞줄부터 고르고 5칸이 차기 전에 같은 도자기 3개를 모으세요."],["별빛 발사","별을 조준하고 놓으세요. 벽에 튕길 수 있어요."],["무지개 정원","이웃을 바꿔 3개를 맞추고 위 목표를 모으세요. ✨는 모든 색이에요."],["야시장","빈 곳으로 옮겨 같은 칸에 같은 음식 3개를 모으세요."],["꽃잎 더미","덮이지 않은 패를 골라 7칸이 차기 전에 3개씩 맞추세요."],["골목 탈출","차를 앞뒤로 밀어 빨간 차를 오른쪽 출구로 보내세요."],["여섯 정원","빈칸과 숫자를 골라 각 행, 열, 2×3 칸에 1~6을 넣으세요."],["숫자 섬","밀어서 같은 수를 합치고 목표에 도달하세요."],["숲길 지뢰","숫자는 주변 지뢰 수예요. 깃발로 표시하고 안전한 칸을 여세요."],["블록 하우스","블록과 왼쪽 위 위치를 골라 행이나 열을 채우세요."],["달빛 발사","달을 왼쪽 아래로 당겼다 놓아 등을 맞히세요."]],"ru":[["Бухта пузырей","Соедини 3 одного цвета. Сбей опору, чтобы уронить группу."],["Гончарная","Бери спереди. Собери 3 одинаковых, пока не занял 5 мест."],["Звёздный выстрел","Прицелься в звезду и отпусти. Используй отскок от стен."],["Парк призм","Меняй соседей, собери 3 цели в ряд. ✨ подходит любой цвет."],["Ночной рынок","Ставь на пустые места. Собери три одинаковых блюда в отделении."],["Лепестки","Бери открытые плитки. Собирай тройки, пока не занял 7 мест."],["Выезд","Двигай машины вдоль. Выведи красную вправо."],["Шесть садов","Выбери клетку и число. От 1 до 6 в каждой строке, столбце и блоке 2×3."],["Острова чисел","Смахивай равные числа вместе до числа сверху."],["Тропа","Числа показывают мины рядом. Ставь флажки и открывай безопасные клетки."],["Дом блоков","Выбери блок и его левый верхний угол. Заполняй ряды и столбцы."],["Лунный свет","Оттяни луну вниз влево и отпусти. Сбей все фонари."]],"id":[["Teluk Gelembung","Gabungkan 3 warna sama. Lepas penyangga agar gugus jatuh."],["Studio Tanah Liat","Ambil dari depan. Cocokkan 3 sebelum 5 slot penuh."],["Bidik Bintang","Bidik bintang lalu lepaskan. Pantulkan di tepi."],["Taman Prisma","Tukar tetangga dan jajarkan 3 sesuai sasaran. ✨ semua warna."],["Pasar Malam","Pindah ke ruang kosong. Satukan tiga makanan sama per rak."],["Tumpukan Bunga","Ambil ubin terbuka. Cocokkan 3 sebelum 7 slot penuh."],["Jalur Keluar","Geser mobil maju mundur. Bawa mobil merah ke kanan."],["Enam Taman","Pilih sel lalu angka. Isi 1–6 per baris, kolom dan kotak 2×3."],["Pulau Angka","Geser untuk menyatukan angka sama hingga target."],["Jalur Aman","Angka menunjukkan ranjau di dekatnya. Tandai dan buka sel aman."],["Rumah Balok","Pilih balok dan ketuk sudut kiri atasnya. Isi baris atau kolom."],["Lampion Bulan","Tarik bulan ke kiri bawah lalu lepas untuk mengenai lampion."]],"hi":[["बुलबुला खाड़ी","एक रंग की 3 गेंदें जोड़ें। सहारा हटाकर गुच्छे गिराएँ।"],["मिट्टी की कला","आगे से चुनें। 5 जगह भरने से पहले 3 एक जैसे बर्तन मिलाएँ।"],["तारों पर निशाना","तारे पर निशाना लगाकर छोड़ें। दीवार से भी उछालें।"],["इंद्रधनुष बाग","पड़ोसी बदलकर 3 मिलाएँ और ऊपर का लक्ष्य पाएँ। ✨ सभी रंग।"],["रात का बाज़ार","खाली जगह में ले जाएँ। एक खाने में 3 समान व्यंजन रखें।"],["फूलों की परत","खुली टाइल चुनें। 7 स्थान भरने से पहले 3 मिलाएँ।"],["गली का रास्ता","गाड़ियाँ आगे पीछे खिसकाकर लाल गाड़ी दाएँ निकालें।"],["छह बगीचे","खाली जगह और अंक चुनें। हर पंक्ति, स्तंभ और 2×3 खाने में 1–6 भरें।"],["अंक द्वीप","समान अंक मिलाने के लिए स्वाइप करें और लक्ष्य पाएँ।"],["सुरक्षित राह","अंक पास की बारूदी सुरंगें बताते हैं। झंडे लगाएँ और सुरक्षित खाने खोलें।"],["ब्लॉक घर","टुकड़ा और उसका ऊपरी बायाँ कोना चुनें। पंक्ति या स्तंभ भरें।"],["चाँद की रोशनी","चाँद को नीचे बाएँ खींचें और लालटेन गिराने के लिए छोड़ें।"]],"ar":[["خليج الفقاعات","صِل 3 من اللون نفسه. أزل الدعامة لإسقاط المجموعة."],["ورشة الفخار","اختر من الأمام. اجمع 3 متماثلة قبل امتلاء الخانات الخمس."],["قذف النجوم","صوّب نحو نجمة ثم أفلت. استخدم الارتداد عن الجدران."],["حديقة الألوان","بدّل المتجاورين وطابق 3 من الهدف. ✨ لكل الألوان."],["سوق الليل","انقل إلى الفراغ واجمع ثلاثة أطباق متماثلة في كل رف."],["بتلات","اختر القطع المكشوفة. طابق 3 قبل امتلاء 7 خانات."],["المخرج","حرّك السيارات للأمام أو الخلف وأخرج الحمراء يمينًا."],["ست حدائق","اختر الخانة والرقم. املأ كل صف وعمود ومربع 2×3 بالأرقام 1–6."],["جزر الأعداد","اسحب لدمج الأعداد المتساوية وبلوغ الهدف."],["طريق آمن","الأرقام لعدد الألغام المجاورة. ضع الأعلام وافتح الخانات الآمنة."],["بيت المكعبات","اختر القطعة ثم زاويتها العليا اليسرى. أكمل الصفوف أو الأعمدة."],["ضوء القمر","اسحب القمر لأسفل اليسار ثم أفلت لإسقاط الفوانيس."]],"ur":[["بلبلوں کی خلیج","ایک رنگ کی 3 گیندیں ملائیں۔ سہارا ہٹا کر گچھے گرائیں۔"],["مٹی کا ہنر","سامنے سے چنیں۔ 5 خانے بھرنے سے پہلے 3 ایک جیسے برتن ملائیں۔"],["ستاروں کا نشانہ","ستارے کا نشانہ لے کر چھوڑیں۔ دیوار سے بھی اچھالیں۔"],["رنگوں کا باغ","ساتھ والی دو چیزیں بدل کر 3 ملائیں۔ ✨ ہر رنگ کے لیے۔"],["رات کا بازار","خالی جگہ پر لے جائیں۔ ایک خانے میں تین یکساں کھانے رکھیں۔"],["پھولوں کی تہہ","کھلی ٹائلیں چنیں۔ 7 خانے بھرنے سے پہلے 3 ملائیں۔"],["گلی کا راستہ","گاڑیاں آگے پیچھے کھسکائیں اور سرخ گاڑی دائیں نکالیں۔"],["چھ باغ","خانہ اور عدد چنیں۔ ہر قطار، کالم اور 2×3 خانے میں 1 تا 6 رکھیں۔"],["اعداد کے جزیرے","ایک جیسے اعداد ملانے کے لیے سوائپ کریں اور ہدف پائیں۔"],["محفوظ راستہ","اعداد قریب کی بارودی سرنگیں بتاتے ہیں۔ جھنڈے لگائیں اور محفوظ خانے کھولیں۔"],["بلاکس کا گھر","ٹکڑا چن کر اوپر بائیں کونے پر دبائیں۔ قطار یا کالم بھریں۔"],["چاند کی روشنی","چاند کو نیچے بائیں کھینچ کر چھوڑیں اور لالٹینیں گرائیں۔"]]};
     const EMBER = {"zh_CN":["炭火猫屋","拖动烤串，同炉凑齐三串。传送带上的也能拿。"],"en":["Ember Cats","Drag 3 alike onto one grill. Grab skewers from the belt too."],"es":["Asador gatuno","Junta 3 iguales en la parrilla. También puedes tomar de la cinta."],"fr":["Le chat grill","Glisse 3 brochettes identiques sur un gril. Prends-en sur le tapis."],"pt_BR":["Gato na brasa","Arraste 3 iguais para uma grelha. Pegue espetos da esteira."],"de":["Katzengrill","Ziehe 3 gleiche Spieße auf einen Grill. Nutze auch das Band."],"ja":["炭火ねこ屋","同じ串を一台に3本そろえよう。ベルトからも取れるよ。"],"ko":["고양이 숯불집","같은 꼬치 3개를 한 석쇠에 놓으세요. 벨트에서도 가져오세요."],"ru":["Кот и гриль","Собери 3 одинаковых шампура на гриле. Бери и с ленты."],"id":["Kedai Kucing","Tarik 3 sate sama ke satu panggangan. Ambil juga dari ban berjalan."],"hi":["बिल्ली का ढाबा","एक ग्रिल पर 3 समान सीख रखें। बेल्ट से भी ले सकते हैं।"],"ar":["مشوى القطط","اسحب 3 أسياخ متماثلة إلى شواية واحدة. خذ من السير أيضًا."],"ur":["بلی کا ڈھابا","ایک گرل پر 3 یکساں سیخیں رکھیں۔ بیلٹ سے بھی لیں۔"]};
     const ELAB = {
-      zh_CN:['元素造物局','52 关不重复配方（含原子弹/氢弹），自由调失误率博高倍分'],
-      en:['Element Craft Lab','52 unique recipes (incl. Atomic & Hydrogen Bombs) with adjustable mishap risk'],
-      es:['Laboratorio Elemental','52 recetas únicas (incl. bombas atómica e hidrógeno) con riesgo ajustable'],
-      pt_BR:['Laboratório Elemental','52 receitas únicas (incl. bombas atômica e hidrogênio) com risco ajustável'],
-      fr:['Labo des Éléments','52 recettes uniques (dont bombes A & H) avec taux d’erreur réglable'],
-      de:['Elemente-Labor','52 einzigartige Rezepte (inkl. Atom- & H-Bombe) mit einstellbarem Risiko'],
-      ja:['元素クラフト研究所','全52種の固有レシピ（原爆・水爆含む）・失敗率を自由に設定'],
-      ko:['원소 크래프트 연구소','중복 없는 52개 레시피(원자·수소폭탄 포함) · 실수 확률 직접 설정'],
-      ru:['Лаборатория Элементов','52 уникальных рецепта (включая атомную и водородную бомбы)'],
-      id:['Lab Kreasi Elemen','52 resep unik (termasuk bom atom & hidrogen) dengan peluang salah bebas'],
-      hi:['एलिमेंट क्राफ्ट लैब','52 अनोखे लेवल (परमाणु व हाइड्रोजन बम सहित) · जोखिम खुद सेट करें'],
-      ar:['مختبر العناصر','52 وصفة فريدة (بما فيها الذرية والهيدروجينية) مع نسبة خطأ قابلة للضبط'],
-      ur:['ایلیمنٹ کرافٹ لیب','52 منفرد لیولز (ایٹم اور ہائیڈروجن بم سمیت) · غلطی کا امکان خود سیٹ کریں']
+      zh_CN:['元素造物局','52 关不重复配方（含原子弹/氢弹）！可自由配置实验失误概率博高倍分，小心过量或临界失控升起蘑菇云！','📌 置顶新作 · 52关 · 含核弹'],
+      en:['Element Craft Lab','52 unique recipes (incl. Atomic & Hydrogen Bombs)! Set your own mishap risk rate for bonus multipliers!','📌 Pinned · 52 Levels · Nukes'],
+      es:['Laboratorio Elemental','52 recetas únicas (incl. bombas atómica e hidrógeno) con riesgo ajustable','📌 Destacado · 52 Niveles'],
+      pt_BR:['Laboratório Elemental','52 receitas únicas (incl. bombas atômica e hidrogênio) com risco ajustável','📌 Fixado · 52 Níveis'],
+      fr:['Labo des Éléments','52 recettes uniques (dont bombes A & H) avec taux d’erreur réglable','📌 Épinglé · 52 Niveaux'],
+      de:['Elemente-Labor','52 einzigartige Rezepte (inkl. Atom- & H-Bombe) mit einstellbarem Risiko','📌 Angepinnt · 52 Level'],
+      ja:['元素クラフト研究所','全52種の固有レシピ（原爆・水爆含む）・失敗率を自由に設定','📌 注目新作 · 全52ステージ'],
+      ko:['원소 크래프트 연구소','중복 없는 52개 레시피(원자·수소폭탄 포함) · 실수 확률 직접 설정','📌 상단 고정 · 52레벨'],
+      ru:['Лаборатория Элементов','52 уникальных рецепта (включая атомную и водородную бомбы)','📌 Закреплено · 52 Уровня'],
+      id:['Lab Kreasi Elemen','52 resep unik (termasuk bom atom & hidrogen) dengan peluang salah bebas','📌 Disematkan · 52 Level'],
+      hi:['एलिमेंट क्राफ्ट लैब','52 अनोखे लेवल (परमाणु व हाइड्रोजन बम सहित) · जोखिम खुद सेट करें','📌 पिन किया गया · 52 लेवल'],
+      ar:['مختبر العناصر','52 وصفة فريدة (بما فيها الذرية والهيدروجينية) مع نسبة خطأ قابلة للضبط','📌 مثبّت · 52 مستوى'],
+      ur:['ایلیمنٹ کرافٹ لیب','52 منفرد لیولز (ایٹم اور ہائیڈروجن بم سمیت) · غلطی کا امکان خود سیٹ کریں','📌 پن کردہ · 52 لیولز']
     };
     const SCREW = {"en":"Screw Workshop","zh_CN":"螺丝工坊","es":"Taller de tornillos","pt_BR":"Oficina de parafusos","fr":"Atelier des vis","de":"Schraubenwerkstatt","ja":"ねじ工房","ko":"나사 공방","ru":"Мастерская винтов","id":"Bengkel Sekrup","hi":"पेच कार्यशाला","ar":"ورشة البراغي","ur":"پیچ ورکشاپ"};
     for(const code of Object.keys(T)){
       T[code][4][0]=SCREW[code];
-      T[code].push(...MORE[code],EMBER[code],ELAB[code]);
+      T[code].push(...MORE[code],EMBER[code],[ELAB[code][0],ELAB[code][1]]);
     }
     const COVER_FILE = { 'element-lab':'element-lab.jpg', 'ember-skewers':'ember-skewers.jpg', 'screw-jam': 'screw-jam.png', 'home-restoration': 'home-restoration.jpg', 'dream-kitchen': 'dream-kitchen.jpg', 'vintage-workshop': 'vintage-workshop.jpg', 'fruit-slice': 'fruit-slice.jpg', ...{"bubble-bay":"bubble-bay.jpg","clay-studio":"clay-studio.jpg","star-sling":"star-sling.jpg","prism-park":"prism-park.jpg","market-trios":"market-trios.jpg","petal-stack":"petal-stack.jpg","exit-lane":"exit-lane.jpg","six-gardens":"six-gardens.jpg","fuse-isles":"fuse-isles.jpg","safe-trail":"safe-trail.jpg","line-lodge":"line-lodge.jpg","moon-cast":"moon-cast.jpg"} };
     const sel = document.getElementById('lang');
@@ -185,10 +216,10 @@ background:linear-gradient(110deg,#392970,#6246b9);color:#faf7ff;padding:13px 20
     }
     function savedLanguage(){try{return norm(localStorage.getItem('portal_lang'))}catch{return null}}
     let cur = norm(new URLSearchParams(location.search).get('lang')) || savedLanguage() || norm(navigator.language) || 'en';
-    const groups = {"food":["ember-skewers","market-trios","dream-kitchen"],"match":["prism-park","petal-stack","clay-studio"],"aim":["bubble-bay","moon-cast","star-sling"],"space":["screw-jam","exit-lane","line-lodge"],"logic":["element-lab","six-gardens","safe-trail","fuse-isles"],"relax":["home-restoration","vintage-workshop","fruit-slice"]};
-    const groupLabels = {"zh_CN":["全部","美食整理","三消配对","瞄准弹射","空间解谜","逻辑推理","休闲解压"],"en":["All","Food sorting","Matching","Aim & shoot","Spatial puzzles","Logic","Relax"],"es":["Todos","Comida","Combinar","Puntería","Espacio","Lógica","Relajación"],"pt_BR":["Todos","Comida","Combinar","Pontaria","Espaço","Lógica","Relaxar"],"fr":["Tous","Cuisine","Associations","Tir","Espace","Logique","Détente"],"de":["Alle","Küche","Kombinieren","Zielen","Raumrätsel","Logik","Entspannung"],"ja":["すべて","料理と整理","マッチパズル","狙い撃ち","空間パズル","論理パズル","リラックス"],"ko":["전체","음식 정리","매칭","조준 사격","공간 퍼즐","논리","힐링"],"ru":["Все","Кухня","Совпадения","Стрельба","Пространство","Логика","Отдых"],"id":["Semua","Makanan","Mencocokkan","Bidik","Puzzle ruang","Logika","Santai"],"hi":["सभी","खाना सजाएँ","मिलान","निशाना","स्थानिक पहेलियाँ","तर्क","सुकून"],"ar":["الكل","ترتيب الطعام","المطابقة","التصويب","ألغاز مكانية","المنطق","الاسترخاء"],"ur":["سبھی","کھانے کی ترتیب","ملاپ","نشانہ","مکانی پہیلیاں","منطق","آرام"]};
+    const groups = {"logic":["element-lab","six-gardens","safe-trail","fuse-isles"],"food":["ember-skewers","market-trios","dream-kitchen"],"match":["prism-park","petal-stack","clay-studio"],"aim":["bubble-bay","moon-cast","star-sling"],"space":["screw-jam","exit-lane","line-lodge"],"relax":["home-restoration","vintage-workshop","fruit-slice"]};
+    const groupLabels = {"zh_CN":["全部","逻辑推理","美食整理","三消配对","瞄准弹射","空间解谜","休闲解压"],"en":["All","Logic","Food sorting","Matching","Aim & shoot","Spatial puzzles","Relax"],"es":["Todos","Lógica","Comida","Combinar","Puntería","Espacio","Relajación"],"pt_BR":["Todos","Lógica","Comida","Combinar","Pontaria","Espaço","Relaxar"],"fr":["Tous","Logique","Cuisine","Associations","Tir","Espace","Détente"],"de":["Alle","Logik","Küche","Kombinieren","Zielen","Raumrätsel","Entspannung"],"ja":["すべて","論理パズル","料理と整理","マッチパズル","狙い撃ち","空間パズル","リラックス"],"ko":["전체","논리","음식 정리","매칭","조준 사격","공간 퍼즐","힐링"],"ru":["Все","Логика","Кухня","Совпадения","Стрельба","Пространство","Отдых"],"id":["Semua","Logika","Makanan","Mencocokkan","Bidik","Puzzle ruang","Santai"],"hi":["सभी","तर्क","खाना सजाएँ","मिलान","निशाना","स्थानिक पहेलियाँ","सुकून"],"ar":["الكل","المنطق","ترتيب الطعام","المطابقة","التصويب","ألغاز مكانية","الاسترخاء"],"ur":["سبھی","منطق","کھانے کی ترتیب","ملاپ","نشانہ","مکانی پہیلیاں","آرام"]};
     // The build embeds the localized catalog and category lists before this script.
-const picks=['element-lab','screw-jam','ember-skewers','dream-kitchen'];
+const picks=['screw-jam','ember-skewers','dream-kitchen'];
 const featuredNames={en:'Picks',zh_CN:'推荐',es:'Destacados',pt_BR:'Destaques',fr:'Sélection',de:'Tipps',ja:'おすすめ',ko:'추천',ru:'Выбор',id:'Pilihan',hi:'पसंदीदा',ar:'مختارات',ur:'انتخاب'};
 const icons = {
   featured:'<path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.4l7-.9Z"/>',
@@ -223,7 +254,11 @@ function showCategory() {
     button.setAttribute('aria-pressed', String(button.dataset.filter===current));
   }
   for(const section of grid.children) {
-    section.hidden=current!=='all' && current!==section.dataset.category;
+    if (section.dataset.category==='pinned') {
+      section.hidden = current!=='featured' && current!=='all';
+    } else {
+      section.hidden=current!=='all' && current!==section.dataset.category;
+    }
   }
 }
 
@@ -238,6 +273,26 @@ function render() {
   document.getElementById('t-foot').textContent=d[3];
   filters.replaceChildren();
   grid.replaceChildren();
+
+  // Pinned #1 top spotlight banner for Element Craft Lab
+  if (typeof ELAB !== 'undefined') {
+    const pinSec=document.createElement('section');
+    pinSec.dataset.category='pinned';
+    const [pTitle,pDesc,pBadge]=ELAB[cur]||ELAB.en;
+    const pinCard=document.createElement('a');
+    pinCard.className='pinned-card';
+    pinCard.id='pinned-element-lab';
+    pinCard.href='./element-lab/?lang='+cur;
+    pinCard.innerHTML='<img class="pinned-cover" alt=""><div class="pinned-body"><span class="pin-tag"></span><h3></h3><p></p><div class="pin-chips"><span class="pin-chip"><i class="pin-dot" style="background:#d99b06"></i>Au</span><span class="pin-chip"><i class="pin-dot" style="background:#0284c7"></i>H₂O</span><span class="pin-chip"><i class="pin-dot" style="background:#16a34a"></i>NaCl</span><span class="pin-chip"><i class="pin-dot" style="background:#dc2626"></i>☢️ U+H+Li</span></div><span class="pin-cta"></span></div>';
+    pinCard.querySelector('img').src='./covers/element-lab.jpg';
+    pinCard.querySelector('.pin-tag').textContent=pBadge||'📌 #1';
+    pinCard.querySelector('h3').textContent=pTitle;
+    pinCard.querySelector('p').textContent=pDesc;
+    pinCard.querySelector('.pin-cta').textContent=d[2];
+    pinCard.addEventListener('click',syncUrl);
+    pinSec.append(pinCard);
+    grid.append(pinSec);
+  }
   for (const [index,key] of keys.entries()) {
     const button=document.createElement('button');
     button.dataset.filter=key;
