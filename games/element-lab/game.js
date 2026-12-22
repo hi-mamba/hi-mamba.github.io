@@ -1122,6 +1122,12 @@
     }
   }
 
+  function flaskScreenOrigin() {
+    const el = $("lab-canvas");
+    const r = el ? el.getBoundingClientRect() : { left: 0, top: 0 };
+    return { x: r.left + flask.x, y: r.top + flask.y };
+  }
+
   function triggerDisaster(info) {
     state.phase = "disaster";
     state.disasterTimer = 0;
@@ -1132,9 +1138,11 @@
     state.hazardsSeen[info.key] = true;
     store.set("elab_hazards", state.hazardsSeen);
     $("codex-count").textContent = `${Object.keys(state.unlocked).length}/${RECIPES.length}`;
+    const origin = flaskScreenOrigin();
 
     if (info.mushroom) {
-      // Dramatic Mushroom Cloud nuclear blast!
+      // Dramatic Full-Screen Mushroom Cloud nuclear blast!
+      window.GlobalLabVFX?.trigger("nuke", origin.x, origin.y, { isH: info.key === "h_bomb_nova" });
       shake = 34;
       flashColor = "#fffbeb";
       flashAlpha = 0.92;
@@ -1167,6 +1175,7 @@
       }
       addPopText(info.key === "h_bomb_nova" ? "☀️ THERMONUCLEAR!" : "🍄 BOOM!!", flask.x, flask.y - 40, "#dc2626", 34);
     } else if (info.type === "boom") {
+      window.GlobalLabVFX?.trigger("boom", origin.x, origin.y);
       shake = 24;
       flashColor = "#ef4444";
       flashAlpha = 0.55;
@@ -1202,6 +1211,7 @@
       }
     } else {
       const isNuclear = info.key === "nuclear_crit";
+      window.GlobalLabVFX?.trigger("toxic", origin.x, origin.y, { isNuclear });
       shake = 12;
       flashColor = isNuclear ? "#38bdf8" : "#22c55e";
       flashAlpha = 0.44;
@@ -1246,6 +1256,8 @@
 
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, "triangle", 0.13, 0, i * 0.07));
     vibrate([20, 35, 25]);
+    const origin = flaskScreenOrigin();
+    window.GlobalLabVFX?.trigger("celebrate", origin.x, origin.y);
     for (let i = 0; i < 45; i++) {
       const a = rand(0, Math.PI * 2);
       const sp = rand(100, 340);
@@ -1567,6 +1579,8 @@
     playTone(880, 0.14, "triangle", 0.14, 0, 0.08);
     playTone(1174, 0.2, "triangle", 0.14, 0, 0.16);
     vibrate([15, 25, 20]);
+    const origin = flaskScreenOrigin();
+    window.GlobalLabVFX?.trigger("ice", origin.x, origin.y);
     completeSynthesis(state.pendingRecipe);
   }
 
@@ -1731,7 +1745,7 @@
     if (state.phase === "disaster") {
       state.disasterTimer += dt;
       if (mushroomCloud) mushroomCloud.t += dt;
-      const delay = mushroomCloud ? 1.35 : 0.95;
+      const delay = mushroomCloud ? 1.85 : 1.15;
       if (state.disasterTimer >= delay && $("result-modal").classList.contains("hidden")) {
         showFailModal(state.disasterInfo);
       }
