@@ -33,6 +33,7 @@
   const particles = [];
   const shards = [];
   const cracks = [];
+  const bolts = [];
   let flash = { alpha: 0, color: "#ffffff", decay: 1.8 };
   let vignette = { alpha: 0, color: "#22c55e", decay: 0.7 };
 
@@ -312,6 +313,52 @@
           shape: "diamond",
         });
       }
+    } else if (kind === "electric") {
+      flash = { alpha: 0.48, color: "#e0e7ff", decay: 2.6 };
+      vignette = { alpha: 0.45, color: "#6366f1", decay: 1.1 };
+      triggerPageShake("fx-shake-toxic", 340);
+      // Generate 7 branching full-screen lightning bolts radiating from flask across the viewport!
+      for (let b = 0; b < 7; b++) {
+        const angle = (b / 7) * Math.PI * 2 + rand(-0.25, 0.25);
+        const pts = [{ x: ox, y: oy }];
+        let cx = ox;
+        let cy = oy;
+        const segs = 7;
+        const step = maxDim * 0.13;
+        for (let s = 0; s < segs; s++) {
+          const jitter = rand(-0.48, 0.48);
+          cx += Math.cos(angle + jitter) * step;
+          cy += Math.sin(angle + jitter) * step;
+          pts.push({ x: cx, y: cy });
+        }
+        bolts.push({ pts, life: 0.42 + rand(0, 0.18), max: 0.6, color: b % 2 === 0 ? "#38bdf8" : "#c084fc" });
+      }
+      for (let i = 0; i < 48; i++) {
+        const a = rand(0, Math.PI * 2);
+        const sp = rand(160, maxDim * 0.8);
+        particles.push({
+          x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: rand(2.5, 6), color: i % 2 === 0 ? "#7dd3fc" : "#e879f9",
+          life: rand(0.45, 0.85), max: 0.85, gravity: 80, shape: "spark",
+        });
+      }
+    } else if (kind === "fire") {
+      flash = { alpha: 0.36, color: "#ffedd5", decay: 2.0 };
+      vignette = { alpha: 0.55, color: "#ea580c", decay: 0.85 };
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          x: rand(0, vw),
+          y: vh + rand(5, 80),
+          vx: rand(-60, 60),
+          vy: -rand(240, 620),
+          r: rand(4, 14),
+          color: i % 3 === 0 ? "#fef08a" : i % 3 === 1 ? "#f97316" : "#ef4444",
+          life: rand(0.7, 1.3),
+          max: 1.3,
+          gravity: -120,
+          shape: "spark",
+        });
+      }
     } else if (kind === "celebrate") {
       flash = { alpha: 0.42, color: "#fef9c3", decay: 2.0 };
       activeOverlays.push({
@@ -449,6 +496,32 @@
       ctx.restore();
     }
 
+    // 4b. Full-screen branching high-voltage lightning bolts
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i];
+      b.life -= dt;
+      if (b.life <= 0) {
+        bolts.splice(i, 1);
+        continue;
+      }
+      const a = Math.max(0, b.life / b.max);
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = 6;
+      ctx.shadowColor = b.color;
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(b.pts[0].x, b.pts[0].y);
+      for (let k = 1; k < b.pts.length; k++) ctx.lineTo(b.pts[k].x, b.pts[k].y);
+      ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // 5. Flying glass shards
     for (let i = shards.length - 1; i >= 0; i--) {
       const sh = shards[i];
@@ -540,6 +613,7 @@
       particles.length > 0 ||
       shards.length > 0 ||
       cracks.length > 0 ||
+      bolts.length > 0 ||
       flash.alpha > 0.005 ||
       vignette.alpha > 0.005;
 

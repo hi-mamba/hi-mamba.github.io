@@ -531,6 +531,16 @@
     streak: 0,
     unlocked: store.get("elab_unlocked", {}),
     hazardsSeen: store.get("elab_hazards", {}),
+    eggsFound: store.get("elab_eggs", {}),
+    totalBlasts: store.get("elab_blasts", 0),
+    fastestRescueMs: store.get("elab_fast_rescue", 9999),
+    rogueBest: store.get("elab_rogue_best", 0),
+    activeSkin: store.get("elab_skin", "classic"),
+    apparatus: null, // null | "heat" | "cool" | "arc"
+    labScar: null,   // null | "scorch" | "toxic"
+    rescueStartMs: 0,
+    rogue: { shields: 3, maxShields: 3, round: 1, buffs: [] },
+    daily: { step: 0, dateStr: "", levels: [] },
     errorRate: Math.min(60, Math.max(0, store.get("elab_risk", 15))),
     tutorialDone: false,
 
@@ -546,6 +556,118 @@
     have: {},
     history: [],
   };
+
+  function isMissionMode() {
+    return state.mode === "order" || state.mode === "rogue" || state.mode === "daily";
+  }
+
+  function hasBuff(id) {
+    return state.mode === "rogue" && state.rogue.buffs.includes(id);
+  }
+
+  function updateApparatusUI() {
+    ["heat", "cool", "arc"].forEach((k) => {
+      const btn = $("app-" + k);
+      if (!btn) return;
+      btn.classList.remove("active-heat", "active-cool", "active-arc");
+      if (state.apparatus === k) btn.classList.add("active-" + k);
+    });
+  }
+
+  function updateLabScarUI() {
+    const wrap = $("stage-wrap");
+    const cleanBtn = $("btn-clean-lab");
+    if (!wrap || !cleanBtn) return;
+    wrap.classList.remove("scar-scorch", "scar-toxic");
+    if (state.labScar === "scorch") wrap.classList.add("scar-scorch");
+    else if (state.labScar === "toxic") wrap.classList.add("scar-toxic");
+    cleanBtn.classList.toggle("hidden", !state.labScar);
+  }
+
+  function updateRogueHud() {
+    const hud = $("rogue-hud");
+    if (!hud) return;
+    const isZh = state.lang === "zh_CN";
+    if (state.mode === "rogue") {
+      const shields = "🛡️".repeat(Math.max(0, state.rogue.shields)) || "💔";
+      const buffIcons = state.rogue.buffs
+        .map((id) => window.LabExpansion?.ROGUE_BUFFS.find((b) => b.id === id)?.icon || "")
+        .join("");
+      hud.textContent = isZh
+        ? `${shields} · 赌局第 ${state.rogue.round} 轮 · 最佳 ${state.rogueBest} ${buffIcons ? "· " + buffIcons : ""}`
+        : `${shields} · Gamble R${state.rogue.round} · Best ${state.rogueBest} ${buffIcons ? "· " + buffIcons : ""}`;
+      hud.classList.remove("hidden");
+    } else if (state.mode === "daily") {
+      hud.textContent = isZh
+        ? `📅 每日高危挑战 (${state.daily.step + 1}/5) · 失误率 ≥ 35%`
+        : `📅 Daily High-Risk (${state.daily.step + 1}/5) · Risk ≥ 35%`;
+      hud.classList.remove("hidden");
+    } else {
+      hud.classList.add("hidden");
+    }
+  }
+
+  function playApparatusSound(kind) {
+    if (kind === "heat") {
+      playTone(130, 0.22, "sawtooth", 0.08, 220);
+    } else if (kind === "cool") {
+      // Liquid nitrogen hiss
+      const ac = getAC();
+      if (!ac) return;
+      const buf = ac.createBuffer(1, ac.sampleRate * 0.28, ac.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) * 0.28;
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      const flt = ac.createBiquadFilter();
+      flt.type = "highpass";
+      flt.frequency.value = 1800;
+      src.connect(flt).connect(ac.destination);
+      src.start();
+    } else if (kind === "arc") {
+      [1200, 1850, 920, 2100].forEach((f, idx) => playTone(f, 0.05, "sawtooth", 0.09, f * 0.7, idx * 0.04));
+    }
+  }
+
+  function openCertificateModal() {
+    if (!window.LabExpansion) return;
+    const url = window.LabExpansion.generateCertificateDataUrl(state, state.lang);
+    $("cert-img").src = url;
+    $("btn-download-cert").href = url;
+    $("t-cert-title").textContent = window.LabExpansion.computeFunnyTitle(state, state.lang);
+    $("cert-modal").classList.remove("hidden");
+  }
+
+  function openBuffDraftModal(onDone) {
+    if (!window.LabExpansion) { onDone(); return; }
+    const picks = window.LabExpansion.pickThreeBuffs(state.rogue.buffs);
+    const grid = $("buff-grid");
+    grid.replaceChildren();
+    const isZh = state.lang === "zh_CN";
+    $("t-buff-title").textContent = isZh
+      ? `🎉 赌局连胜第 ${state.rogue.round - 1} 轮！挑选一件奇葩实验器材`
+      : `🎉 Round ${state.rogue.round - 1} Cleared! Draft 1 Lab Buff`;
+    for (const b of picks) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "buff-card";
+      const [name, desc] = isZh ? b.zh : b.en;
+      btn.innerHTML = `<div class="buff-ico">${b.icon}</div><b>${name}</b><span>${desc}</span>`;
+      btn.onclick = () => {
+        if (b.id === "extra_shield") {
+          state.rogue.shields = Math.min(4, state.rogue.shields + 1);
+        } else if (!state.rogue.buffs.includes(b.id)) {
+          state.rogue.buffs.push(b.id);
+        }
+        playTone(784, 0.14, "triangle", 0.13, 1046);
+        $("buff-modal").classList.add("hidden");
+        updateRogueHud();
+        onDone();
+      };
+      grid.append(btn);
+    }
+    $("buff-modal").classList.remove("hidden");
+  }
 
   function riskMultiplier(rate = state.errorRate) {
     return +(1 + (rate / 15) * 0.4 + (rate >= 45 ? 0.5 : 0)).toFixed(1);
@@ -685,7 +807,7 @@
       detailEn = `Mix (${formatFormulaObj(have)}) violated safe stoichiometry! `;
     }
 
-    const activeRec = forcedRecipe || (state.mode === "order" ? currentRecipe() : null);
+    const activeRec = forcedRecipe || (isMissionMode() ? currentRecipe() : null);
     let key = "pressure_melt";
     if ((activeRec && activeRec.id === "hydrogen-bomb") || (u >= 1 && h >= 2 && li >= 1)) {
       key = "h_bomb_nova";
@@ -771,7 +893,7 @@
   }
 
   function replenishOrbs() {
-    if (state.mode !== "order") {
+    if (!isMissionMode()) {
       orbs = [];
       return;
     }
@@ -800,9 +922,11 @@
     const btn = $("btn-risk");
     if (!btn) return;
     const mult = riskMultiplier();
-    const rec = state.mode === "order" ? currentRecipe() : null;
+    const rec = isMissionMode() ? currentRecipe() : null;
     const extra = rec && rec.nuclear ? (rec.id === "hydrogen-bomb" ? 25 : 20) : 0;
-    const eff = Math.min(85, state.errorRate + extra);
+    const baseRisk = state.mode === "daily" ? Math.max(35, state.errorRate) : state.errorRate;
+    const coolMod = state.apparatus === "cool" ? -12 : 0;
+    const eff = Math.max(0, Math.min(85, baseRisk + extra + coolMod));
     btn.textContent = state.lang === "zh_CN"
       ? `🎲 失误率 ${eff}% (×${mult})`
       : `🎲 Risk ${eff}% (×${mult})`;
@@ -818,6 +942,12 @@
     $("t-sub").textContent = t.sub;
     $("mode-order").textContent = t.orderTab;
     $("mode-free").textContent = t.freeTab;
+    if ($("mode-rogue")) $("mode-rogue").textContent = state.lang === "zh_CN" ? "☢️ 赌局" : "☢️ Gamble";
+    if ($("mode-daily")) $("mode-daily").textContent = state.lang === "zh_CN" ? "📅 每日" : "📅 Daily";
+    if ($("app-heat")) $("app-heat").textContent = state.lang === "zh_CN" ? "🔥 加热" : "🔥 Heat";
+    if ($("app-cool")) $("app-cool").textContent = state.lang === "zh_CN" ? "❄️ 急冷" : "❄️ Cryo";
+    if ($("app-arc")) $("app-arc").textContent = state.lang === "zh_CN" ? "⚡ 电弧" : "⚡ Arc";
+    if ($("btn-clean-lab")) $("btn-clean-lab").textContent = state.lang === "zh_CN" ? "✨ 翻新实验室" : "✨ Clean Lab";
     $("btn-drain").textContent = t.drain;
     $("btn-synth-now").textContent = t.synthNow;
     $("btn-rescue").textContent = t.rescueNow;
@@ -971,8 +1101,21 @@
     $("btn-rescue").classList.add("hidden");
     $("result-modal").classList.add("hidden");
     layoutGeometry();
+    // Auto-Pipette Buff: pre-fill 1 required element at start of Rogue round!
+    if (hasBuff("auto_pipette")) {
+      const rec = currentRecipe();
+      const firstSym = Object.keys(rec.formula)[0];
+      if (firstSym) {
+        state.have[firstSym] = 1;
+        state.history.push(firstSym);
+        addPopText(`🧪 +1 ${firstSym}`, flask.x, flask.mouthY - 22, "#0ea5e9", 18);
+      }
+    }
     replenishOrbs();
     updateRiskButton();
+    updateApparatusUI();
+    updateLabScarUI();
+    updateRogueHud();
     updateBlueprintUI();
   }
 
@@ -1013,18 +1156,21 @@
     state.pendingRecipe = recipe;
     const baseRisk = state.errorRate / 100;
     const extraNukeRisk = recipe.nuclear ? (recipe.id === "hydrogen-bomb" ? 0.25 : 0.20) : 0;
-    const spikeProb = Math.min(0.85, baseRisk + extraNukeRisk);
+    const coolReduction = state.apparatus === "cool" ? -0.12 : 0;
+    const gambleExtra = hasBuff("critical_gamble") ? 0.15 : 0;
+    const spikeProb = Math.min(0.88, Math.max(0, baseRisk + extraNukeRisk + coolReduction + gambleExtra));
 
-    // Roll for dramatic Critical Spike (player gets 0.95s to hit Emergency Cool and clutch-save!)
+    // Roll for dramatic Critical Spike (player gets 0.95s, or +0.55s with Cryo Valve Buff!)
     if (spikeProb > 0 && (state.levelIdx > 0 || state.mode === "free" || recipe.nuclear) && Math.random() < spikeProb) {
       state.phase = "rescue";
-      state.rescueTimer = 0.95;
+      state.rescueTimer = hasBuff("cryo_valve") ? 1.5 : 0.95;
+      state.rescueStartMs = performance.now();
       $("btn-synth-now").classList.add("hidden");
       $("btn-rescue").classList.remove("hidden");
-      shake = 10;
-      playTone(960, 0.12, "sawtooth", 0.12, 720);
-      playTone(960, 0.12, "sawtooth", 0.12, 720, 0.18);
-      vibrate([25, 30, 25]);
+      shake = 12;
+      // Urgent air-raid alarm siren!
+      [0, 0.18, 0.36, 0.54].forEach((d) => playTone(980, 0.12, "sawtooth", 0.13, 660, d));
+      vibrate([25, 30, 25, 30, 40]);
       return;
     }
 
@@ -1050,9 +1196,10 @@
     let mishapEn = "";
 
     // Configurable hand-slip mishap roll during pouring (skipped on Lv.1 tutorial and Free Lab)
-    if (state.mode === "order" && state.levelIdx > 0 && state.errorRate > 0) {
+    if (isMissionMode() && (state.levelIdx > 0 || state.mode !== "order") && state.errorRate > 0) {
       const rec = currentRecipe();
-      const perDropProb = (state.errorRate / 100) * 0.24 + (rec.nuclear ? 0.05 : 0);
+      const gloveFactor = hasBuff("steady_glove") ? 0.5 : 1;
+      const perDropProb = ((state.errorRate / 100) * 0.24 + (rec.nuclear ? 0.05 : 0)) * gloveFactor;
       if (Math.random() < perDropProb) {
         if (Math.random() < 0.6) {
           actualMult = mult + 1;
@@ -1132,7 +1279,20 @@
     state.phase = "disaster";
     state.disasterTimer = 0;
     state.disasterInfo = info;
-    state.streak = 0;
+    if (!hasBuff("blast_insurance")) {
+      state.streak = 0;
+    } else {
+      state.score += 350;
+      store.set("elab_score", state.score);
+    }
+    state.totalBlasts = (state.totalBlasts || 0) + 1;
+    store.set("elab_blasts", state.totalBlasts);
+    state.labScar = info.mushroom || info.type === "boom" ? "scorch" : "toxic";
+    updateLabScarUI();
+    if (state.mode === "rogue") {
+      state.rogue.shields = Math.max(0, state.rogue.shields - 1);
+      updateRogueHud();
+    }
     $("btn-synth-now").classList.add("hidden");
     $("btn-rescue").classList.add("hidden");
     state.hazardsSeen[info.key] = true;
@@ -1243,8 +1403,13 @@
     store.set("elab_unlocked", state.unlocked);
 
     state.streak++;
+    state.labScar = null;
+    updateLabScarUI();
     const streakMult = 1 + Math.min(4, (state.streak - 1) * 0.25);
-    const gain = Math.round(200 * streakMult * riskMultiplier());
+    const basePts = 200 + (hasBuff("nobel_aura") ? 180 : 0);
+    const appBonus = state.apparatus ? (hasBuff("overclock_rig") ? 220 : state.apparatus === "arc" ? 180 : 120) : 0;
+    const critMult = hasBuff("critical_gamble") && recipe.nuclear ? 2.2 : 1;
+    const gain = Math.round((basePts + appBonus) * streakMult * riskMultiplier() * critMult);
     state.score += gain;
     store.set("elab_score", state.score);
 
@@ -1252,6 +1417,9 @@
       const nextLv = state.levelIdx + 1;
       if (nextLv >= RECIPES.length) state.endlessRound++;
       store.set("elab_lv", Math.min(nextLv, RECIPES.length - 1));
+    } else if (state.mode === "rogue") {
+      state.rogueBest = Math.max(state.rogueBest || 0, state.rogue.round);
+      store.set("elab_rogue_best", state.rogueBest);
     }
 
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, "triangle", 0.13, 0, i * 0.07));
@@ -1322,6 +1490,38 @@
       retryBtn.classList.add("hidden");
       nextBtn.textContent = t.keepFree;
       nextBtn.onclick = () => startRound();
+    } else if (state.mode === "rogue") {
+      retryBtn.classList.remove("hidden");
+      retryBtn.textContent = state.lang === "zh_CN" ? "🏆 查看证书" : "🏆 Certificate";
+      retryBtn.onclick = () => openCertificateModal();
+      nextBtn.textContent = state.lang === "zh_CN" ? "☢️ 继续赌局下一轮 →" : "☢️ Next Gamble Round →";
+      nextBtn.onclick = () => {
+        state.rogue.round++;
+        const nextIdx = Math.min(RECIPES.length - 1, Math.floor(Math.random() * (RECIPES.length - 3)) + 3);
+        state.levelIdx = state.rogue.round % 4 === 0 ? (Math.random() < 0.5 ? RECIPES.length - 2 : RECIPES.length - 1) : nextIdx;
+        $("result-modal").classList.add("hidden");
+        if ((state.rogue.round - 1) % 2 === 0) {
+          openBuffDraftModal(() => startRound());
+        } else {
+          startRound();
+        }
+      };
+    } else if (state.mode === "daily") {
+      const doneAll = state.daily.step >= state.daily.levels.length - 1;
+      retryBtn.classList.add("hidden");
+      nextBtn.textContent = doneAll
+        ? (state.lang === "zh_CN" ? "🏆 领取今日实验证书！" : "🏆 Claim Daily Certificate!")
+        : (state.lang === "zh_CN" ? `📅 下一题 (${state.daily.step + 2}/5) →` : `📅 Next (${state.daily.step + 2}/5) →`);
+      nextBtn.onclick = () => {
+        if (doneAll) {
+          $("result-modal").classList.add("hidden");
+          openCertificateModal();
+        } else {
+          state.daily.step++;
+          state.levelIdx = state.daily.levels[state.daily.step];
+          startRound();
+        }
+      };
     } else {
       retryBtn.classList.remove("hidden");
       retryBtn.textContent = t.retry;
@@ -1354,15 +1554,27 @@
     $("res-stars").textContent = "";
 
     const rec = currentRecipe();
-    const near = state.mode === "order"
+    const near = isMissionMode()
       ? `\n\n💡 ${t.nearMiss.replace("{name}", rec.name[state.lang])}`
       : "";
     $("res-trivia").textContent = info.reason + near;
 
     $("btn-res-retry").classList.add("hidden");
     const nextBtn = $("btn-res-next");
-    nextBtn.textContent = state.mode === "free" ? t.keepFree : t.retry;
-    nextBtn.onclick = () => startRound();
+    if (state.mode === "rogue" && state.rogue.shields <= 0) {
+      $("btn-res-retry").classList.remove("hidden");
+      $("btn-res-retry").textContent = state.lang === "zh_CN" ? "🏆 生成事故证书" : "🏆 View Certificate";
+      $("btn-res-retry").onclick = () => openCertificateModal();
+      nextBtn.textContent = state.lang === "zh_CN" ? "☢️ 重开疯狂赌局" : "☢️ New Gamble Run";
+      nextBtn.onclick = () => {
+        state.rogue = { shields: 3, maxShields: 3, round: 1, buffs: [] };
+        state.levelIdx = Math.floor(Math.random() * 20) + 2;
+        startRound();
+      };
+    } else {
+      nextBtn.textContent = state.mode === "free" ? t.keepFree : t.retry;
+      nextBtn.onclick = () => startRound();
+    }
     $("result-modal").classList.remove("hidden");
   }
 
@@ -1416,8 +1628,10 @@
           showWinModal(r, "", 0, true);
         } else {
           state.mode = "order";
-          $("mode-order").classList.add("active");
-          $("mode-free").classList.remove("active");
+          ["order", "free", "rogue", "daily"].forEach((m) => {
+            const b = $(`mode-${m}`);
+            if (b) b.classList.toggle("active", m === "order");
+          });
           state.levelIdx = idx;
           store.set("elab_lv", state.levelIdx);
           $("codex-modal").classList.add("hidden");
@@ -1426,6 +1640,54 @@
       };
       grid.append(card);
     });
+
+    // Hidden Easter Eggs grid (15 secret recipes!)
+    const eggsGrid = $("eggs-grid");
+    if (eggsGrid && window.LabExpansion) {
+      const foundCnt = Object.keys(state.eggsFound || {}).length;
+      const isZh = state.lang === "zh_CN";
+      $("t-eggs-head").textContent = isZh
+        ? `🎁 自由台隐藏脑洞彩蛋 (${foundCnt}/${window.LabExpansion.HIDDEN_RECIPES.length})`
+        : `🎁 Free Lab Hidden Easter Eggs (${foundCnt}/${window.LabExpansion.HIDDEN_RECIPES.length})`;
+      eggsGrid.replaceChildren();
+      for (const egg of window.LabExpansion.HIDDEN_RECIPES) {
+        const found = !!state.eggsFound[egg.id];
+        const card = document.createElement("div");
+        card.className = `egg-chip ${found ? "found" : ""}`.trim();
+        const [name, desc] = isZh ? egg.zh : egg.en;
+        const appHint = egg.apparatus === "heat" ? "🔥" : egg.apparatus === "cool" ? "❄️" : egg.apparatus === "arc" ? "⚡" : "";
+        card.innerHTML = found
+          ? `<b>${egg.icon} ${name}</b><span style="color:var(--ink-muted)">${formatFormulaObj(egg.formula)} ${appHint}</span>`
+          : `<b>❔ ??? ${appHint}</b><span style="color:var(--ink-muted)">${isZh ? "自由台探索解锁" : "Discover in Free Lab"}</span>`;
+        if (found) card.title = desc;
+        eggsGrid.append(card);
+      }
+    }
+
+    // Unlockable Flask Container Skins (5 skins!)
+    const skinsGrid = $("skins-grid");
+    if (skinsGrid && window.LabExpansion) {
+      const isZh = state.lang === "zh_CN";
+      skinsGrid.replaceChildren();
+      for (const sk of window.LabExpansion.FLASK_SKINS) {
+        const unlocked = sk.check(state);
+        const selected = state.activeSkin === sk.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `skin-chip ${unlocked ? "" : "locked"} ${selected ? "selected" : ""}`.trim();
+        const [name, cond] = isZh ? sk.zh : sk.en;
+        btn.innerHTML = `<b>${sk.icon} ${name}${selected ? " ✓" : ""}</b><span style="color:var(--ink-muted)">${unlocked ? (isZh ? "点击装备" : "Tap to equip") : cond}</span>`;
+        if (unlocked) {
+          btn.onclick = () => {
+            state.activeSkin = sk.id;
+            store.set("elab_skin", sk.id);
+            playTone(740, 0.1, "triangle", 0.11, 980);
+            openCodex(state.codexChapter);
+          };
+        }
+        skinsGrid.append(btn);
+      }
+    }
 
     const hGrid = $("hazard-grid");
     hGrid.replaceChildren();
@@ -1460,7 +1722,7 @@
       completeSynthesis(currentRecipe());
       return;
     }
-    if (state.phase !== "play" || state.mode !== "order") return;
+    if (state.phase !== "play" || !isMissionMode()) return;
 
     let hit = null;
     let bestD = Infinity;
@@ -1543,22 +1805,78 @@
     drag = null;
   });
 
+  function setModeUI(mode) {
+    state.mode = mode;
+    ["order", "free", "rogue", "daily"].forEach((m) => {
+      $("mode-" + m)?.classList.toggle("active", m === mode);
+    });
+  }
+
   // ---------- Controls Binding ----------
   $("mode-order").onclick = () => {
     if (state.mode === "order") return;
-    state.mode = "order";
-    $("mode-order").classList.add("active");
-    $("mode-free").classList.remove("active");
+    setModeUI("order");
     startRound();
   };
 
   $("mode-free").onclick = () => {
     if (state.mode === "free") return;
-    state.mode = "free";
-    $("mode-free").classList.add("active");
-    $("mode-order").classList.remove("active");
+    setModeUI("free");
     startRound();
   };
+
+  $("mode-rogue").onclick = () => {
+    setModeUI("rogue");
+    state.rogue = { shields: 3, maxShields: 3, round: 1, buffs: [] };
+    if (state.errorRate < 25) {
+      state.errorRate = 30;
+      store.set("elab_risk", 30);
+    }
+    state.levelIdx = Math.floor(Math.random() * 18) + 2;
+    startRound();
+  };
+
+  $("mode-daily").onclick = () => {
+    if (!window.LabExpansion) return;
+    setModeUI("daily");
+    const daily = window.LabExpansion.getDailyChallenge(null, RECIPES.length);
+    state.daily = { step: 0, dateStr: daily.dateStr, levels: daily.levels };
+    if (state.errorRate < daily.minRisk) {
+      state.errorRate = daily.minRisk;
+      store.set("elab_risk", state.errorRate);
+    }
+    state.levelIdx = daily.levels[0];
+    startRound();
+  };
+
+  $("btn-cert").onclick = () => openCertificateModal();
+  $("btn-close-cert").onclick = () => $("cert-modal").classList.add("hidden");
+
+  $("btn-clean-lab").onclick = () => {
+    state.labScar = null;
+    updateLabScarUI();
+    playTone(620, 0.12, "sine", 0.1, 960);
+    addPopText(state.lang === "zh_CN" ? "✨ 实验室已翻新！" : "✨ Lab Restored!", flask.x, flask.y - 30, "#10b981", 20);
+  };
+
+  ["heat", "cool", "arc"].forEach((kind) => {
+    $("app-" + kind).onclick = () => {
+      state.apparatus = state.apparatus === kind ? null : kind;
+      updateApparatusUI();
+      if (state.apparatus) {
+        playApparatusSound(kind);
+        const origin = flaskScreenOrigin();
+        window.GlobalLabVFX?.trigger(kind === "heat" ? "fire" : kind === "cool" ? "ice" : "electric", origin.x, origin.y);
+        const labels = {
+          heat: state.lang === "zh_CN" ? "🔥 本生灯点火！" : "🔥 Burner ON!",
+          cool: state.lang === "zh_CN" ? "❄️ 液氮急冷 (-12%失误)" : "❄️ Cryo ON (-12% Risk)",
+          arc: state.lang === "zh_CN" ? "⚡ 高压电弧启动！" : "⚡ High-Voltage Arc!",
+        };
+        addPopText(labels[kind], flask.x, flask.mouthY - 22, kind === "heat" ? "#ea580c" : kind === "cool" ? "#0284c7" : "#7c3aed", 18);
+      }
+      updateRiskButton();
+    };
+  });
 
   $("btn-drain").onclick = () => {
     if (state.phase === "disaster") return;
@@ -1573,11 +1891,16 @@
   function performEmergencyRescue() {
     if (state.phase !== "rescue" || !state.pendingRecipe) return;
     $("btn-rescue").classList.add("hidden");
-    state.score += 150;
-    addPopText(I18N[state.lang].rescuedHit, flask.x, flask.mouthY - 24, "#0284c7", 24);
-    playTone(587, 0.1, "triangle", 0.14);
-    playTone(880, 0.14, "triangle", 0.14, 0, 0.08);
-    playTone(1174, 0.2, "triangle", 0.14, 0, 0.16);
+    const elapsedMs = Math.max(80, Math.round(performance.now() - (state.rescueStartMs || performance.now())));
+    if (elapsedMs < (state.fastestRescueMs || 9999)) {
+      state.fastestRescueMs = elapsedMs;
+      store.set("elab_fast_rescue", elapsedMs);
+    }
+    const bonus = hasBuff("cryo_valve") ? 450 : 150;
+    state.score += bonus;
+    addPopText(`${I18N[state.lang].rescuedHit.replace("+150", "+" + bonus)} (${(elapsedMs / 1000).toFixed(2)}s)`, flask.x, flask.mouthY - 24, "#0284c7", 23);
+    playApparatusSound("cool");
+    playTone(880, 0.14, "triangle", 0.14, 1174, 0.08);
     vibrate([15, 25, 20]);
     const origin = flaskScreenOrigin();
     window.GlobalLabVFX?.trigger("ice", origin.x, origin.y);
@@ -1639,6 +1962,58 @@
       playTone(220, 0.1, "triangle", 0.09);
       return;
     }
+    // 1. Check 15 Hidden Easter Egg Recipes first!
+    const egg = window.LabExpansion?.matchHiddenRecipe(state.have, state.apparatus);
+    if (egg) {
+      state.eggsFound[egg.id] = true;
+      store.set("elab_eggs", state.eggsFound);
+      state.score += 350;
+      store.set("elab_score", state.score);
+      state.labScar = null;
+      updateLabScarUI();
+      const origin = flaskScreenOrigin();
+      window.GlobalLabVFX?.trigger("celebrate", origin.x, origin.y);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.2, "triangle", 0.13, 0, i * 0.06));
+      const isZh = state.lang === "zh_CN";
+      const [eName, eDesc] = isZh ? egg.zh : egg.en;
+      state.phase = "modal";
+      const badge = $("res-badge");
+      badge.className = "result-badge win";
+      badge.textContent = isZh ? "🎁 发现隐藏脑洞彩蛋！ +350" : "🎁 Hidden Easter Egg Found! +350";
+      $("res-showcase").classList.add("hidden");
+      const hIcon = $("res-hazard-icon");
+      hIcon.classList.remove("hidden");
+      hIcon.textContent = egg.icon;
+      hIcon.style.background = "#fef9c3";
+      $("res-title").textContent = eName;
+      $("res-formula").textContent = formatFormulaObj(egg.formula);
+      $("res-stars").textContent = "⭐⭐⭐";
+      $("res-trivia").textContent = eDesc;
+      $("btn-res-retry").classList.add("hidden");
+      $("btn-res-next").textContent = I18N[state.lang].keepFree;
+      $("btn-res-next").onclick = () => startRound();
+      $("result-modal").classList.remove("hidden");
+      applyTexts();
+      return;
+    }
+
+    // 2. Check Dark-Matter Slime quirky disaster (6+ distinct elements mixed!)
+    const distinctCnt = Object.keys(state.have).filter((k) => state.have[k] > 0).length;
+    if (distinctCnt >= 6) {
+      const isZh = state.lang === "zh_CN";
+      triggerDisaster({
+        key: "slime_monster",
+        type: "toxic",
+        mushroom: false,
+        icon: "👾",
+        title: isZh ? "暗物质史莱姆吞噬了烧瓶！" : "Dark-Matter Slime Ate the Flask!",
+        reason: isZh
+          ? "你一口气乱混了 6 种以上元素，烧瓶里爬出一只发光紫色史莱姆，打了个饱嗝把整套玻璃器皿都吃掉了！"
+          : "Mixing 6+ elements spawned a sentient purple slime that burped and ate your entire beaker!",
+      });
+      return;
+    }
+
     const matched = findMatchingRecipe(state.have);
     if (matched) {
       beginIgnition(matched);
@@ -1753,7 +2128,7 @@
 
     const bounds = getPoolBounds();
     const rec = currentRecipe();
-    const ch = state.mode === "order" && rec ? rec.chapter : 1;
+    const ch = isMissionMode() && rec ? rec.chapter : 1;
     const pulseBoost = ch >= 4 ? 1 + 0.45 * Math.max(0, Math.sin(state.pulseClock * 2.8)) : 1;
     const suctionRange = flask.catchR * (1.6 * pulseBoost);
     const toConsume = [];
@@ -1941,9 +2316,66 @@
     ctx.ellipse(x, y + R * 0.75, R * 0.68, 7, 0, 0, Math.PI * 2);
     ctx.stroke();
 
+    // Active Apparatus live workbench visuals on the flask!
+    if (state.apparatus === "heat") {
+      const flick = Math.sin(state.pulseClock * 24) * 6;
+      const fg = ctx.createRadialGradient(x, y + R + 6, 4, x, y + R - 10, R * 0.55);
+      fg.addColorStop(0, "#ffffff");
+      fg.addColorStop(0.35, "#fde047");
+      fg.addColorStop(0.75, "#f97316");
+      fg.addColorStop(1, "rgba(239,68,68,0)");
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.ellipse(x, y + R + 4, R * 0.42 + flick * 0.3, 24 + flick, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (state.apparatus === "cool") {
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(x, y, R + 16 + Math.sin(state.pulseClock * 5) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (state.apparatus === "arc") {
+      ctx.strokeStyle = "#a855f7";
+      ctx.lineWidth = 2.6;
+      for (let a = 0; a < 3; a++) {
+        const ang = state.pulseClock * 6 + a * 2.1;
+        ctx.beginPath();
+        ctx.moveTo(x + Math.cos(ang) * (R + 4), y + Math.sin(ang) * (R + 4));
+        ctx.lineTo(x + Math.cos(ang + 0.3) * (R + 22), y + Math.sin(ang + 0.3) * (R + 22));
+        ctx.lineTo(x + Math.cos(ang + 0.65) * (R + 8), y + Math.sin(ang + 0.65) * (R + 8));
+        ctx.stroke();
+      }
+    }
+
+    // Active Flask Skin visual accents (Fusion Reactor rings / Golden Cauldron / Battle Band-Aid)
+    if (state.activeSkin === "reactor") {
+      ctx.strokeStyle = "rgba(124, 58, 237, 0.75)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(x, y, R + 18, R * 0.38, state.pulseClock * 1.4, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (state.activeSkin === "alchemy") {
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(x - R - 4, y, 12, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.arc(x + R + 4, y, 12, -Math.PI * 0.5, Math.PI * 0.5);
+      ctx.stroke();
+    } else if (state.activeSkin === "bandaid" || state.labScar === "scorch") {
+      ctx.save();
+      ctx.translate(x + R * 0.45, y - R * 0.35);
+      ctx.rotate(0.5);
+      ctx.fillStyle = "#fde68a";
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(-16, -6, 32, 12);
+      ctx.strokeRect(-16, -6, 32, 12);
+      ctx.restore();
+    }
+
     // Chapter 4+ pulsing magnetic suction aura around mouth
     const rec = currentRecipe();
-    if (state.mode === "order" && rec && rec.chapter >= 4 && state.phase === "play") {
+    if (isMissionMode() && rec && rec.chapter >= 4 && state.phase === "play") {
       const wave = Math.max(0, Math.sin(state.pulseClock * 2.8));
       if (wave > 0.05) {
         ctx.beginPath();
@@ -1955,7 +2387,7 @@
     }
 
     let progress = 0;
-    if (state.mode === "order") {
+    if (isMissionMode()) {
       let needTot = 0, gotTot = 0;
       for (const [k, req] of Object.entries(rec.formula)) {
         needTot += req;
@@ -2230,7 +2662,7 @@
       ctx.translate(rand(-1, 1) * shake, rand(-1, 1) * shake);
     }
 
-    if (state.mode === "order") {
+    if (isMissionMode()) {
       const b = getPoolBounds();
       ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
       ctx.strokeStyle = "rgba(180, 168, 148, 0.45)";

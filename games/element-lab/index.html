@@ -21,8 +21,11 @@
       <div class="mode-switch" role="tablist" aria-label="游戏模式">
         <button id="mode-order" class="mode-btn active" type="button">🎯 委托</button>
         <button id="mode-free" class="mode-btn" type="button">🧪 自由台</button>
+        <button id="mode-rogue" class="mode-btn" type="button">☢️ 赌局</button>
+        <button id="mode-daily" class="mode-btn" type="button">📅 每日</button>
       </div>
       <button id="btn-codex" class="pill-btn" type="button">📖 <span id="codex-count">0/52</span></button>
+      <button id="btn-cert" class="icon-btn" type="button" title="实验证书" aria-label="实验证书">🏆</button>
       <button id="btn-sound" class="icon-btn" type="button" title="音效开关" aria-label="音效开关">🔊</button>
       <select id="lang-select" class="lang-sel" aria-label="Language">
         <option value="zh_CN">中文</option>
@@ -54,7 +57,14 @@
 
     <main id="stage-wrap" class="stage-wrap">
       <canvas id="lab-canvas"></canvas>
+      <div class="apparatus-bar" aria-label="实验装置">
+        <button id="app-heat" class="app-btn" type="button" title="本生灯加热">🔥 加热</button>
+        <button id="app-cool" class="app-btn" type="button" title="液氮急冷 (-12%失误)">❄️ 急冷</button>
+        <button id="app-arc" class="app-btn" type="button" title="高压电弧催化">⚡ 电弧</button>
+      </div>
+      <div id="rogue-hud" class="rogue-hud hidden"></div>
       <div class="stage-controls">
+        <button id="btn-clean-lab" class="stage-btn clean-btn hidden" type="button">✨ 翻新实验室</button>
         <button id="btn-risk" class="stage-btn risk-btn" type="button">🎲 失误率 15% (×1.4)</button>
         <button id="btn-drain" class="stage-btn" type="button">🧹 清空烧瓶</button>
       </div>
@@ -124,13 +134,40 @@
       </div>
       <div id="chapter-tabs" class="chapter-tabs"></div>
       <div id="codex-grid" class="codex-grid"></div>
-      <h4 id="t-hazard-head" style="font-size:14px;font-weight:850;margin-top:6px">⚠️ 实验室事故记录</h4>
+      <h4 id="t-eggs-head" style="font-size:14px;font-weight:850;margin-top:8px">🎁 自由台隐藏脑洞彩蛋 (0/15)</h4>
+      <div id="eggs-grid" class="eggs-grid"></div>
+      <h4 id="t-skins-head" style="font-size:14px;font-weight:850;margin-top:8px">🧪 限定烧瓶容器皮肤</h4>
+      <div id="skins-grid" class="skins-grid"></div>
+      <h4 id="t-hazard-head" style="font-size:14px;font-weight:850;margin-top:8px">⚠️ 实验室事故记录</h4>
       <div id="hazard-grid" class="hazard-list"></div>
+    </div>
+  </div>
+
+  <!-- Roguelike 3-Choose-1 Buff Modal -->
+  <div id="buff-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="result-badge win">🎁 疯狂实验室 · 3 选 1 奇葩实验器材 Buff</div>
+      <h3 id="t-buff-title" class="modal-title">连胜奖励！挑选一件新器材</h3>
+      <div id="buff-grid" class="buff-grid"></div>
+    </div>
+  </div>
+
+  <!-- Funny Lab Certificate Modal -->
+  <div id="cert-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="result-badge win">🏆 官方实验荣誉 / 事故鉴定书</div>
+      <h3 id="t-cert-title" class="modal-title">你的实验室档案</h3>
+      <img id="cert-img" class="cert-img" src="" alt="Lab Certificate" />
+      <div class="modal-actions">
+        <a id="btn-download-cert" class="primary-btn" style="text-decoration:none;text-align:center" download="element-lab-certificate.png">📥 保存搞笑证书 PNG</a>
+        <button id="btn-close-cert" class="secondary-btn" type="button">关闭</button>
+      </div>
     </div>
   </div>
 
   <canvas id="fx-global-canvas" aria-hidden="true"></canvas>
   <script src="./vfx-global.js"></script>
+  <script src="./lab-expansion.js"></script>
   <script src="./game.js"></script>
 </body>
 </html>
