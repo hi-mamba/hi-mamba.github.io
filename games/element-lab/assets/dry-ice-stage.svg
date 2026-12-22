@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="42%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="titan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="mist" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.95"/><stop offset="65%" stop-color="#bae6fd" stop-opacity="0.65"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <path d="M0 286 Q200 272 400 286 L400 400 L0 400 Z" fill="url(#floor)"/>
+  <ellipse cx="200" cy="312" rx="125" ry="24" fill="url(#sh)"/>
+  <circle cx="200" cy="210" r="118" fill="#0ea5e9" opacity="0.22" filter="url(#glow)"/>
+    <path d="M126 196 L142 292 Q200 308 258 292 L274 196 Z" fill="url(#titan)" stroke="#94a3b8" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="74" ry="18" fill="#38bdf8"/>
+    <g fill="url(#mist)">
+      <circle cx="152" cy="186" r="46"/><circle cx="204" cy="166" r="56"/><circle cx="252" cy="188" r="46"/>
+      <circle cx="114" cy="264" r="52"/><circle cx="176" cy="278" r="58"/><circle cx="242" cy="274" r="56"/><circle cx="292" cy="262" r="48"/>
+    </g>
+    <rect x="172" y="174" width="24" height="18" rx="5" fill="#ffffff" opacity="0.9"/>
+    <rect x="204" y="170" width="26" height="20" rx="5" fill="#e0f2fe" opacity="0.9"/>
+</svg>

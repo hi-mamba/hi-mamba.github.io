@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>元素造物局 · Element Craft Lab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23c86428'/><text x='32' y='45' font-size='38' text-anchor='middle'>⚗️</text></svg>" />
+  <meta name="description" content="用颜色编码的化学元素合成日常物品与深空火箭！精准配比造物，小心过量引发爆炸与毒气泄漏。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a id="home-link" class="icon-btn" href="../index.html?lang=zh_CN" title="返回游戏馆" aria-label="返回游戏馆">
+        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+      <div class="brand">
+        <h1 id="t-brand">元素造物局</h1>
+        <div id="t-sub" class="brand-sub">精准配比合成 · 过量即爆</div>
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="游戏模式">
+        <button id="mode-order" class="mode-btn active" type="button">🎯 委托</button>
+        <button id="mode-free" class="mode-btn" type="button">🧪 自由台</button>
+      </div>
+      <button id="btn-codex" class="pill-btn" type="button">📖 <span id="codex-count">0/52</span></button>
+      <button id="btn-sound" class="icon-btn" type="button" title="音效开关" aria-label="音效开关">🔊</button>
+      <select id="lang-select" class="lang-sel" aria-label="Language">
+        <option value="zh_CN">中文</option>
+        <option value="en">EN</option>
+      </select>
+    </header>
+
+    <section id="blueprint-card" class="blueprint" aria-live="polite">
+      <div class="bp-head">
+        <div class="bp-title-wrap">
+          <span id="bp-tag" class="bp-tag">单元素</span>
+          <h2 id="bp-title" class="bp-title">Lv.1 · 纯金纪念币</h2>
+        </div>
+        <div class="bp-stats">
+          <span id="streak-text" class="streak-badge"></span>
+          <span id="score-text">★ 0</span>
+        </div>
+      </div>
+      <div id="formula-row" class="formula-row"></div>
+      <div class="bp-foot">
+        <span id="hazard-tip" class="hazard-tip"></span>
+        <div id="level-nav" class="level-nav">
+          <button id="prev-lv" class="mini-btn" type="button" aria-label="上一关">◀</button>
+          <button id="lv-indicator" class="mini-btn" type="button" title="选关 / 图鉴" style="font-weight:850;padding:3px 9px">1/52 ▾</button>
+          <button id="next-lv" class="mini-btn" type="button" aria-label="下一关">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="stage-wrap" class="stage-wrap">
+      <canvas id="lab-canvas"></canvas>
+      <div class="stage-controls">
+        <button id="btn-risk" class="stage-btn risk-btn" type="button">🎲 失误率 15% (×1.4)</button>
+        <button id="btn-drain" class="stage-btn" type="button">🧹 清空烧瓶</button>
+      </div>
+      <button id="btn-synth-now" class="synth-cta hidden" type="button">⚡ 验收合成！</button>
+      <button id="btn-rescue" class="rescue-cta hidden" type="button">❄️ 紧急冷却抢救！</button>
+    </main>
+
+    <section id="freelab-panel" class="freelab-panel hidden">
+      <div id="palette-grid" class="palette-grid"></div>
+      <div class="freelab-actions">
+        <span id="free-hint" class="recipe-hint-bar">点击元素投入烧瓶，测试单元素或多元素配方（小心过量爆炸/中毒！）</span>
+        <button id="btn-free-react" class="primary-btn" type="button">⚗️ 点火验收</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Result / Failure Modal -->
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="res-badge" class="result-badge win">✨ 验收通过 · 合成成功</div>
+      <div id="res-showcase" class="item-showcase">
+        <img id="res-img" src="" alt="" />
+      </div>
+      <div id="res-hazard-icon" class="hazard-art hidden">💥</div>
+      <h3 id="res-title" class="modal-title">纯金纪念币</h3>
+      <div id="res-formula" class="formula-pill">Au × 1</div>
+      <div id="res-stars" class="stars-row">⭐⭐⭐</div>
+      <div id="res-trivia" class="trivia-box"></div>
+      <div class="modal-actions">
+        <button id="btn-res-retry" class="secondary-btn" type="button">再试一次</button>
+        <button id="btn-res-next" class="primary-btn" type="button">下一委托 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk / Mishap Probability Config Modal -->
+  <div id="risk-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="result-badge fail-boom">🎲 配置实验失误概率 · 高风险高倍率</div>
+      <h3 id="t-risk-title" class="modal-title">手抖与失控概率设置</h3>
+      <p id="t-risk-desc" style="font-size:13px;color:var(--ink-muted);line-height:1.5">
+        调高失误概率后，投料可能触发<b>手滑多滴 / 串味变质</b>，点火时可能触发<b>临界失控</b>（0.9秒内点“❄️ 紧急冷却”可极限救场！），但成功合成可享更高分数倍率。
+      </p>
+      <div class="risk-slider-box">
+        <div style="display:flex;justify-content:space-between;font-weight:850;font-size:14px">
+          <span id="risk-val-label">当前失误概率：15%</span>
+          <span id="risk-mult-label" style="color:var(--accent)">得分倍率 ×1.4</span>
+        </div>
+        <input id="risk-slider" type="range" min="0" max="60" step="5" value="15" />
+      </div>
+      <div id="risk-presets" class="risk-presets"></div>
+      <div class="modal-actions">
+        <button id="btn-close-risk" class="primary-btn" type="button">确认生效</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Codex Modal -->
+  <div id="codex-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="codex-head">
+        <div>
+          <h3 id="t-codex-title" class="modal-title">📖 52关造物与事故图鉴</h3>
+          <p id="t-codex-sub" style="font-size:12px;color:var(--ink-muted);margin-top:2px">点击任意关卡可直接跳转挑战，已解锁造物可查看高清大图</p>
+        </div>
+        <button id="btn-close-codex" class="secondary-btn" type="button">关闭</button>
+      </div>
+      <div id="chapter-tabs" class="chapter-tabs"></div>
+      <div id="codex-grid" class="codex-grid"></div>
+      <h4 id="t-hazard-head" style="font-size:14px;font-weight:850;margin-top:6px">⚠️ 实验室事故记录</h4>
+      <div id="hazard-grid" class="hazard-list"></div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

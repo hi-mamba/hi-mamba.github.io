@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#1a1025"/>
+      <stop offset="100%" stop-color="#090510"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1026" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#090510" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="42%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="titan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <path d="M0 286 Q200 272 400 286 L400 400 L0 400 Z" fill="url(#floor)"/>
+  <ellipse cx="200" cy="312" rx="125" ry="24" fill="url(#sh)"/>
+  <rect x="74" y="178" width="176" height="74" rx="16" fill="url(#titan)" stroke="#94a3b8" stroke-width="3"/>
+    <rect x="102" y="196" width="118" height="38" rx="10" fill="#be123c" filter="url(#glow)"/>
+    <rect x="248" y="194" width="20" height="42" rx="4" fill="url(#gold)"/>
+    <g filter="url(#glow)">
+      <line x1="268" y1="215" x2="396" y2="215" stroke="#ff1e56" stroke-width="12"/>
+      <line x1="268" y1="215" x2="396" y2="215" stroke="#ffffff" stroke-width="4"/>
+      <circle cx="272" cy="215" r="16" fill="#fda4af"/>
+    </g>
+    <rect x="106" y="252" width="32" height="44" rx="6" fill="#334155"/>
+    <rect x="188" y="252" width="32" height="44" rx="6" fill="#334155"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#431407" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="42%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="titan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <path d="M0 286 Q200 272 400 286 L400 400 L0 400 Z" fill="url(#floor)"/>
+  <ellipse cx="200" cy="312" rx="125" ry="24" fill="url(#sh)"/>
+  <polygon points="74,174 146,154 166,186 94,202" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+    <polygon points="234,186 254,154 326,174 306,202" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="144" y="176" width="112" height="56" rx="10" fill="url(#gold)" stroke="#fef08a" stroke-width="2"/>
+    <line x1="224" y1="176" x2="224" y2="116" stroke="url(#silver)" stroke-width="8"/>
+    <rect x="202" y="98" width="46" height="26" rx="7" fill="url(#silver)"/>
+    <circle cx="216" cy="111" r="6" fill="#0ea5e9"/><circle cx="234" cy="111" r="5" fill="#ef4444"/>
+    <line x1="156" y1="232" x2="122" y2="274" stroke="#cbd5e1" stroke-width="6"/>
+    <line x1="200" y1="232" x2="200" y2="278" stroke="#cbd5e1" stroke-width="6"/>
+    <line x1="244" y1="232" x2="278" y2="274" stroke="#cbd5e1" stroke-width="6"/>
+    <circle cx="122" cy="278" r="22" fill="#1c1917" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="200" cy="282" r="22" fill="#1c1917" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="278" cy="278" r="22" fill="#1c1917" stroke="#94a3b8" stroke-width="4"/>
+</svg>

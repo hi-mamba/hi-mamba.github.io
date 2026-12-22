@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#fff8eb"/>
+      <stop offset="100%" stop-color="#ead7bb"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c69c6d" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ead7bb" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="42%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="titan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a16207"/><stop offset="50%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <path d="M0 286 Q200 272 400 286 L400 400 L0 400 Z" fill="url(#floor)"/>
+  <ellipse cx="200" cy="312" rx="125" ry="24" fill="url(#sh)"/>
+  <ellipse cx="200" cy="296" rx="138" ry="26" fill="#78350f"/>
+    <ellipse cx="200" cy="290" rx="138" ry="24" fill="url(#wood)"/>
+    <path d="M88 268 C82 178 130 132 200 132 C270 132 318 178 312 268 Q200 294 88 268 Z" fill="url(#crust)"/>
+    <ellipse cx="170" cy="176" rx="54" ry="20" fill="#fde68a" opacity="0.28" transform="rotate(-14 170 176)"/>
+    <path d="M142 164 Q162 192 148 220" stroke="#fef3c7" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M196 152 Q216 184 202 216" stroke="#fef3c7" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M248 164 Q266 192 252 218" stroke="#fef3c7" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55">
+      <path d="M160 112 Q150 92 164 74"/><path d="M202 104 Q192 82 208 62"/><path d="M242 114 Q234 94 248 76"/>
+    </g>
+</svg>

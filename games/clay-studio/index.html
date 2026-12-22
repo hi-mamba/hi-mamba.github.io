@@ -3,18 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cozy Games</title>
-  <script type="module" crossorigin src="./assets/index-d9eJWnc7.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-vendor-71R48FQ1.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-v_Jpw2eG.css">
+  <script type="module" crossorigin src="./assets/index-DP1prYtH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-vendor-gZbsxH4M.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BUGp_Fnm.css">
 </head>
 <body>
 <header id="top-bar">
   <a id="home" href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3Z"/></svg></a>
-  <div class="heading"><h1></h1><div id="level"></div></div>
+  <div class="heading"><h1></h1><div id="level"></div><div id="rules" dir="ltr"></div></div>
   <select class="lang-select" aria-label="Language"></select>
   <button id="sound"></button>
 </header>
-<div class="meter"><progress value="0" max="1"></progress><output dir="ltr"></output></div>
+<div class="meter"><span id="clock"></span><progress value="0" max="1"></progress><output dir="ltr"></output></div>
 <div class="stats" hidden><span id="stock"></span><span id="points" dir="ltr"></span><span id="best"></span></div>
 <main id="viewport-wrap"></main>
 <footer id="bottom-bar">
@@ -28,8 +28,8 @@
 <dialog>
   <button id="close">×</button>
   <h2></h2>
-  <div id="picture"></div>
-  <strong></strong><div id="result"></div>
+<div id="medals" dir="ltr"></div><div id="picture"></div>
+  <strong></strong><div id="result"></div><div id="reward"></div>
   <div id="levels" dir="ltr"></div>
   <button id="next"></button>
 </dialog>
