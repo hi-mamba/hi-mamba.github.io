@@ -373,14 +373,147 @@
     return c.toDataURL("image/png");
   }
 
+  // 7 Quirky Client Orders for Mission / Rogue / Daily variety
+  const CLIENT_ORDERS = [
+    {
+      id: "no_cool",
+      icon: "🚀",
+      bonus: 320,
+      zh: ["航天局加急单", "禁止开启 ❄️急冷，赏金 +320★"],
+      en: ["Space Agency Rush", "No ❄️Cryo allowed (+320★)"],
+    },
+    {
+      id: "need_heat",
+      icon: "🔥",
+      bonus: 280,
+      zh: ["炼丹房特约单", "开启 🔥加热 完成合成 (+280★)"],
+      en: ["Alchemy Forge Order", "Finish with 🔥Heat ON (+280★)"],
+    },
+    {
+      id: "need_arc",
+      icon: "⚡",
+      bonus: 320,
+      zh: ["特斯拉狂热粉", "开启 ⚡电弧 完成合成 (+320★)"],
+      en: ["Tesla Fanatic", "Finish with ⚡Arc ON (+320★)"],
+    },
+    {
+      id: "need_cool",
+      icon: "🧊",
+      bonus: 260,
+      zh: ["极地科考队", "开启 ❄️急冷 完成合成 (+260★)"],
+      en: ["Polar Expedition", "Finish with ❄️Cryo ON (+260★)"],
+    },
+    {
+      id: "speed_run",
+      icon: "⏱️",
+      bonus: 380,
+      timeLimit: 20,
+      zh: ["极限拆弹专家", "20秒内完成合成 (+380★)"],
+      en: ["Speed Bomb Squad", "Finish within 20s (+380★)"],
+    },
+    {
+      id: "high_risk",
+      icon: "🎲",
+      bonus: 420,
+      zh: ["豪赌赞助商", "失误率 ≥ 30% 完成 (+420★)"],
+      en: ["High-Roller Sponsor", "Finish at ≥30% risk (+420★)"],
+    },
+    {
+      id: "no_drain",
+      icon: "💎",
+      bonus: 260,
+      zh: ["强迫症收藏家", "不清空烧瓶一气呵成 (+260★)"],
+      en: ["Perfectionist Collector", "No draining flask (+260★)"],
+    },
+  ];
+
+  // 6 Purchasable Lab Showcase Trophies (spend ★ score for visible lab shelf + passive perks)
+  const LAB_DECOR_ITEMS = [
+    {
+      id: "ramen_cup",
+      icon: "🍜",
+      cost: 400,
+      zh: ["违规泡面纪念杯", "每次合成额外 +35★", "导师来了快藏起来！"],
+      en: ["Illegal Ramen Cup", "+35★ per synthesis", "Hide it, professor's coming!"],
+    },
+    {
+      id: "slime_jar",
+      icon: "👾",
+      cost: 650,
+      zh: ["史莱姆生态缸", "隐藏彩蛋赏金 +150★", "啵叽啵叽，它又长胖了~"],
+      en: ["Slime Terrarium", "+150★ on hidden eggs", "Squish! It grew bigger~"],
+    },
+    {
+      id: "golden_burner",
+      icon: "🔥",
+      cost: 900,
+      zh: ["黄金本生灯", "开 🔥加热 合成 +120★", "火焰都带着土豪金的光芒！"],
+      en: ["Golden Bunsen", "+120★ with 🔥Heat", "Flames gleaming with pure gold!"],
+    },
+    {
+      id: "cryo_stabilizer",
+      icon: "❄️",
+      cost: 1200,
+      zh: ["液氮稳压器", "抢救 QTE 窗口 +0.25s", "手残党救星，零下196度稳如老狗！"],
+      en: ["Cryo Stabilizer", "+0.25s QTE rescue time", "-196°C steady hands guaranteed!"],
+    },
+    {
+      id: "nuke_mini",
+      icon: "☢️",
+      cost: 1800,
+      zh: ["核弹微缩展台", "核弹/高危得分 +25%", "放心，这颗已经拆掉引信了…大概吧"],
+      en: ["Mini Nuke Stand", "+25% nuclear/high-risk score", "Don't worry, it's disarmed... probably"],
+    },
+    {
+      id: "nobel_trophy",
+      icon: "🏆",
+      cost: 2800,
+      zh: ["诺贝尔金奖座", "全局所有合成赏金 +20%", "瑞典皇家科学院发来贺电！"],
+      en: ["Nobel Gold Trophy", "+20% all synthesis scores", "Greetings from Stockholm!"],
+    },
+  ];
+
+  function pickClientOrder(mode, levelIdx, rogueRound, dailyStep) {
+    if (mode === "free") return null;
+    if (mode === "order") {
+      if (levelIdx < 2 || levelIdx % 2 !== 0) return null;
+      return CLIENT_ORDERS[(levelIdx >> 1) % CLIENT_ORDERS.length];
+    }
+    if (mode === "rogue") {
+      return CLIENT_ORDERS[(rogueRound + levelIdx) % CLIENT_ORDERS.length];
+    }
+    if (mode === "daily") {
+      if (dailyStep === 0 || dailyStep === 2) return null;
+      return CLIENT_ORDERS[(dailyStep * 2 + levelIdx) % CLIENT_ORDERS.length];
+    }
+    return null;
+  }
+
+  function buildChallengeCode(stats, lang) {
+    const isZh = lang === "zh_CN";
+    const title = computeFunnyTitle(stats, lang);
+    const date = new Date().toISOString().slice(0, 10);
+    const fast = stats.fastestRescueMs && stats.fastestRescueMs < 9000
+      ? `${(stats.fastestRescueMs / 1000).toFixed(2)}s`
+      : "--";
+    if (isZh) {
+      return `⚗️【元素造物局 ${date} 战绩挑战】${title}｜总分 ★${stats.score || 0}｜图鉴 ${Object.keys(stats.unlocked || {}).length}/52｜彩蛋 ${Object.keys(stats.eggsFound || {}).length}/15｜炸楼 ${stats.totalBlasts || 0}次｜最快救场 ${fast}｜赌局连胜 ${stats.rogueBest || 0}关 — 敢来比比吗？`;
+    }
+    return `⚗️ [Element Craft Lab ${date}] ${title} | Score ★${stats.score || 0} | Codex ${Object.keys(stats.unlocked || {}).length}/52 | Eggs ${Object.keys(stats.eggsFound || {}).length}/15 | Blasts ${stats.totalBlasts || 0} | Fastest Save ${fast} | Gamble Best ${stats.rogueBest || 0}`;
+  }
+
   window.LabExpansion = {
     ROGUE_BUFFS,
     HIDDEN_RECIPES,
     FLASK_SKINS,
+    CLIENT_ORDERS,
+    LAB_DECOR_ITEMS,
     matchHiddenRecipe,
     pickThreeBuffs,
+    pickClientOrder,
     getDailyChallenge,
     computeFunnyTitle,
+    buildChallengeCode,
     generateCertificateDataUrl,
   };
 })();

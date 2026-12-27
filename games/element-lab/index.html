@@ -25,6 +25,7 @@
         <button id="mode-daily" class="mode-btn" type="button">📅 每日</button>
       </div>
       <button id="btn-codex" class="pill-btn" type="button">📖 <span id="codex-count">0/52</span></button>
+      <button id="btn-showcase" class="icon-btn" type="button" title="实验室陈列柜" aria-label="实验室陈列柜">🏛️</button>
       <button id="btn-cert" class="icon-btn" type="button" title="实验证书" aria-label="实验证书">🏆</button>
       <button id="btn-sound" class="icon-btn" type="button" title="音效开关" aria-label="音效开关">🔊</button>
       <select id="lang-select" class="lang-sel" aria-label="Language">
@@ -45,6 +46,7 @@
         </div>
       </div>
       <div id="formula-row" class="formula-row"></div>
+      <div id="client-order-bar" class="client-order-bar hidden"></div>
       <div class="bp-foot">
         <span id="hazard-tip" class="hazard-tip"></span>
         <div id="level-nav" class="level-nav">
@@ -57,17 +59,20 @@
 
     <main id="stage-wrap" class="stage-wrap">
       <canvas id="lab-canvas"></canvas>
-      <div class="apparatus-bar" aria-label="实验装置">
-        <button id="app-heat" class="app-btn" type="button" title="本生灯加热">🔥 加热</button>
-        <button id="app-cool" class="app-btn" type="button" title="液氮急冷 (-12%失误)">❄️ 急冷</button>
-        <button id="app-arc" class="app-btn" type="button" title="高压电弧催化">⚡ 电弧</button>
+      <div class="stage-toolbar">
+        <div class="apparatus-bar" aria-label="实验装置">
+          <button id="app-heat" class="app-btn" type="button" title="本生灯加热">🔥<span class="app-lbl"> 加热</span></button>
+          <button id="app-cool" class="app-btn" type="button" title="液氮急冷 (-12%失误)">❄️<span class="app-lbl"> 急冷</span></button>
+          <button id="app-arc" class="app-btn" type="button" title="高压电弧催化">⚡<span class="app-lbl"> 电弧</span></button>
+        </div>
+        <div class="stage-controls">
+          <button id="btn-clean-lab" class="stage-btn clean-btn hidden" type="button">✨ 翻新</button>
+          <button id="btn-risk" class="stage-btn risk-btn" type="button">🎲 15%</button>
+          <button id="btn-drain" class="stage-btn" type="button">🧹 清空</button>
+        </div>
       </div>
       <div id="rogue-hud" class="rogue-hud hidden"></div>
-      <div class="stage-controls">
-        <button id="btn-clean-lab" class="stage-btn clean-btn hidden" type="button">✨ 翻新实验室</button>
-        <button id="btn-risk" class="stage-btn risk-btn" type="button">🎲 失误率 15% (×1.4)</button>
-        <button id="btn-drain" class="stage-btn" type="button">🧹 清空烧瓶</button>
-      </div>
+      <div id="showcase-shelf" class="showcase-shelf hidden" aria-label="实验室展品架"></div>
       <button id="btn-synth-now" class="synth-cta hidden" type="button">⚡ 验收合成！</button>
       <button id="btn-rescue" class="rescue-cta hidden" type="button">❄️ 紧急冷却抢救！</button>
     </main>
@@ -152,6 +157,21 @@
     </div>
   </div>
 
+  <!-- Lab Showcase & Upgrade Shop Modal -->
+  <div id="showcase-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="codex-head">
+        <div>
+          <h3 id="t-showcase-title" class="modal-title">🏛️ 实验室陈列柜 & 经费商店</h3>
+          <p id="t-showcase-sub" style="font-size:12px;color:var(--ink-muted);margin-top:2px">消耗 ★ 经费解锁展品，陈列在实验台并获得永久被动加成！</p>
+        </div>
+        <button id="btn-close-showcase" class="secondary-btn" type="button">关闭</button>
+      </div>
+      <div id="showcase-balance" class="showcase-balance">当前经费：★ 0</div>
+      <div id="showcase-grid" class="showcase-grid"></div>
+    </div>
+  </div>
+
   <!-- Funny Lab Certificate Modal -->
   <div id="cert-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card wide">
@@ -159,7 +179,8 @@
       <h3 id="t-cert-title" class="modal-title">你的实验室档案</h3>
       <img id="cert-img" class="cert-img" src="" alt="Lab Certificate" />
       <div class="modal-actions">
-        <a id="btn-download-cert" class="primary-btn" style="text-decoration:none;text-align:center" download="element-lab-certificate.png">📥 保存搞笑证书 PNG</a>
+        <a id="btn-download-cert" class="primary-btn" style="text-decoration:none;text-align:center" download="element-lab-certificate.png">📥 保存证书 PNG</a>
+        <button id="btn-copy-code" class="secondary-btn" type="button">📋 复制挑战码</button>
         <button id="btn-close-cert" class="secondary-btn" type="button">关闭</button>
       </div>
     </div>

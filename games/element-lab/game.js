@@ -536,9 +536,14 @@
     fastestRescueMs: store.get("elab_fast_rescue", 9999),
     rogueBest: store.get("elab_rogue_best", 0),
     activeSkin: store.get("elab_skin", "classic"),
+    decorOwned: store.get("elab_decor", {}),
     apparatus: null, // null | "heat" | "cool" | "arc"
     labScar: null,   // null | "scorch" | "toxic"
     rescueStartMs: 0,
+    clientOrder: null,
+    drainedThisRound: false,
+    usedCoolThisRound: false,
+    lastOrderTick: 0,
     rogue: { shields: 3, maxShields: 3, round: 1, buffs: [] },
     daily: { step: 0, dateStr: "", levels: [] },
     errorRate: Math.min(60, Math.max(0, store.get("elab_risk", 15))),
@@ -563,6 +568,139 @@
 
   function hasBuff(id) {
     return state.mode === "rogue" && state.rogue.buffs.includes(id);
+  }
+
+  function hasDecor(id) {
+    return Boolean(state.decorOwned && state.decorOwned[id]);
+  }
+
+  function evaluateClientOrder() {
+    const o = state.clientOrder;
+    if (!o) return { active: false, passed: false, failed: false, remainSec: 0 };
+    const elapsedSec = (performance.now() - state.startTime) / 1000;
+    if (o.id === "no_cool") {
+      const failed = state.usedCoolThisRound || state.apparatus === "cool";
+      return { active: true, passed: !failed, failed, remainSec: 0 };
+    }
+    if (o.id === "need_heat") {
+      return { active: true, passed: state.apparatus === "heat", failed: false, remainSec: 0 };
+    }
+    if (o.id === "need_arc") {
+      return { active: true, passed: state.apparatus === "arc", failed: false, remainSec: 0 };
+    }
+    if (o.id === "need_cool") {
+      return { active: true, passed: state.apparatus === "cool", failed: false, remainSec: 0 };
+    }
+    if (o.id === "speed_run") {
+      const remain = Math.max(0, (o.timeLimit || 20) - elapsedSec);
+      return { active: true, passed: remain > 0, failed: remain <= 0, remainSec: Math.ceil(remain) };
+    }
+    if (o.id === "high_risk") {
+      const baseRisk = state.mode === "daily" ? Math.max(35, state.errorRate) : state.errorRate;
+      const ok = baseRisk >= 30;
+      return { active: true, passed: ok, failed: false, remainSec: 0 };
+    }
+    if (o.id === "no_drain") {
+      return { active: true, passed: !state.drainedThisRound, failed: state.drainedThisRound, remainSec: 0 };
+    }
+    return { active: false, passed: false, failed: false, remainSec: 0 };
+  }
+
+  function updateClientOrderUI() {
+    const bar = $("client-order-bar");
+    if (!bar) return;
+    const o = state.clientOrder;
+    if (!o || !isMissionMode()) {
+      bar.classList.add("hidden");
+      return;
+    }
+    const isZh = state.lang === "zh_CN";
+    const [title, desc] = isZh ? o.zh : o.en;
+    const ev = evaluateClientOrder();
+    bar.classList.remove("hidden", "pass", "fail");
+    if (ev.failed) bar.classList.add("fail");
+    else if (ev.passed) bar.classList.add("pass");
+    const statusTxt = ev.failed
+      ? (isZh ? "✗ 已违规" : "✗ Failed")
+      : o.id === "speed_run"
+        ? `⏱️ ${ev.remainSec}s`
+        : ev.passed
+          ? (isZh ? "✓ 达标" : "✓ Ready")
+          : (isZh ? "待满足" : "Pending");
+    bar.innerHTML = `<span>${o.icon} <b>${title}</b>：${desc}</span><span style="white-space:nowrap">${statusTxt}</span>`;
+  }
+
+  function renderShowcaseShelf() {
+    const shelf = $("showcase-shelf");
+    if (!shelf || !window.LabExpansion) return;
+    const owned = window.LabExpansion.LAB_DECOR_ITEMS.filter((it) => hasDecor(it.id));
+    if (!owned.length) {
+      shelf.classList.add("hidden");
+      return;
+    }
+    shelf.classList.remove("hidden");
+    shelf.replaceChildren();
+    const isZh = state.lang === "zh_CN";
+    for (const it of owned) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shelf-item";
+      const [name, perk, quip] = isZh ? it.zh : it.en;
+      btn.title = `${name} · ${perk}`;
+      btn.textContent = it.icon;
+      btn.onclick = () => {
+        playTone(680, 0.1, "triangle", 0.1, 1020);
+        vibrate(12);
+        addPopText(`${it.icon} ${quip}`, flask.x, flask.y - 38, "#b45309", 17);
+      };
+      shelf.append(btn);
+    }
+  }
+
+  function openShowcaseModal() {
+    if (!window.LabExpansion) return;
+    const isZh = state.lang === "zh_CN";
+    $("t-showcase-title").textContent = isZh ? "🏛️ 实验室陈列柜 & 经费商店" : "🏛️ Lab Showcase & Upgrade Shop";
+    $("t-showcase-sub").textContent = isZh
+      ? "消耗 ★ 经费解锁展品，陈列在实验台并获得永久被动加成！"
+      : "Spend ★ score to display trophies in your lab & earn permanent perks!";
+    $("btn-close-showcase").textContent = I18N[state.lang].close;
+    $("showcase-balance").textContent = isZh ? `当前经费：★ ${state.score}` : `Lab Funds: ★ ${state.score}`;
+    const grid = $("showcase-grid");
+    grid.replaceChildren();
+    for (const it of window.LabExpansion.LAB_DECOR_ITEMS) {
+      const owned = hasDecor(it.id);
+      const canBuy = !owned && state.score >= it.cost;
+      const [name, perk] = isZh ? it.zh : it.en;
+      const card = document.createElement("div");
+      card.className = `decor-card ${owned ? "owned" : ""}`.trim();
+      card.innerHTML = `<div class="decor-head"><span class="decor-ico">${it.icon}</span><b>${name}</b></div><span>${perk}</span>`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `decor-buy-btn ${owned ? "owned" : ""}`.trim();
+      btn.disabled = !canBuy;
+      btn.textContent = owned
+        ? (isZh ? "✓ 已陈列" : "✓ Displayed")
+        : (isZh ? `★ ${it.cost} 解锁` : `Unlock ★ ${it.cost}`);
+      if (canBuy) {
+        btn.onclick = () => {
+          state.score -= it.cost;
+          state.shownScore = state.score;
+          state.decorOwned[it.id] = true;
+          store.set("elab_score", state.score);
+          store.set("elab_decor", state.decorOwned);
+          playTone(587, 0.12, "triangle", 0.12, 880);
+          playTone(880, 0.15, "triangle", 0.12, 1174, 0.08);
+          vibrate([15, 25, 20]);
+          renderShowcaseShelf();
+          updateBlueprintUI();
+          openShowcaseModal();
+        };
+      }
+      card.append(btn);
+      grid.append(card);
+    }
+    $("showcase-modal").classList.remove("hidden");
   }
 
   function updateApparatusUI() {
@@ -879,7 +1017,7 @@
       vx: Math.cos(ang) * sp,
       vy: Math.sin(ang) * sp * 0.72,
       r,
-      scale: 0.05,
+      scale: 0.65,
       pulse: rand(0, 6.28),
       launched: false,
     };
@@ -927,28 +1065,33 @@
     const baseRisk = state.mode === "daily" ? Math.max(35, state.errorRate) : state.errorRate;
     const coolMod = state.apparatus === "cool" ? -12 : 0;
     const eff = Math.max(0, Math.min(85, baseRisk + extra + coolMod));
-    btn.textContent = state.lang === "zh_CN"
-      ? `🎲 失误率 ${eff}% (×${mult})`
-      : `🎲 Risk ${eff}% (×${mult})`;
+    const compact = window.innerWidth <= 640;
+    btn.textContent = compact
+      ? `🎲 ${eff}%`
+      : state.lang === "zh_CN"
+        ? `🎲 失误率 ${eff}% (×${mult})`
+        : `🎲 Risk ${eff}% (×${mult})`;
     btn.classList.toggle("high", eff >= 30);
+    updateClientOrderUI();
   }
 
   function applyTexts() {
     const t = I18N[state.lang];
+    const compact = window.innerWidth <= 640;
     document.documentElement.lang = state.lang === "zh_CN" ? "zh-CN" : "en";
     $("lang-select").value = state.lang;
     $("home-link").href = `../index.html?lang=${state.lang}`;
     $("t-brand").textContent = t.brand;
     $("t-sub").textContent = t.sub;
-    $("mode-order").textContent = t.orderTab;
-    $("mode-free").textContent = t.freeTab;
-    if ($("mode-rogue")) $("mode-rogue").textContent = state.lang === "zh_CN" ? "☢️ 赌局" : "☢️ Gamble";
-    if ($("mode-daily")) $("mode-daily").textContent = state.lang === "zh_CN" ? "📅 每日" : "📅 Daily";
-    if ($("app-heat")) $("app-heat").textContent = state.lang === "zh_CN" ? "🔥 加热" : "🔥 Heat";
-    if ($("app-cool")) $("app-cool").textContent = state.lang === "zh_CN" ? "❄️ 急冷" : "❄️ Cryo";
-    if ($("app-arc")) $("app-arc").textContent = state.lang === "zh_CN" ? "⚡ 电弧" : "⚡ Arc";
-    if ($("btn-clean-lab")) $("btn-clean-lab").textContent = state.lang === "zh_CN" ? "✨ 翻新实验室" : "✨ Clean Lab";
-    $("btn-drain").textContent = t.drain;
+    $("mode-order").textContent = compact ? (state.lang === "zh_CN" ? "闯关" : "Play") : t.orderTab;
+    $("mode-free").textContent = compact ? (state.lang === "zh_CN" ? "自由" : "Free") : t.freeTab;
+    if ($("mode-rogue")) $("mode-rogue").textContent = compact ? (state.lang === "zh_CN" ? "赌局" : "Bet") : (state.lang === "zh_CN" ? "☢️ 赌局" : "☢️ Gamble");
+    if ($("mode-daily")) $("mode-daily").textContent = compact ? (state.lang === "zh_CN" ? "每日" : "Day") : (state.lang === "zh_CN" ? "📅 每日" : "📅 Daily");
+    if ($("app-heat")) $("app-heat").innerHTML = state.lang === "zh_CN" ? '🔥<span class="app-lbl"> 加热</span>' : '🔥<span class="app-lbl"> Heat</span>';
+    if ($("app-cool")) $("app-cool").innerHTML = state.lang === "zh_CN" ? '❄️<span class="app-lbl"> 急冷</span>' : '❄️<span class="app-lbl"> Cryo</span>';
+    if ($("app-arc")) $("app-arc").innerHTML = state.lang === "zh_CN" ? '⚡<span class="app-lbl"> 电弧</span>' : '⚡<span class="app-lbl"> Arc</span>';
+    if ($("btn-clean-lab")) $("btn-clean-lab").textContent = compact ? (state.lang === "zh_CN" ? "✨ 翻新" : "✨ Clean") : (state.lang === "zh_CN" ? "✨ 翻新实验室" : "✨ Clean Lab");
+    $("btn-drain").textContent = compact ? (state.lang === "zh_CN" ? "🧹 清空" : "🧹 Clear") : t.drain;
     $("btn-synth-now").textContent = t.synthNow;
     $("btn-rescue").textContent = t.rescueNow;
     $("free-hint").textContent = t.freeHint;
@@ -1079,7 +1222,7 @@
   }
 
   // ---------- Round Lifecycle ----------
-  function startRound() {
+  function startRound(isDrain = false) {
     state.phase = "play";
     state.verifyTimer = 0;
     state.rescueTimer = 0;
@@ -1089,7 +1232,19 @@
     state.have = {};
     state.history = [];
     state.addedCount = 0;
-    state.startTime = performance.now();
+    if (!isDrain) {
+      state.startTime = performance.now();
+      state.drainedThisRound = false;
+      state.usedCoolThisRound = state.apparatus === "cool";
+      state.clientOrder = window.LabExpansion?.pickClientOrder(
+        state.mode,
+        state.levelIdx,
+        state.rogue.round,
+        state.daily.step,
+      ) || null;
+    } else {
+      state.drainedThisRound = true;
+    }
     orbs = [];
     bubbles = [];
     particles = [];
@@ -1116,6 +1271,8 @@
     updateApparatusUI();
     updateLabScarUI();
     updateRogueHud();
+    updateClientOrderUI();
+    renderShowcaseShelf();
     updateBlueprintUI();
   }
 
@@ -1160,10 +1317,10 @@
     const gambleExtra = hasBuff("critical_gamble") ? 0.15 : 0;
     const spikeProb = Math.min(0.88, Math.max(0, baseRisk + extraNukeRisk + coolReduction + gambleExtra));
 
-    // Roll for dramatic Critical Spike (player gets 0.95s, or +0.55s with Cryo Valve Buff!)
+    // Roll for dramatic Critical Spike (player gets 0.95s, +0.55s Cryo Valve, +0.25s Cryo Stabilizer!)
     if (spikeProb > 0 && (state.levelIdx > 0 || state.mode === "free" || recipe.nuclear) && Math.random() < spikeProb) {
       state.phase = "rescue";
-      state.rescueTimer = hasBuff("cryo_valve") ? 1.5 : 0.95;
+      state.rescueTimer = 0.95 + (hasBuff("cryo_valve") ? 0.55 : 0) + (hasDecor("cryo_stabilizer") ? 0.25 : 0);
       state.rescueStartMs = performance.now();
       $("btn-synth-now").classList.add("hidden");
       $("btn-rescue").classList.remove("hidden");
@@ -1406,12 +1563,22 @@
     state.labScar = null;
     updateLabScarUI();
     const streakMult = 1 + Math.min(4, (state.streak - 1) * 0.25);
-    const basePts = 200 + (hasBuff("nobel_aura") ? 180 : 0);
-    const appBonus = state.apparatus ? (hasBuff("overclock_rig") ? 220 : state.apparatus === "arc" ? 180 : 120) : 0;
-    const critMult = hasBuff("critical_gamble") && recipe.nuclear ? 2.2 : 1;
-    const gain = Math.round((basePts + appBonus) * streakMult * riskMultiplier() * critMult);
+    const basePts = 200 + (hasBuff("nobel_aura") ? 180 : 0) + (hasDecor("ramen_cup") ? 35 : 0);
+    const appBonus = state.apparatus
+      ? (hasBuff("overclock_rig") ? 220 : state.apparatus === "arc" ? 180 : 120) + (state.apparatus === "heat" && hasDecor("golden_burner") ? 120 : 0)
+      : 0;
+    const critMult = (hasBuff("critical_gamble") && recipe.nuclear ? 2.2 : 1) * (hasDecor("nuke_mini") && recipe.nuclear ? 1.25 : 1);
+    const decorGlobal = hasDecor("nobel_trophy") ? 1.2 : 1;
+    const orderEval = evaluateClientOrder();
+    const orderBonus = orderEval.active && orderEval.passed ? (state.clientOrder?.bonus || 0) : 0;
+    const gain = Math.round((basePts + appBonus) * streakMult * riskMultiplier() * critMult * decorGlobal) + orderBonus;
     state.score += gain;
     store.set("elab_score", state.score);
+    state._lastOrderNote = orderBonus > 0 && state.clientOrder
+      ? (state.lang === "zh_CN"
+          ? `\n\n${state.clientOrder.icon} 甲方特约达成「${state.clientOrder.zh[0]}」额外赏金 +${orderBonus}★！`
+          : `\n\n${state.clientOrder.icon} Client Order "${state.clientOrder.en[0]}" Cleared! +${orderBonus}★`)
+      : "";
 
     if (state.mode === "order") {
       const nextLv = state.levelIdx + 1;
@@ -1465,7 +1632,7 @@
     $("res-title").textContent = `${lvTag}${recipe.name[state.lang]}`;
     $("res-formula").textContent = formatFormulaObj(recipe.formula);
     $("res-stars").textContent = fromCodex ? "" : stars;
-    $("res-trivia").textContent = recipe.trivia[state.lang];
+    $("res-trivia").textContent = recipe.trivia[state.lang] + (fromCodex ? "" : (state._lastOrderNote || ""));
 
     const retryBtn = $("btn-res-retry");
     const nextBtn = $("btn-res-next");
@@ -1849,8 +2016,23 @@
     startRound();
   };
 
+  $("btn-showcase").onclick = () => openShowcaseModal();
+  $("btn-close-showcase").onclick = () => $("showcase-modal").classList.add("hidden");
   $("btn-cert").onclick = () => openCertificateModal();
   $("btn-close-cert").onclick = () => $("cert-modal").classList.add("hidden");
+  $("btn-copy-code").onclick = async () => {
+    if (!window.LabExpansion) return;
+    const code = window.LabExpansion.buildChallengeCode(state, state.lang);
+    try {
+      await navigator.clipboard.writeText(code);
+      $("btn-copy-code").textContent = state.lang === "zh_CN" ? "✅ 已复制战绩挑战码！" : "✅ Copied!";
+    } catch {
+      $("btn-copy-code").textContent = state.lang === "zh_CN" ? "📋 已生成挑战码" : "📋 Ready";
+    }
+    setTimeout(() => {
+      if ($("btn-copy-code")) $("btn-copy-code").textContent = state.lang === "zh_CN" ? "📋 复制挑战码" : "📋 Copy Code";
+    }, 1800);
+  };
 
   $("btn-clean-lab").onclick = () => {
     state.labScar = null;
@@ -1862,7 +2044,9 @@
   ["heat", "cool", "arc"].forEach((kind) => {
     $("app-" + kind).onclick = () => {
       state.apparatus = state.apparatus === kind ? null : kind;
+      if (state.apparatus === "cool") state.usedCoolThisRound = true;
       updateApparatusUI();
+      vibrate(14);
       if (state.apparatus) {
         playApparatusSound(kind);
         const origin = flaskScreenOrigin();
@@ -1872,16 +2056,28 @@
           cool: state.lang === "zh_CN" ? "❄️ 液氮急冷 (-12%失误)" : "❄️ Cryo ON (-12% Risk)",
           arc: state.lang === "zh_CN" ? "⚡ 高压电弧启动！" : "⚡ High-Voltage Arc!",
         };
-        addPopText(labels[kind], flask.x, flask.mouthY - 22, kind === "heat" ? "#ea580c" : kind === "cool" ? "#0284c7" : "#7c3aed", 18);
+        popTexts = popTexts.filter((p) => !p.appToast);
+        popTexts.push({
+          txt: labels[kind],
+          x: flask.x,
+          y: flask.mouthY - 22,
+          color: kind === "heat" ? "#ea580c" : kind === "cool" ? "#0284c7" : "#7c3aed",
+          size: 18,
+          t: 0,
+          life: 1.05,
+          appToast: true,
+        });
       }
       updateRiskButton();
+      updateClientOrderUI();
     };
   });
 
   $("btn-drain").onclick = () => {
     if (state.phase === "disaster") return;
     playTone(280, 0.12, "sine", 0.1, 160);
-    startRound();
+    vibrate(12);
+    startRound(true);
   };
 
   $("btn-synth-now").onclick = () => {
@@ -1967,10 +2163,12 @@
     if (egg) {
       state.eggsFound[egg.id] = true;
       store.set("elab_eggs", state.eggsFound);
-      state.score += 350;
+      const eggGain = 350 + (hasDecor("slime_jar") ? 150 : 0);
+      state.score += eggGain;
       store.set("elab_score", state.score);
       state.labScar = null;
       updateLabScarUI();
+      vibrate([20, 30, 30]);
       const origin = flaskScreenOrigin();
       window.GlobalLabVFX?.trigger("celebrate", origin.x, origin.y);
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.2, "triangle", 0.13, 0, i * 0.06));
@@ -1979,7 +2177,7 @@
       state.phase = "modal";
       const badge = $("res-badge");
       badge.className = "result-badge win";
-      badge.textContent = isZh ? "🎁 发现隐藏脑洞彩蛋！ +350" : "🎁 Hidden Easter Egg Found! +350";
+      badge.textContent = isZh ? `🎁 发现隐藏脑洞彩蛋！ +${eggGain}` : `🎁 Hidden Easter Egg Found! +${eggGain}`;
       $("res-showcase").classList.add("hidden");
       const hIcon = $("res-hazard-icon");
       hIcon.classList.remove("hidden");
@@ -2080,6 +2278,13 @@
     state.pulseClock += dt;
     flask.wavePhase += dt * 5.2;
     flask.waveAmp = Math.max(1.6, flask.waveAmp * Math.pow(0.18, dt));
+
+    if (state.phase === "play" && state.clientOrder?.id === "speed_run") {
+      if (state.pulseClock - state.lastOrderTick >= 0.25) {
+        state.lastOrderTick = state.pulseClock;
+        updateClientOrderUI();
+      }
+    }
 
     if (state.shownScore !== state.score) {
       const diff = state.score - state.shownScore;
@@ -2846,6 +3051,7 @@
 
   window.addEventListener("resize", () => {
     layoutGeometry();
+    applyTexts();
   });
 
   applyTexts();

@@ -917,14 +917,36 @@ button, select {
 #app.fx-shake-boom { animation: fxShakeBoom 0.56s cubic-bezier(0.22, 1, 0.36, 1); }
 #app.fx-shake-toxic { animation: fxShakeToxic 0.52s ease-out; }
 
-/* === Apparatus Switches, Rogue HUD, Battle-Scarred Lab, Skins, Eggs & Certificate === */
-.apparatus-bar {
+/* === Zero-Overlap Stage Toolbar, Client Order Bar, Showcase Shelf & Shop === */
+.stage-toolbar {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
+  right: 8px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
   z-index: 6;
+  pointer-events: none;
+}
+
+.apparatus-bar {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+.stage-toolbar .stage-controls {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+  flex-shrink: 0;
 }
 
 .app-btn {
@@ -963,20 +985,138 @@ button, select {
 
 .rogue-hud {
   position: absolute;
-  top: 46px;
-  left: 10px;
+  top: 44px;
+  left: 8px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
-  border-radius: 12px;
+  padding: 4px 10px;
+  border-radius: 10px;
   background: rgba(15, 23, 42, 0.84);
   color: #fef3c7;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   z-index: 6;
   box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+}
+
+.client-order-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #fff7ed 0%, #fef3c7 100%);
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.client-order-bar.pass {
+  background: linear-gradient(90deg, #ecfdf5 0%, #dcfce7 100%);
+  border-color: #86efac;
+  color: #166534;
+}
+
+.client-order-bar.fail {
+  background: linear-gradient(90deg, #fef2f2 0%, #fee2e2 100%);
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.showcase-shelf {
+  position: absolute;
+  top: 44px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+}
+
+.shelf-item {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid #fde68a;
+  background: rgba(255, 251, 235, 0.92);
+  box-shadow: 0 3px 8px rgba(180, 83, 9, 0.16);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s;
+}
+
+.shelf-item:hover { transform: scale(1.12); }
+.shelf-item:active { transform: scale(0.92); }
+
+.showcase-balance {
+  font-size: 14px;
+  font-weight: 900;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  padding: 7px 12px;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.decor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  text-align: left;
+}
+
+.decor-card.owned {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+.decor-card .decor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.decor-card .decor-ico { font-size: 24px; }
+.decor-card b { font-size: 13.5px; color: var(--ink); }
+.decor-card span { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+.decor-buy-btn {
+  margin-top: 6px;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 850;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.decor-buy-btn:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: default;
+}
+.decor-buy-btn.owned {
+  background: #16a34a;
+  color: #fff;
 }
 
 .clean-btn {
@@ -1073,7 +1213,76 @@ button, select {
 }
 
 @media (max-width: 640px) {
+  #app {
+    padding: 4px 6px 6px;
+    gap: 5px;
+  }
+  .topbar {
+    padding: 4px 5px;
+    gap: 3px;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  .brand { display: none; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .icon-btn svg { width: 14px; height: 14px; }
+  .mode-switch {
+    padding: 2px;
+    border-radius: 8px;
+    gap: 1px;
+    margin-right: auto;
+  }
+  .mode-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .pill-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  #codex-count { display: none; }
+  .lang-sel {
+    height: 28px;
+    padding: 0 3px;
+    font-size: 10.5px;
+    min-width: 38px;
+    border-radius: 8px;
+  }
+  .blueprint {
+    padding: 6px 9px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .bp-tag { display: none; }
+  .bp-title { font-size: 14px; }
+  .bp-stats { font-size: 12.5px; }
+  .el-chip { padding: 3px 7px; font-size: 11px; }
+  .hazard-tip {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-btn { padding: 2px 6px; font-size: 11px; }
+  .stage-toolbar { top: 6px; left: 6px; right: 6px; gap: 4px; }
+  .apparatus-bar { gap: 3px; }
+  .stage-toolbar .stage-controls { gap: 3px; }
+  .app-btn { padding: 4px 7px; font-size: 11.5px; }
+  .app-lbl { display: none; }
+  .stage-btn { padding: 4px 7px; font-size: 11px; }
+  .rogue-hud { top: 38px; left: 6px; font-size: 11px; padding: 3px 8px; }
+  .showcase-shelf { top: 38px; right: 6px; gap: 4px; }
+  .shelf-item { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
   .buff-grid { grid-template-columns: 1fr; }
-  .apparatus-bar { gap: 4px; }
-  .app-btn { padding: 4px 8px; font-size: 11px; }
+  .showcase-grid { grid-template-columns: 1fr; }
 }
