@@ -159,6 +159,12 @@ background:linear-gradient(110deg,#392970,#6246b9);color:#faf7ff;padding:13px 20
   <nav></nav>
   <main id="grid"></main>
   <footer id="t-foot"></footer>
+  <div id="portal-links" style="text-align:center;padding:0 16px 24px;font-size:12px;color:#64748b;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+    <a href="https://playgama.ai/play/grqgm2yfy7ddfc" target="_blank" rel="noopener noreferrer" style="color:#475569;text-decoration:none;font-weight:700">🚀 Playgama</a>
+    <a href="https://www.taptap.io/app/34367698" target="_blank" rel="noopener noreferrer" style="color:#475569;text-decoration:none;font-weight:700">📱 TapTap</a>
+    <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="color:#475569;text-decoration:none;font-weight:700">🔒 Privacy</a>
+    <a href="https://github.com/hi-mamba" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;font-weight:800">⭐ GitHub</a>
+  </div>
   <script>
     const OPTS = [
       ['en','EN'],['zh_TW','繁體'],['zh_CN','简体'],['ja','日本語'],['ko','한국어'],
@@ -218,7 +224,7 @@ background:linear-gradient(110deg,#392970,#6246b9);color:#faf7ff;padding:13px 20
     }
     const COVER_FILE = { 'element-lab':'element-lab.jpg', 'ember-skewers':'ember-skewers.jpg', 'screw-jam': 'screw-jam.png', 'home-restoration': 'home-restoration.jpg', 'dream-kitchen': 'dream-kitchen.jpg', 'vintage-workshop': 'vintage-workshop.jpg', 'fruit-slice': 'fruit-slice.jpg', ...{"bubble-bay":"bubble-bay.jpg","clay-studio":"clay-studio.jpg","star-sling":"star-sling.jpg","prism-park":"prism-park.jpg","market-trios":"market-trios.jpg","petal-stack":"petal-stack.jpg","exit-lane":"exit-lane.jpg","six-gardens":"six-gardens.jpg","fuse-isles":"fuse-isles.jpg","safe-trail":"safe-trail.jpg","line-lodge":"line-lodge.jpg","moon-cast":"moon-cast.jpg"} };
     const sel = document.getElementById('lang');
-    if (window.PokiSDK || window.CrazyGames || window.bridge) { const gh = document.getElementById('gh-link'); if (gh) gh.style.display = 'none'; }
+    if (window.PokiSDK || window.CrazyGames || window.bridge) { const gh = document.getElementById('gh-link'); if (gh) gh.style.display = 'none'; const pl = document.getElementById('portal-links'); if (pl) pl.style.display = 'none'; }
     OPTS.forEach(([c,l]) => { const o = document.createElement('option'); o.value = c; o.textContent = l; sel.appendChild(o); });
     function norm(r) {
       if (!r) return null;
