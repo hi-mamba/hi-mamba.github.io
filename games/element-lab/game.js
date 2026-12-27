@@ -831,6 +831,10 @@
     $("btn-download-cert").onclick = () => window.LabPlatform?.track("cert_saved");
     $("t-cert-title").textContent = window.LabExpansion.computeFunnyTitle(state, state.lang);
     const tb = $("telemetry-bar");
+    const ghBtn = $("btn-gh-star");
+    if (ghBtn && (window.PokiSDK || window.CrazyGames || window.bridge)) {
+      ghBtn.classList.add("hidden");
+    }
     if (tb && window.LabPlatform) {
       const rep = window.LabPlatform.getReport();
       const isZh = state.lang === "zh_CN";
