@@ -347,13 +347,13 @@
     const rows = isZh
       ? [
           `🏆 累计实验室总分：★ ${stats.score || 0}`,
-          `📖 主线图鉴解锁：${Object.keys(stats.unlocked || {}).length} / 52   |   🎁 隐藏彩蛋：${Object.keys(stats.eggsFound || {}).length} / 15`,
+          `📖 主线图鉴解锁：${Object.keys(stats.unlocked || {}).length} / 62   |   🎁 隐藏彩蛋：${Object.keys(stats.eggsFound || {}).length} / 15`,
           `💥 炸毁实验楼次数：${stats.totalBlasts || 0} 次   |   ❄️ 最快液氮救场：${fastTxt}`,
           `☢️ 疯狂赌局最高连胜：${stats.rogueBest || 0} 关   |   📅 日期：${new Date().toISOString().slice(0, 10)}`,
         ]
       : [
           `🏆 Total Lab Score: ★ ${stats.score || 0}`,
-          `📖 Codex: ${Object.keys(stats.unlocked || {}).length}/52   |   🎁 Hidden Eggs: ${Object.keys(stats.eggsFound || {}).length}/15`,
+          `📖 Codex: ${Object.keys(stats.unlocked || {}).length}/62   |   🎁 Hidden Eggs: ${Object.keys(stats.eggsFound || {}).length}/15`,
           `💥 Lab Explosions: ${stats.totalBlasts || 0}   |   ❄️ Fastest QTE Save: ${fastTxt}`,
           `☢️ Endless Gamble Best: ${stats.rogueBest || 0}   |   📅 Date: ${new Date().toISOString().slice(0, 10)}`,
         ];
@@ -497,9 +497,94 @@
       ? `${(stats.fastestRescueMs / 1000).toFixed(2)}s`
       : "--";
     if (isZh) {
-      return `⚗️【元素造物局 ${date} 战绩挑战】${title}｜总分 ★${stats.score || 0}｜图鉴 ${Object.keys(stats.unlocked || {}).length}/52｜彩蛋 ${Object.keys(stats.eggsFound || {}).length}/15｜炸楼 ${stats.totalBlasts || 0}次｜最快救场 ${fast}｜赌局连胜 ${stats.rogueBest || 0}关 — 敢来比比吗？`;
+      return `⚗️【元素造物局 ${date} 战绩挑战】${title}｜总分 ★${stats.score || 0}｜图鉴 ${Object.keys(stats.unlocked || {}).length}/62｜彩蛋 ${Object.keys(stats.eggsFound || {}).length}/15｜炸楼 ${stats.totalBlasts || 0}次｜最快救场 ${fast}｜赌局连胜 ${stats.rogueBest || 0}关 — 敢来比比吗？`;
     }
-    return `⚗️ [Element Craft Lab ${date}] ${title} | Score ★${stats.score || 0} | Codex ${Object.keys(stats.unlocked || {}).length}/52 | Eggs ${Object.keys(stats.eggsFound || {}).length}/15 | Blasts ${stats.totalBlasts || 0} | Fastest Save ${fast} | Gamble Best ${stats.rogueBest || 0}`;
+    return `⚗️ [Element Craft Lab ${date}] ${title} | Score ★${stats.score || 0} | Codex ${Object.keys(stats.unlocked || {}).length}/62 | Eggs ${Object.keys(stats.eggsFound || {}).length}/15 | Blasts ${stats.totalBlasts || 0} | Fastest Save ${fast} | Gamble Best ${stats.rogueBest || 0}`;
+  }
+
+  // 6 Tier-2 Chain Crafting Intermediate Components & 6 Ultimate Chain Recipes (Free Lab!)
+  const CHAIN_MATERIALS = [
+    { id: "pure_water", icon: "💧", zh: "高纯重水", en: "Heavy Water", sourceId: "ice-water" },
+    { id: "silicon_chip", icon: "💾", zh: "光刻硅晶", en: "Silicon Die", sourceId: "silicon-chip" },
+    { id: "ti_shell", icon: "🛡️", zh: "钛合金壳", en: "Ti Hull", sourceId: "submersible" },
+    { id: "fission_core", icon: "☢️", zh: "裂变铀芯", en: "Fission Core", sourceId: "atomic-bomb" },
+    { id: "fusion_core", icon: "☀️", zh: "聚变氢芯", en: "Fusion Core", sourceId: "hydrogen-bomb" },
+  ];
+
+  const CHAIN_RECIPES = [
+    {
+      id: "chain_heavy_moderator",
+      icon: "🌊",
+      baseMat: "pure_water",
+      apparatus: "cool",
+      formula: { U: 1 },
+      bonus: 520,
+      zh: ["二阶造物 · 重水慢化堆芯", "将【高纯重水】与浓缩铀在 ❄️急冷 下二次提纯，造出了零泄漏和平核电站核心！"],
+      en: ["Tier-2 · Heavy-Water Reactor Core", "Combined Heavy Water + U under ❄️Cryo into a zero-leak peaceful reactor core!"],
+    },
+    {
+      id: "chain_tokamak",
+      icon: "🌀",
+      baseMat: "fission_core",
+      apparatus: "arc",
+      formula: { H: 2, Li: 1 },
+      bonus: 680,
+      zh: ["二阶造物 · 托卡马克人造太阳", "以【裂变铀芯】作点火器，配合氢锂在 ⚡电弧 磁约束下实现稳定可控核聚变！"],
+      en: ["Tier-2 · Tokamak Artificial Sun", "Ignited Fission Core + H₂Li inside an ⚡Arc magnetic cage for steady fusion!"],
+    },
+    {
+      id: "chain_antimatter",
+      icon: "🌌",
+      baseMat: "fusion_core",
+      apparatus: "arc",
+      formula: { Au: 1 },
+      bonus: 880,
+      zh: ["二阶造物 · 反物质湮灭推进器", "将【聚变氢芯】注入黄金约束环并轰击 ⚡电弧，成功捕获 1 克反物质！"],
+      en: ["Tier-2 · Antimatter Annihilation Drive", "Focused ⚡Arc on Fusion Core + Gold rings to trap 1 gram of pure antimatter!"],
+    },
+    {
+      id: "chain_warp_ring",
+      icon: "🛸",
+      baseMat: "silicon_chip",
+      apparatus: "arc",
+      formula: { U: 1, He: 1 },
+      bonus: 650,
+      zh: ["二阶造物 · 曲率导航超算环", "用【光刻硅晶】编织时空跃迁坐标，烧瓶里瞬间打开了 3 厘米宽的虫洞！"],
+      en: ["Tier-2 · Warp Navigation Computer", "Silicon Die + U + He under ⚡Arc opened a 3cm wormhole right above the beaker!"],
+    },
+    {
+      id: "chain_chrono",
+      icon: "⏳",
+      baseMat: "silicon_chip",
+      apparatus: "cool",
+      formula: { Au: 1, Si: 1 },
+      bonus: 600,
+      zh: ["二阶造物 · 量子时光沙漏", "在 ❄️急冷 绝对零度下用【光刻硅晶】锁住量子纠缠态，实验桌上的时钟倒走了 5 秒！"],
+      en: ["Tier-2 · Quantum Chrono Hourglass", "Cryo-locked Silicon Die + Au + Si—the lab wall clock just ticked backward 5 seconds!"],
+    },
+    {
+      id: "chain_dyson",
+      icon: "🌞",
+      baseMat: "ti_shell",
+      apparatus: "heat",
+      formula: { Au: 2, H: 2 },
+      bonus: 780,
+      zh: ["二阶造物 · 桌面级戴森球", "用【钛合金壳】包裹黄金光伏阵列与氢核，在 🔥加热 下点亮了一颗迷你恒星！"],
+      en: ["Tier-2 · Tabletop Dyson Sphere", "Wrapped Ti Hull + Au₂H₂ under 🔥Heat to ignite a pocket-sized star!"],
+    },
+  ];
+
+  function matchChainRecipe(baseMat, flaskMap, apparatus) {
+    if (!baseMat) return null;
+    const keys = Object.keys(flaskMap).filter((k) => flaskMap[k] > 0);
+    for (const cr of CHAIN_RECIPES) {
+      if (cr.baseMat !== baseMat) continue;
+      if (cr.apparatus && cr.apparatus !== apparatus) continue;
+      const eKeys = Object.keys(cr.formula);
+      if (eKeys.length !== keys.length) continue;
+      if (eKeys.every((k) => (flaskMap[k] || 0) === cr.formula[k])) return cr;
+    }
+    return null;
   }
 
   window.LabExpansion = {
@@ -508,7 +593,10 @@
     FLASK_SKINS,
     CLIENT_ORDERS,
     LAB_DECOR_ITEMS,
+    CHAIN_MATERIALS,
+    CHAIN_RECIPES,
     matchHiddenRecipe,
+    matchChainRecipe,
     pickThreeBuffs,
     pickClientOrder,
     getDailyChallenge,

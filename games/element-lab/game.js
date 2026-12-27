@@ -61,13 +61,14 @@
   const EL_KEYS = Object.keys(ELEMENTS);
 
   const CHAPTERS = [
-    { id: 0, zh: "全部 52", en: "All 52" },
+    { id: 0, zh: "全部 62", en: "All 62" },
     { id: 1, zh: "第1章 · 启蒙单质", en: "Ch.1 · Basics" },
     { id: 2, zh: "第2章 · 居家日常", en: "Ch.2 · Home" },
     { id: 3, zh: "第3章 · 宝石锻造", en: "Ch.3 · Forge" },
     { id: 4, zh: "第4章 · 硬核工程", en: "Ch.4 · Tech" },
     { id: 5, zh: "第5章 · 星辰大海", en: "Ch.5 · Space" },
     { id: 6, zh: "☢️ 禁区 · 核弹试验", en: "☢️ Forbidden · Nukes" },
+    { id: 7, zh: "🌌 科幻禁区 · 终极造物", en: "🌌 Sci-Fi · Ultimate" },
   ];
 
   // Helper to construct compact recipe entries; all 50 IDs and all 50 formulas are 100% unique
@@ -348,7 +349,7 @@
       "Cryogenic Liquid Hydrogen and Liquid Oxygen roar through Titanium rocket nozzles, hurling humanity beyond Earth on a pillar of steam."),
 
     // ===== Chapter 6: ☢️ 禁区 · 高危核弹模拟试验 (Lv.51–52, 自带额外不稳定度 + 蘑菇云爆炸) =====
-    R("atomic-bomb", "atomic-bomb.svg", { U: 3, Fe: 2 }, ["Cl", "Na", "H", "P"], 6,
+    R("atomic-bomb", "atomic-bomb-3d.jpg", { U: 3, Fe: 2 }, ["Cl", "Na", "H", "P"], 6,
       "☢️ 禁区 · 核裂变试验", "☢️ Forbidden · Fission", "原子弹（裂变试验弹）", "Atomic Bomb (Fission Sim)",
       "☢️ 极度不稳定！配比 U×3 + Fe×2（自带 +20% 临界失控风险，触发警报请 0.9 秒内狂点冷却抢救！）", "☢️ Highly unstable! U×3 + Fe×2 (+20% base mishap risk—hit Emergency Cool if it spikes!)",
       "【模拟科普】原子弹利用重核（如铀）链式裂变释放爱因斯坦质能方程 E=mc² 的惊人能量。人类铭记历史教训，如今核裂变主要用于核电站清洁发电与医学同位素。",
@@ -358,11 +359,64 @@
       "☢️ 终极心跳赌局：U×1 + H×4 + Li×2（自带 +25% 临界失控风险！稍有偏差或失控即升起冲天蘑菇云💥）", "☢️ Ultimate gamble: U×1 + H×4 + Li×2 (+25% instability—one slip raises a mushroom cloud 💥!)",
       "【模拟科普】氢弹以裂变点火触发氢同位素与锂参与的剧烈热核聚变，威力远超裂变弹。科学家正致力于用托卡马克等装置实现和平可控核聚变。",
       "[Sim Trivia] Thermonuclear fusion mimics the Sun's core using hydrogen isotopes and lithium. Scientists worldwide work to tame this same reaction for peaceful fusion power."),
+
+    // ===== Chapter 7: 🌌 科幻禁区 · 终极造物 (Lv.53–62) =====
+    R("antimatter-core", "antimatter-core-3d.jpg", { U: 2, Au: 2, He: 1 }, ["Cl", "O", "F", "Na"], 7,
+      "🌌 科幻禁区 · 反物质", "🌌 Sci-Fi · Antimatter", "反物质推进核心", "Antimatter Engine Core",
+      "🌌 高危磁约束：U×2 + Au×2 + He×1！稍有接触容器壁即触发湮灭大爆炸💥", "🌌 Magnetic trap: U×2 + Au×2 + He×1—wall contact annihilates the lab 💥!",
+      "1 克反物质与正物质湮灭释放的能量相当于数万吨 TNT，是星际航行理论上的终极推进能源。",
+      "Annihilating just 1 gram of antimatter releases energy rivaling a small nuclear blast—the ultimate starship fuel."),
+    R("mini-blackhole", "mini-blackhole-3d.jpg", { C: 4, Ti: 2, U: 1 }, ["O", "Cl", "S", "Na"], 7,
+      "🌌 科幻禁区 · 引力奇点", "🌌 Sci-Fi · Singularity", "微型黑洞容器", "Pocket Mini Black Hole",
+      "🕳️ 钛壳超高压缩：C×4 + Ti×2 + U×1！失手会把整间实验楼吸进去！", "🕳️ Extreme compression: C×4 + Ti×2 + U×1—don't drop the containment sphere!",
+      "霍金预言微观量子黑洞会因霍金辐射剧烈发光并蒸发，将质量几乎 100% 转化为辐射能量。",
+      "Hawking predicted micro black holes radiate intense Hawking radiation, converting mass into pure radiant energy."),
+    R("dyson-sphere", "dyson-sphere-3d.jpg", { Au: 3, Si: 2, H: 2 }, ["Cl", "F", "S", "Na"], 7,
+      "🌌 科幻禁区 · 恒星工程", "🌌 Sci-Fi · Megastructure", "微缩戴森球", "Miniature Dyson Sphere",
+      "☀️ 黄金光伏阵包裹迷你恒星：Au×3 + Si×2 + H×2！注意热核失控风险", "☀️ Wrap a mini star in gold solar rings: Au×3 + Si×2 + H×2!",
+      "物理学家弗里曼·戴森提出：卡尔达肖夫 II 型文明会建造巨型光伏阵列包裹恒星，捕获其全部能量输出。",
+      "Freeman Dyson envisioned Type-II civilizations surrounding a star with solar collectors to harvest its entire output."),
+    R("quantum-hourglass", "quantum-hourglass.svg", { Si: 3, Au: 2, Ar: 1 }, ["Cl", "O", "Na", "S"], 7,
+      "🌌 科幻禁区 · 时空晶体", "🌌 Sci-Fi · Time Crystal", "量子时光沙漏", "Quantum Time Hourglass",
+      "⏳ 惰性氩气封存时间晶体：Si×3 + Au×2 + Ar×1", "⏳ Argon-sealed time crystal: Si×3 + Au×2 + Ar×1",
+      "时间晶体是一种在最低能量态也能周期性震荡的奇异量子物态，被视为未来量子时钟与量子存储的基石。",
+      "Time crystals oscillate periodically even in their ground state, inspiring next-gen quantum clocks and memory."),
+    R("zero-point", "zero-point.svg", { Li: 3, Cu: 2, Ne: 2 }, ["Cl", "F", "O", "S"], 7,
+      "🌌 科幻禁区 · 真空涨落", "🌌 Sci-Fi · Zero-Point", "零点能提取器", "Zero-Point Energy Tap",
+      "⚡ 霓虹腔体共振：Li×3 + Cu×2 + Ne×2！碱金属超量会瞬间炸裂", "⚡ Neon cavity resonance: Li×3 + Cu×2 + Ne×2!",
+      "即使在绝对零度的真空中，量子涨落仍产生微弱的卡西米尔力，科幻作品常将其设想为取之不尽的零点能源。",
+      "Quantum fluctuations create measurable Casimir forces even in absolute-zero vacuum—a staple of sci-fi power cores."),
+    R("dark-shield", "dark-shield.svg", { Ti: 3, N: 2, He: 2 }, ["Cl", "F", "O", "Na"], 7,
+      "🌌 科幻禁区 · 力场护盾", "🌌 Sci-Fi · Force Field", "暗物质护盾发生器", "Dark-Matter Shield Gen",
+      "🛡️ 氮化钛超导骨架：Ti×3 + N×2 + He×2", "🛡️ Superconducting Ti-N lattice: Ti×3 + N×2 + He×2",
+      "宇宙中约 27% 的质能由不发光也不参与电磁相互作用的暗物质构成，至今仍是现代物理学最大的谜团之一。",
+      "Dark matter makes up ~27% of the universe's mass-energy yet interacts only via gravity—one of physics' greatest mysteries."),
+    R("warp-drive", "warp-drive.svg", { U: 2, Li: 2, Ti: 2, He: 1 }, ["O", "Cl", "F", "S"], 7,
+      "🌌 科幻禁区 · 超光速", "🌌 Sci-Fi · FTL Warp", "曲率引擎主轴", "Alcubierre Warp Drive",
+      "🛸 四元高危跃迁芯：U×2 + Li×2 + Ti×2 + He×1！临界失控即炸穿平流层", "🛸 4-element FTL core: U×2 + Li×2 + Ti×2 + He×1!",
+      "阿库别瑞度规指出：通过压缩前方时空、膨胀后方时空，飞船可在不违反局域光速极限的前提下实现星际跃迁。",
+      "The Alcubierre metric contracts space ahead and expands it behind, surfing spacetime faster than light without breaking relativity."),
+    R("quantum-brain", "quantum-brain.svg", { Si: 4, Au: 2, P: 2 }, ["Cl", "O", "F", "Na"], 7,
+      "🌌 科幻禁区 · 硅基意识", "🌌 Sci-Fi · Quantum AI", "意识上传量子脑", "Quantum Neural Core",
+      "🧠 高纯硅磷掺杂：Si×4 + Au×2 + P×2！白磷超量会瞬间自燃💥", "🧠 Phosphorus-doped silicon brain: Si×4 + Au×2 + P×2!",
+      "现代芯片以磷（P）作为 N 型半导体掺杂剂；当它与量子比特和黄金互联结合，便诞生了科幻中的超级意识核心。",
+      "Phosphorus dopes N-type silicon in real microchips—paired with gold interconnects, it powers this sci-fi quantum brain."),
+    R("space-elevator", "space-elevator.svg", { C: 5, Ti: 2, N: 1 }, ["O", "Cl", "S", "Na"], 7,
+      "🌌 科幻禁区 · 轨道巨构", "🌌 Sci-Fi · Orbital", "太空电梯碳纳米缆", "Space Elevator Tether",
+      "🛰️ 极限碳纳米管编织：C×5 + Ti×2 + N×1！别混入氧气变剧毒一氧化碳", "🛰️ Ultra-strong carbon nanotube cable: C×5 + Ti×2 + N×1!",
+      "碳纳米管的理论抗拉强度是钢材的百倍以上，是人类目前已知唯一有望承受地球同步轨道太空电梯自重的材料。",
+      "Carbon nanotubes boast >100× the tensile strength of steel—the only known material strong enough for a space elevator tether."),
+    R("genesis-reactor", "genesis-reactor-3d.jpg", { U: 3, H: 3, Li: 2, Au: 1 }, ["O", "Cl", "F", "Na"], 7,
+      "🌟 最终神迹 · 创世反应炉", "🌟 Grand Finale · Genesis", "创世奇点反应炉", "Genesis Singularity Reactor",
+      "🌟 62关终极压轴：U×3 + H×3 + Li×2 + Au×1！最高风险 × 最高荣耀！", "🌟 Lv.62 Grand Finale: U×3 + H×3 + Li×2 + Au×1! Ultimate peril & glory!",
+      "融合裂变、聚变与黄金量子约束的终极创世反应炉——恭喜你已通关元素造物局全部 62 项人类与星际奇迹！",
+      "Combining fission, fusion, and golden quantum confinement—congratulations on mastering all 62 wonders of Element Craft Lab!"),
   ];
 
-  // Mark nuclear forbidden recipes so they carry extra instability & mushroom cloud blasts
-  RECIPES[50].nuclear = true;
-  RECIPES[51].nuclear = true;
+  // Mark nuclear & ultimate forbidden recipes so they carry extra instability & mushroom cloud blasts
+  [50, 51, 52, 53, 54, 58, 61].forEach((idx) => {
+    if (RECIPES[idx]) RECIPES[idx].nuclear = true;
+  });
 
   // 10 Collectable Lab Accident Badges
   const HAZARDS = {
@@ -433,16 +487,16 @@
   const I18N = {
     zh_CN: {
       brand: "元素造物局",
-      sub: "52关不重复配方 · 可调失误概率 · 含原子弹/氢弹",
-      orderTab: "🎯 52关委托",
+      sub: "62关不重复配方 · 科幻禁区 · 二阶链式合成",
+      orderTab: "🎯 62关委托",
       freeTab: "🧪 自由台",
       drain: "🧹 清空烧瓶",
       synthNow: "⚡ 验收合成！",
       rescueNow: "❄️ 紧急冷却抢救！",
-      freeHint: "点击任意颜色元素投入烧瓶，自由探索全部 52 种造物（含原子弹 U₃Fe₂ / 氢弹 UH₄Li₂！）",
+      freeHint: "支持 62 种主线、15 隐藏彩蛋与 6 种二阶链式合成（可选上方成品作原料！）",
       freeReact: "⚗️ 点火验收",
-      freeTag: "自由炼金台 · 52配方全收录",
-      freeTitle: "自由调配 · 探索 52 种造物（含原子弹/氢弹）",
+      freeTag: "自由炼金台 · 62配方+二阶合成",
+      freeTitle: "自由调配 · 探索 62 种造物与二阶链式黑科技",
       freeTip: "提示：点右上 🎲 可自由设置翻车概率（高风险高倍率）；点 📖 可直达 Lv.51 原子弹 / Lv.52 氢弹！",
       winBadge: "✨ 验收通过 · 合成成功",
       boomBadge: "💥 发生剧烈爆炸 · 实验失败",
@@ -532,6 +586,8 @@
     unlocked: store.get("elab_unlocked", {}),
     hazardsSeen: store.get("elab_hazards", {}),
     eggsFound: store.get("elab_eggs", {}),
+    chainsFound: store.get("elab_chains", {}),
+    activeChainMat: null,
     totalBlasts: store.get("elab_blasts", 0),
     fastestRescueMs: store.get("elab_fast_rescue", 9999),
     rogueBest: store.get("elab_rogue_best", 0),
@@ -772,7 +828,17 @@
     const url = window.LabExpansion.generateCertificateDataUrl(state, state.lang);
     $("cert-img").src = url;
     $("btn-download-cert").href = url;
+    $("btn-download-cert").onclick = () => window.LabPlatform?.track("cert_saved");
     $("t-cert-title").textContent = window.LabExpansion.computeFunnyTitle(state, state.lang);
+    const tb = $("telemetry-bar");
+    if (tb && window.LabPlatform) {
+      const rep = window.LabPlatform.getReport();
+      const isZh = state.lang === "zh_CN";
+      const chCnt = Object.keys(state.chainsFound || {}).length;
+      tb.textContent = isZh
+        ? `📊 埋点统计：首关通关率 ${rep.lv1ClearRate} · 赌局均轮 ${rep.avgRogueRounds} · 二阶造物 ${chCnt}/6 · 广告赞助 ${rep.adRewards} 次 · 渠道 ${rep.platform}`
+        : `📊 Telemetry: Lv.1 Clear ${rep.lv1ClearRate} · Avg Gamble ${rep.avgRogueRounds} · Tier-2 ${chCnt}/6 · Ad Boosts ${rep.adRewards} · SDK ${rep.platform}`;
+    }
     $("cert-modal").classList.remove("hidden");
   }
 
@@ -785,6 +851,14 @@
     $("t-buff-title").textContent = isZh
       ? `🎉 赌局连胜第 ${state.rogue.round - 1} 轮！挑选一件奇葩实验器材`
       : `🎉 Round ${state.rogue.round - 1} Cleared! Draft 1 Lab Buff`;
+    const rerollBtn = $("btn-reroll-buffs");
+    if (rerollBtn) {
+      rerollBtn.textContent = isZh ? "🎬 换一批装备卡" : "🎬 Reroll Buffs";
+      rerollBtn.onclick = async () => {
+        const ok = await window.LabPlatform?.showRewardedAd("buff_reroll", isZh ? "刷新 3 选 1 奇葩装备卡" : "Reroll 3-Choose-1 Lab Buffs", state.lang);
+        if (ok) openBuffDraftModal(onDone);
+      };
+    }
     for (const b of picks) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1126,12 +1200,30 @@
       $("freelab-panel").classList.remove("hidden");
 
       const entries = Object.entries(state.have).filter(([, c]) => c > 0);
-      if (!entries.length) {
+      if (state.activeChainMat && window.LabExpansion) {
+        const cm = window.LabExpansion.CHAIN_MATERIALS.find((m) => m.id === state.activeChainMat);
+        if (cm) {
+          const badge = document.createElement("span");
+          badge.className = "el-chip ok";
+          badge.style.background = "#ede9fe";
+          badge.style.borderColor = "#a78bfa";
+          badge.style.color = "#5b21b6";
+          badge.textContent = `${cm.icon} ${state.lang === "zh_CN" ? cm.zh : cm.en}`;
+          row.append(badge);
+          if (entries.length) {
+            const p = document.createElement("span");
+            p.className = "plus-sign";
+            p.textContent = "+";
+            row.append(p);
+          }
+        }
+      }
+      if (!entries.length && !state.activeChainMat) {
         const empty = document.createElement("span");
         empty.style.fontSize = "13px";
         empty.style.color = "var(--ink-muted)";
         empty.style.fontWeight = "700";
-        empty.textContent = state.lang === "zh_CN" ? "当前烧瓶为空 — 请从下方 22 种彩色元素中点选配比" : "Flask empty — tap any of the 22 colored elements below";
+        empty.textContent = state.lang === "zh_CN" ? "当前烧瓶为空 — 点选下方元素或二阶成品原料开始炼金" : "Flask empty — tap elements or Tier-2 components below";
         row.append(empty);
       } else {
         entries.forEach(([sym, count], idx) => {
@@ -1197,6 +1289,30 @@
   }
 
   function renderFreePalette() {
+    const chainBar = $("chain-bar");
+    if (chainBar && window.LabExpansion) {
+      chainBar.replaceChildren();
+      const isZh = state.lang === "zh_CN";
+      const lbl = document.createElement("span");
+      lbl.style.cssText = "font-size:11px;font-weight:850;color:#6366f1;white-space:nowrap;flex:none";
+      lbl.textContent = isZh ? "🧬二阶原料:" : "🧬Tier-2:";
+      chainBar.append(lbl);
+      for (const cm of window.LabExpansion.CHAIN_MATERIALS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.id = `chain-${cm.id}`;
+        b.className = `chain-chip ${state.activeChainMat === cm.id ? "active" : ""}`.trim();
+        b.textContent = `${cm.icon} ${isZh ? cm.zh : cm.en}`;
+        b.onclick = () => {
+          state.activeChainMat = state.activeChainMat === cm.id ? null : cm.id;
+          playTone(640, 0.08, "triangle", 0.09, 880);
+          vibrate(10);
+          renderFreePalette();
+          updateBlueprintUI();
+        };
+        chainBar.append(b);
+      }
+    }
     const grid = $("palette-grid");
     grid.replaceChildren();
     for (const sym of EL_KEYS) {
@@ -1274,6 +1390,9 @@
     updateClientOrderUI();
     renderShowcaseShelf();
     updateBlueprintUI();
+    if (!isDrain && isMissionMode()) {
+      window.LabPlatform?.track("level_start", { level: state.levelIdx + 1, mode: state.mode });
+    }
   }
 
   function addPopText(txt, x, y, color = "#1f2937", size = 20) {
@@ -1444,6 +1563,7 @@
     }
     state.totalBlasts = (state.totalBlasts || 0) + 1;
     store.set("elab_blasts", state.totalBlasts);
+    window.LabPlatform?.track("level_fail", { level: state.levelIdx + 1, key: info.key, mode: state.mode });
     state.labScar = info.mushroom || info.type === "boom" ? "scorch" : "toxic";
     updateLabScarUI();
     if (state.mode === "rogue") {
@@ -1587,7 +1707,9 @@
     } else if (state.mode === "rogue") {
       state.rogueBest = Math.max(state.rogueBest || 0, state.rogue.round);
       store.set("elab_rogue_best", state.rogueBest);
+      window.LabPlatform?.track("rogue_clear", { round: state.rogue.round });
     }
+    window.LabPlatform?.track("level_complete", { level: state.levelIdx + 1, id: recipe.id, mode: state.mode });
 
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, "triangle", 0.13, 0, i * 0.07));
     vibrate([20, 35, 25]);
@@ -1730,8 +1852,20 @@
     const nextBtn = $("btn-res-next");
     if (state.mode === "rogue" && state.rogue.shields <= 0) {
       $("btn-res-retry").classList.remove("hidden");
-      $("btn-res-retry").textContent = state.lang === "zh_CN" ? "🏆 生成事故证书" : "🏆 View Certificate";
-      $("btn-res-retry").onclick = () => openCertificateModal();
+      $("btn-res-retry").textContent = state.lang === "zh_CN" ? "🎬 看广告复活 +1护盾" : "🎬 Watch Ad: +1 Shield";
+      $("btn-res-retry").onclick = async () => {
+        const ok = await window.LabPlatform?.showRewardedAd(
+          "rogue_revive",
+          state.lang === "zh_CN" ? "防爆护盾紧急修复 (+1 🛡️ 继续连胜)" : "Emergency Shield Restore (+1 🛡️)",
+          state.lang,
+        );
+        if (ok) {
+          state.rogue.shields = 1;
+          $("result-modal").classList.add("hidden");
+          updateRogueHud();
+          startRound();
+        }
+      };
       nextBtn.textContent = state.lang === "zh_CN" ? "☢️ 重开疯狂赌局" : "☢️ New Gamble Run";
       nextBtn.onclick = () => {
         state.rogue = { shields: 3, maxShields: 3, round: 1, buffs: [] };
@@ -1995,6 +2129,7 @@
   $("mode-rogue").onclick = () => {
     setModeUI("rogue");
     state.rogue = { shields: 3, maxShields: 3, round: 1, buffs: [] };
+    window.LabPlatform?.track("rogue_start");
     if (state.errorRate < 25) {
       state.errorRate = 30;
       store.set("elab_risk", 30);
@@ -2018,6 +2153,19 @@
 
   $("btn-showcase").onclick = () => openShowcaseModal();
   $("btn-close-showcase").onclick = () => $("showcase-modal").classList.add("hidden");
+  $("btn-ad-funds").onclick = async () => {
+    const isZh = state.lang === "zh_CN";
+    const ok = await window.LabPlatform?.showRewardedAd("showcase_grant", isZh ? "领取科研赞助经费 +300★" : "Claim Lab Research Grant +300★", state.lang);
+    if (ok) {
+      state.score += 300;
+      state.shownScore = state.score;
+      store.set("elab_score", state.score);
+      playTone(880, 0.14, "triangle", 0.12, 1174);
+      vibrate([15, 25, 20]);
+      updateBlueprintUI();
+      openShowcaseModal();
+    }
+  };
   $("btn-cert").onclick = () => openCertificateModal();
   $("btn-close-cert").onclick = () => $("cert-modal").classList.add("hidden");
   $("btn-copy-code").onclick = async () => {
@@ -2158,11 +2306,50 @@
       playTone(220, 0.1, "triangle", 0.09);
       return;
     }
+    // 0. Check Tier-2 Chain Crafting Recipes first (Intermediate Material + Elements + Apparatus)!
+    const chainHit = window.LabExpansion?.matchChainRecipe(state.activeChainMat, state.have, state.apparatus);
+    if (chainHit) {
+      state.chainsFound[chainHit.id] = true;
+      store.set("elab_chains", state.chainsFound);
+      state.score += chainHit.bonus;
+      store.set("elab_score", state.score);
+      state.activeChainMat = null;
+      state.labScar = null;
+      updateLabScarUI();
+      vibrate([25, 35, 45]);
+      window.LabPlatform?.track("chain_craft", { id: chainHit.id });
+      const origin = flaskScreenOrigin();
+      window.GlobalLabVFX?.trigger("celebrate", origin.x, origin.y);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => playTone(f, 0.22, "triangle", 0.13, 0, i * 0.055));
+      const isZh = state.lang === "zh_CN";
+      const [cName, cDesc] = isZh ? chainHit.zh : chainHit.en;
+      state.phase = "modal";
+      const badge = $("res-badge");
+      badge.className = "result-badge win";
+      badge.textContent = isZh ? `🧬 二阶链式合成突破！ +${chainHit.bonus}★` : `🧬 Tier-2 Chain Synthesis! +${chainHit.bonus}★`;
+      $("res-showcase").classList.add("hidden");
+      const hIcon = $("res-hazard-icon");
+      hIcon.classList.remove("hidden");
+      hIcon.textContent = chainHit.icon;
+      hIcon.style.background = "#ede9fe";
+      $("res-title").textContent = cName;
+      $("res-formula").textContent = formatFormulaObj(chainHit.formula);
+      $("res-stars").textContent = "⭐⭐⭐";
+      $("res-trivia").textContent = cDesc;
+      $("btn-res-retry").classList.add("hidden");
+      $("btn-res-next").textContent = I18N[state.lang].keepFree;
+      $("btn-res-next").onclick = () => startRound();
+      $("result-modal").classList.remove("hidden");
+      applyTexts();
+      return;
+    }
+
     // 1. Check 15 Hidden Easter Egg Recipes first!
     const egg = window.LabExpansion?.matchHiddenRecipe(state.have, state.apparatus);
     if (egg) {
       state.eggsFound[egg.id] = true;
       store.set("elab_eggs", state.eggsFound);
+      window.LabPlatform?.track("egg_found", { id: egg.id });
       const eggGain = 350 + (hasDecor("slime_jar") ? 150 : 0);
       state.score += eggGain;
       store.set("elab_score", state.score);

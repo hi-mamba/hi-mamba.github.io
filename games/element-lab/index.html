@@ -78,9 +78,10 @@
     </main>
 
     <section id="freelab-panel" class="freelab-panel hidden">
+      <div id="chain-bar" class="chain-bar" aria-label="二阶链式原料"></div>
       <div id="palette-grid" class="palette-grid"></div>
       <div class="freelab-actions">
-        <span id="free-hint" class="recipe-hint-bar">点击元素投入烧瓶，测试单元素或多元素配方（小心过量爆炸/中毒！）</span>
+        <span id="free-hint" class="recipe-hint-bar">点击元素投入烧瓶，支持 62 种主线、15 隐藏彩蛋与 6 种二阶链式合成！</span>
         <button id="btn-free-react" class="primary-btn" type="button">⚗️ 点火验收</button>
       </div>
     </section>
@@ -154,6 +155,9 @@
       <div class="result-badge win">🎁 疯狂实验室 · 3 选 1 奇葩实验器材 Buff</div>
       <h3 id="t-buff-title" class="modal-title">连胜奖励！挑选一件新器材</h3>
       <div id="buff-grid" class="buff-grid"></div>
+      <div class="modal-actions" style="margin-top:8px">
+        <button id="btn-reroll-buffs" class="secondary-btn" type="button">🎬 换一批装备卡</button>
+      </div>
     </div>
   </div>
 
@@ -167,7 +171,10 @@
         </div>
         <button id="btn-close-showcase" class="secondary-btn" type="button">关闭</button>
       </div>
-      <div id="showcase-balance" class="showcase-balance">当前经费：★ 0</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <div id="showcase-balance" class="showcase-balance" style="flex:1">当前经费：★ 0</div>
+        <button id="btn-ad-funds" class="primary-btn" type="button" style="padding:8px 14px;font-size:12.5px">🎬 科研赞助 +300★</button>
+      </div>
       <div id="showcase-grid" class="showcase-grid"></div>
     </div>
   </div>
@@ -178,6 +185,7 @@
       <div class="result-badge win">🏆 官方实验荣誉 / 事故鉴定书</div>
       <h3 id="t-cert-title" class="modal-title">你的实验室档案</h3>
       <img id="cert-img" class="cert-img" src="" alt="Lab Certificate" />
+      <div id="telemetry-bar" class="telemetry-bar"></div>
       <div class="modal-actions">
         <a id="btn-download-cert" class="primary-btn" style="text-decoration:none;text-align:center" download="element-lab-certificate.png">📥 保存证书 PNG</a>
         <button id="btn-copy-code" class="secondary-btn" type="button">📋 复制挑战码</button>
@@ -187,6 +195,7 @@
   </div>
 
   <canvas id="fx-global-canvas" aria-hidden="true"></canvas>
+  <script src="./platform-sdk.js"></script>
   <script src="./vfx-global.js"></script>
   <script src="./lab-expansion.js"></script>
   <script src="./game.js"></script>
