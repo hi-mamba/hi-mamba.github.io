@@ -186,10 +186,43 @@
     return ok;
   }
 
+  let lastInterstitialTs = 0;
+  let sessionClears = 0;
+
+  function maybeShowInterstitial() {
+    sessionClears += 1;
+    const plat = detectPlatform();
+    if (plat === "web_preview") return false;
+    const now = Date.now();
+    // Polite cadence: from clear #2 onward, every 2 clears, min 75s cooldown
+    if (sessionClears < 2 || sessionClears % 2 !== 0) return false;
+    if (now - lastInterstitialTs < 75000) return false;
+    lastInterstitialTs = now;
+    try {
+      if (plat === "playgama" && window.bridge?.advertisement?.showInterstitial) {
+        window.bridge.advertisement.showInterstitial();
+        track("ad_interstitial_shown", { plat });
+        return true;
+      }
+      if (plat === "crazygames" && window.CrazyGames?.SDK?.ad?.requestAd) {
+        window.CrazyGames.SDK.ad.requestAd("midgame");
+        track("ad_interstitial_shown", { plat });
+        return true;
+      }
+      if (plat === "poki" && window.PokiSDK?.commercialBreak) {
+        window.PokiSDK.commercialBreak();
+        track("ad_interstitial_shown", { plat });
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
   window.LabPlatform = {
     detectPlatform,
     track,
     getReport,
     showRewardedAd,
+    maybeShowInterstitial,
   };
 })();

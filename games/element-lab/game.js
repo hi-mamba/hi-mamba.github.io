@@ -1714,6 +1714,7 @@
       window.LabPlatform?.track("rogue_clear", { round: state.rogue.round });
     }
     window.LabPlatform?.track("level_complete", { level: state.levelIdx + 1, id: recipe.id, mode: state.mode });
+    setTimeout(() => window.LabPlatform?.maybeShowInterstitial?.(), 650);
 
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, "triangle", 0.13, 0, i * 0.07));
     vibrate([20, 35, 25]);
